@@ -32,7 +32,10 @@ export async function POST(request: Request) {
     [messId, user.id]
   );
   if (existing) {
-    return NextResponse.json({ error: "You already have a pending guest meal request" }, { status: 409 });
+    return NextResponse.json(
+      { error: "You already have a pending guest meal request" },
+      { status: 409 }
+    );
   }
 
   // Validate each guest
@@ -40,11 +43,18 @@ export async function POST(request: Request) {
     if (!g.name || !g.name.trim()) {
       return NextResponse.json({ error: "All guests must have a name" }, { status: 400 });
     }
-    if (!validQty.includes(g.breakfast) || !validQty.includes(g.lunch) || !validQty.includes(g.dinner)) {
+    if (
+      !validQty.includes(g.breakfast) ||
+      !validQty.includes(g.lunch) ||
+      !validQty.includes(g.dinner)
+    ) {
       return NextResponse.json({ error: "Invalid meal quantity" }, { status: 400 });
     }
     if (g.breakfast === 0 && g.lunch === 0 && g.dinner === 0) {
-      return NextResponse.json({ error: `${g.name} must have at least one meal (breakfast, lunch, or dinner)` }, { status: 400 });
+      return NextResponse.json(
+        { error: `${g.name} must have at least one meal (breakfast, lunch, or dinner)` },
+        { status: 400 }
+      );
     }
     if (!Array.isArray(g.shared_with)) {
       return NextResponse.json({ error: "Invalid shared_with data" }, { status: 400 });
@@ -61,7 +71,10 @@ export async function POST(request: Request) {
     const validIds = new Set(validMembers.map((m: any) => m.user_id));
     for (const sid of allSharedIds) {
       if (!validIds.has(sid)) {
-        return NextResponse.json({ error: `User ${sid} is not an active member of this mess` }, { status: 400 });
+        return NextResponse.json(
+          { error: `User ${sid} is not an active member of this mess` },
+          { status: 400 }
+        );
       }
     }
   }

@@ -17,10 +17,7 @@ export async function POST(request: Request) {
   const normalizedIdentifier = identifier.includes("@") ? normalizeEmail(identifier) : identifier;
 
   if (!normalizedIdentifier || !password) {
-    return NextResponse.json(
-      { error: "Email/phone and password are required" },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "Email/phone and password are required" }, { status: 400 });
   }
 
   // Throttle by IP (broad) and by account identifier (targeted brute force).
@@ -47,10 +44,7 @@ export async function POST(request: Request) {
 
   if (!user) {
     // Constant-ish response: still run a bcrypt comparison to reduce timing signal.
-    await verifyPassword(
-      password,
-      "$2b$10$eQekxSKLs/PwoK/WCPd8FOUFFG8v1YCWbjCH.Bfb52h6emzd2Ore."
-    );
+    await verifyPassword(password, "$2b$10$eQekxSKLs/PwoK/WCPd8FOUFFG8v1YCWbjCH.Bfb52h6emzd2Ore.");
     return NextResponse.json({ error: "Invalid email or password" }, { status: 401 });
   }
 

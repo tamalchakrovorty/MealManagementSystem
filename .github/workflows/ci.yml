@@ -7,7 +7,8 @@ on:
     branches: [main]
 
 jobs:
-  lint-and-build:
+  quality:
+    name: Lint, typecheck, test & build
     runs-on: ubuntu-latest
 
     steps:
@@ -23,14 +24,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Format check
+        run: npm run format:check
+
       - name: Lint
         run: npm run lint
 
       - name: Type check
-        run: npx tsc --noEmit
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test -- --ci
 
       - name: Build
         run: npm run build
         env:
           DATABASE_URL: postgresql://localhost:5432/test
-          JWT_SECRET: test-secret
+          JWT_SECRET: test-secret-key-0123456789abcdef0123456789
+
+      - name: Audit (non-blocking)
+        run: npm audit --omit=dev || true

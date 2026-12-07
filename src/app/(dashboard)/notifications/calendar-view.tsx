@@ -22,7 +22,15 @@ const EVENT_BG = "#fff2df";
 const ACTIVITY_COLOR = "#6a4fd8";
 const ACTIVITY_BG = "#ede9fe";
 
-export function CalendarView({ events, bazarDuties, activityLogs }: { events: any[]; bazarDuties: any[]; activityLogs: any[] }) {
+export function CalendarView({
+  events,
+  bazarDuties,
+  activityLogs,
+}: {
+  events: any[];
+  bazarDuties: any[];
+  activityLogs: any[];
+}) {
   const [month, setMonth] = useState<Date | null>(() => startOfMonth(new Date()));
   const [selectedDay, setSelectedDay] = useState<Date | null>(null);
 
@@ -56,7 +64,8 @@ export function CalendarView({ events, bazarDuties, activityLogs }: { events: an
     const rawDate = log.created_at;
     const d = typeof rawDate === "string" ? rawDate.split("T")[0] : format(rawDate, "yyyy-MM-dd");
     if (!itemsByDate.has(d)) itemsByDate.set(d, []);
-    const label = log.type === "join_accepted" ? "Joined" : log.type === "leave" ? "Left" : "Removed";
+    const label =
+      log.type === "join_accepted" ? "Joined" : log.type === "leave" ? "Left" : "Removed";
     itemsByDate.get(d)!.push({
       id: `activity-${d}-${log.type}-${idx}`,
       _kind: "activity",
@@ -65,26 +74,55 @@ export function CalendarView({ events, bazarDuties, activityLogs }: { events: an
     });
   }
 
-  const selectedItems = selectedDay
-    ? itemsByDate.get(format(selectedDay, "yyyy-MM-dd")) || []
-    : [];
+  const selectedItems = selectedDay ? itemsByDate.get(format(selectedDay, "yyyy-MM-dd")) || [] : [];
 
   return (
     <div className="space-y-4 max-w-md mx-auto">
       <div className="bg-card rounded-2xl p-4 shadow-[0_8px_24px_rgba(0,0,0,.04)]">
         <div className="flex items-center justify-between mb-4">
-          <button type="button" onClick={() => setMonth(addMonths(month, -1))} className="w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted transition-colors">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 5L8 12L15 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <button
+            type="button"
+            onClick={() => setMonth(addMonths(month, -1))}
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted transition-colors"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M15 5L8 12L15 19"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </button>
-          <span className="text-[15px] md:text-[17px] font-bold capitalize">{format(month, "MMMM yyyy")}</span>
-          <button type="button" onClick={() => setMonth(addMonths(month, 1))} className="w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted transition-colors">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 5L16 12L9 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <span className="text-[15px] md:text-[17px] font-bold capitalize">
+            {format(month, "MMMM yyyy")}
+          </span>
+          <button
+            type="button"
+            onClick={() => setMonth(addMonths(month, 1))}
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted transition-colors"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M9 5L16 12L9 19"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </button>
         </div>
 
         <div className="grid grid-cols-7 mb-2">
           {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => (
-            <div key={d} className="text-center text-[10px] md:text-[12px] font-bold text-muted-foreground py-1">{d}</div>
+            <div
+              key={d}
+              className="text-center text-[10px] md:text-[12px] font-bold text-muted-foreground py-1"
+            >
+              {d}
+            </div>
           ))}
         </div>
 
@@ -128,7 +166,10 @@ export function CalendarView({ events, bazarDuties, activityLogs }: { events: an
             }
 
             return (
-              <button key={day.toISOString()} type="button" onClick={() => setSelectedDay(day)}
+              <button
+                key={day.toISOString()}
+                type="button"
+                onClick={() => setSelectedDay(day)}
                 className={`relative aspect-square rounded-xl flex flex-col items-center justify-center transition-all ${cellBg} ${cellText}`}
               >
                 <span className="text-[12px] md:text-[13px] font-bold">{format(day, "d")}</span>
@@ -147,24 +188,37 @@ export function CalendarView({ events, bazarDuties, activityLogs }: { events: an
         <div className="flex flex-wrap gap-3 mt-4 pt-3 border-t border-border">
           <div className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-md bg-primary/10 border border-[#6a4fd844]" />
-            <span className="text-[10px] md:text-[12px] font-semibold text-muted-foreground">📅 Today</span>
+            <span className="text-[10px] md:text-[12px] font-semibold text-muted-foreground">
+              📅 Today
+            </span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-md bg-[#d98a1c]/10 border border-[#d98a1c44]" />
-            <span className="text-[10px] md:text-[12px] font-semibold text-muted-foreground">📅 Event</span>
+            <span className="text-[10px] md:text-[12px] font-semibold text-muted-foreground">
+              📅 Event
+            </span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-md bg-[#fdeccb] border border-[#c8790b44]" />
-            <span className="text-[10px] md:text-[12px] font-semibold text-muted-foreground">🛒 Bazar Duty</span>
+            <span className="text-[10px] md:text-[12px] font-semibold text-muted-foreground">
+              🛒 Bazar Duty
+            </span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-md bg-[#ede9fe] border border-[#6a4fd844]" />
-            <span className="text-[10px] md:text-[12px] font-semibold text-muted-foreground">👤 Activity</span>
+            <span className="text-[10px] md:text-[12px] font-semibold text-muted-foreground">
+              👤 Activity
+            </span>
           </div>
         </div>
       </div>
 
-      <Dialog open={!!selectedDay} onOpenChange={(open) => { if (!open) setSelectedDay(null); }}>
+      <Dialog
+        open={!!selectedDay}
+        onOpenChange={(open) => {
+          if (!open) setSelectedDay(null);
+        }}
+      >
         <DialogContent className="max-w-sm rounded-2xl">
           <DialogHeader>
             <DialogTitle className="text-[15px] font-bold text-foreground">
@@ -175,31 +229,63 @@ export function CalendarView({ events, bazarDuties, activityLogs }: { events: an
             <div className="space-y-2 max-h-[50vh] overflow-y-auto">
               {selectedItems.map((item: any) =>
                 item._kind === "bazar" ? (
-                  <div key={item.id} className="flex items-start gap-3 rounded-xl p-3" style={{ background: BAZAR_BG }}>
+                  <div
+                    key={item.id}
+                    className="flex items-start gap-3 rounded-xl p-3"
+                    style={{ background: BAZAR_BG }}
+                  >
                     <span className="text-[16px] leading-none mt-0.5">🛒</span>
                     <div className="flex-1 min-w-0">
-                      <span className="text-[10px] font-bold" style={{ color: BAZAR_COLOR }}>Bazar Duty</span>
-                      <p className="text-[13px] font-semibold text-foreground mt-0.5 leading-snug">{item.user_name}</p>
+                      <span className="text-[10px] font-bold" style={{ color: BAZAR_COLOR }}>
+                        Bazar Duty
+                      </span>
+                      <p className="text-[13px] font-semibold text-foreground mt-0.5 leading-snug">
+                        {item.user_name}
+                      </p>
                     </div>
                   </div>
                 ) : item._kind === "activity" ? (
-                  <div key={item.id} className="flex items-start gap-3 rounded-xl p-3" style={{ background: ACTIVITY_BG }}>
+                  <div
+                    key={item.id}
+                    className="flex items-start gap-3 rounded-xl p-3"
+                    style={{ background: ACTIVITY_BG }}
+                  >
                     <span className="text-[16px] leading-none mt-0.5">👤</span>
                     <div className="flex-1 min-w-0">
-                      <span className="text-[10px] font-bold" style={{ color: ACTIVITY_COLOR }}>{item.label}</span>
-                      <p className="text-[13px] font-semibold text-foreground mt-0.5 leading-snug">{item.message}</p>
+                      <span className="text-[10px] font-bold" style={{ color: ACTIVITY_COLOR }}>
+                        {item.label}
+                      </span>
+                      <p className="text-[13px] font-semibold text-foreground mt-0.5 leading-snug">
+                        {item.message}
+                      </p>
                     </div>
                   </div>
                 ) : (
-                  <div key={item.id} className="flex items-start gap-3 rounded-xl p-3" style={{ background: EVENT_BG }}>
+                  <div
+                    key={item.id}
+                    className="flex items-start gap-3 rounded-xl p-3"
+                    style={{ background: EVENT_BG }}
+                  >
                     <span className="text-[16px] leading-none mt-0.5">📅</span>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-bold" style={{ color: EVENT_COLOR }}>Event</span>
-                        {item.author_name && <span className="text-[10px] text-muted-foreground">by {item.author_name}</span>}
+                        <span className="text-[10px] font-bold" style={{ color: EVENT_COLOR }}>
+                          Event
+                        </span>
+                        {item.author_name && (
+                          <span className="text-[10px] text-muted-foreground">
+                            by {item.author_name}
+                          </span>
+                        )}
                       </div>
-                      <p className="text-[13px] font-semibold text-foreground mt-0.5 leading-snug">{item.title}</p>
-                      {item.description && <p className="text-[11px] text-muted-foreground mt-0.5">{item.description}</p>}
+                      <p className="text-[13px] font-semibold text-foreground mt-0.5 leading-snug">
+                        {item.title}
+                      </p>
+                      {item.description && (
+                        <p className="text-[11px] text-muted-foreground mt-0.5">
+                          {item.description}
+                        </p>
+                      )}
                     </div>
                   </div>
                 )

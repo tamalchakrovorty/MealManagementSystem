@@ -45,7 +45,12 @@ export function CreateMessDialog({ defaultOpen }: { defaultOpen?: boolean }) {
           <button className="w-full bg-primary text-primary-foreground rounded-2xl py-4 text-[15.5px] font-bold flex items-center justify-center gap-2.5">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
               <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.8" />
-              <path d="M12 8V16M8 12H16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              <path
+                d="M12 8V16M8 12H16"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
             </svg>
             Create Mess
           </button>
@@ -56,7 +61,13 @@ export function CreateMessDialog({ defaultOpen }: { defaultOpen?: boolean }) {
         <div className="flex items-center gap-4 px-5 pt-5 pb-3">
           <button onClick={() => setOpen(false)} className="text-foreground">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M19 12H5M5 12L12 19M5 12L12 5"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </button>
           <span className="text-lg font-bold">Create Mess</span>
@@ -64,7 +75,10 @@ export function CreateMessDialog({ defaultOpen }: { defaultOpen?: boolean }) {
 
         {/* Illustration */}
         <div className="px-5 mb-5">
-          <div className="bg-card rounded-2xl p-2.5" style={{ boxShadow: "0 2px 8px rgba(0,0,0,0.03)" }}>
+          <div
+            className="bg-card rounded-2xl p-2.5"
+            style={{ boxShadow: "0 2px 8px rgba(0,0,0,0.03)" }}
+          >
             <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" className="w-full block">
               <ellipse cx="160" cy="165" rx="140" ry="14" fill="#e3e6f0" />
               <polygon points="160,20 235,65 85,65" fill="#3f5478" />
@@ -72,7 +86,15 @@ export function CreateMessDialog({ defaultOpen }: { defaultOpen?: boolean }) {
               <rect x="160" y="42" width="16" height="16" fill="#7fa8d8" />
               <rect x="140" y="100" width="34" height="50" fill="#6b4527" />
               <circle cx="168" cy="126" r="2" fill="#f0c060" />
-              <rect x="185" y="90" width="26" height="26" fill="#f2f5fa" stroke="#3f5478" strokeWidth="2" />
+              <rect
+                x="185"
+                y="90"
+                width="26"
+                height="26"
+                fill="#f2f5fa"
+                stroke="#3f5478"
+                strokeWidth="2"
+              />
               <line x1="198" y1="90" x2="198" y2="116" stroke="#3f5478" strokeWidth="2" />
               <line x1="185" y1="103" x2="211" y2="103" stroke="#3f5478" strokeWidth="2" />
               <polygon points="150,150 164,150 178,178 136,178" fill="#e8c98a" />

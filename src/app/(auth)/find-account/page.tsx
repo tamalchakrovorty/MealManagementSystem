@@ -35,7 +35,8 @@ export default function FindAccountPage() {
     return score;
   };
   const pwScore = getPasswordStrength(newPassword);
-  const pwLabel = pwScore <= 1 ? "Weak" : pwScore === 2 ? "Fair" : pwScore === 3 ? "Good" : "Strong";
+  const pwLabel =
+    pwScore <= 1 ? "Weak" : pwScore === 2 ? "Fair" : pwScore === 3 ? "Good" : "Strong";
   const pwColor = pwScore <= 1 ? "#e5484d" : pwScore === 2 ? "#d98a1c" : "#3CB878";
   const pwWidth = `${(pwScore / 4) * 100}%`;
   const hasMinLen = newPassword.length >= 8;
@@ -43,7 +44,8 @@ export default function FindAccountPage() {
   const hasNumber = /[0-9]/.test(newPassword);
   const hasSpecial = /[^A-Za-z0-9]/.test(newPassword);
   const allRequirementsMet = hasMinLen && hasUpper && hasNumber && hasSpecial;
-  const canSubmit = allRequirementsMet && newPassword === confirmPassword && confirmPassword.length > 0;
+  const canSubmit =
+    allRequirementsMet && newPassword === confirmPassword && confirmPassword.length > 0;
 
   // OTP countdown timer
   useEffect(() => {
@@ -242,18 +244,35 @@ export default function FindAccountPage() {
             className="w-9 h-9 flex items-center justify-center bg-[#F7F7FB] rounded-xl shrink-0"
           >
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-              <path d="M12.5 15.5L6.5 10L12.5 4.5" stroke="#1B1B23" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M12.5 15.5L6.5 10L12.5 4.5"
+                stroke="#1B1B23"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </Link>
         )}
         {step === "verified" && (
           <button
             type="button"
-            onClick={() => { setStep("found"); setError(""); setNewPassword(""); setConfirmPassword(""); }}
+            onClick={() => {
+              setStep("found");
+              setError("");
+              setNewPassword("");
+              setConfirmPassword("");
+            }}
             className="shrink-0"
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M12.5 15.5L6.5 10L12.5 4.5" stroke="#1B1B23" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M12.5 15.5L6.5 10L12.5 4.5"
+                stroke="#1B1B23"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </button>
         )}
@@ -273,8 +292,22 @@ export default function FindAccountPage() {
             <circle cx="85" cy="85" r="54" fill="#FFFFFF" stroke="#C7CFE6" strokeWidth="9" />
             <circle cx="85" cy="85" r="30" fill="#EEEBFA" />
             <circle cx="85" cy="70" r="12" fill="#4F7CFF" />
-            <path d="M64 104C64 92.5 73 84 85 84C97 84 106 92.5 106 104" stroke="#4F7CFF" strokeWidth="9" strokeLinecap="round" fill="none" />
-            <rect x="77" y="132" width="17" height="72" rx="8.5" fill="#2E3958" transform="rotate(45 85 85)" />
+            <path
+              d="M64 104C64 92.5 73 84 85 84C97 84 106 92.5 106 104"
+              stroke="#4F7CFF"
+              strokeWidth="9"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <rect
+              x="77"
+              y="132"
+              width="17"
+              height="72"
+              rx="8.5"
+              fill="#2E3958"
+              transform="rotate(45 85 85)"
+            />
           </svg>
         </div>
       )}
@@ -290,7 +323,13 @@ export default function FindAccountPage() {
             <circle cx="70" cy="55" r="15" fill="#6C5DD3" />
             <path d="M45 96C45 79 56 68 70 68C84 68 95 79 95 96" fill="#8577E0" />
             <circle cx="98" cy="94" r="15" fill="#3CB878" stroke="#fff" strokeWidth="3" />
-            <path d="M91 94l4.5 4.5L106 88" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M91 94l4.5 4.5L106 88"
+              stroke="#fff"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </div>
       )}
@@ -305,11 +344,33 @@ export default function FindAccountPage() {
 
           <form onSubmit={handleSearch} className="space-y-3.5">
             <div>
-              <label className="block text-[13px] font-semibold text-[#222] mb-2">Email Address</label>
+              <label className="block text-[13px] font-semibold text-[#222] mb-2">
+                Email Address
+              </label>
               <div className="bg-[#F7F7FB] border-[1.5px] border-[#ECECF4] rounded-[14px] px-3.5 py-3 flex items-center gap-2.5 focus-within:border-[#6C5DD3] focus-within:bg-white transition-all">
-                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" className="text-[#8A8A9E] shrink-0">
-                  <rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" strokeWidth="1.5" />
-                  <path d="M3 5.5L10 11L17 5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  className="text-[#8A8A9E] shrink-0"
+                >
+                  <rect
+                    x="2.5"
+                    y="4.5"
+                    width="15"
+                    height="11"
+                    rx="2"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                  <path
+                    d="M3 5.5L10 11L17 5.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
                 <input
                   type="email"
@@ -322,10 +383,23 @@ export default function FindAccountPage() {
             </div>
 
             <div>
-              <label className="block text-[13px] font-semibold text-[#222] mb-2">Phone Number</label>
+              <label className="block text-[13px] font-semibold text-[#222] mb-2">
+                Phone Number
+              </label>
               <div className="bg-[#F7F7FB] border-[1.5px] border-[#ECECF4] rounded-[14px] px-3.5 py-3 flex items-center gap-2.5 focus-within:border-[#6C5DD3] focus-within:bg-white transition-all">
-                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" className="text-[#8A8A9E] shrink-0">
-                  <path d="M6.5 3H4.8C4.1 3 3.5 3.6 3.5 4.3C3.5 11.6 9.4 17.5 16.7 17.5C17.4 17.5 18 16.9 18 16.2V14.5L14.5 12.5L13 14C11 13 9 11 8 9L9.5 7.5L7.5 4L6.5 3Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  className="text-[#8A8A9E] shrink-0"
+                >
+                  <path
+                    d="M6.5 3H4.8C4.1 3 3.5 3.6 3.5 4.3C3.5 11.6 9.4 17.5 16.7 17.5C17.4 17.5 18 16.9 18 16.2V14.5L14.5 12.5L13 14C11 13 9 11 8 9L9.5 7.5L7.5 4L6.5 3Z"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinejoin="round"
+                  />
                 </svg>
                 <input
                   type="tel"
@@ -339,9 +413,14 @@ export default function FindAccountPage() {
 
             {error && (
               <div className="space-y-2">
-                <p className="text-sm text-[#e5484d] bg-[#e5484d]/10 px-3 py-2 rounded-lg">{error}</p>
-                <button type="button" onClick={() => setError("")}
-                  className="w-full text-[14px] text-[#6C5DD3] font-semibold py-2">
+                <p className="text-sm text-[#e5484d] bg-[#e5484d]/10 px-3 py-2 rounded-lg">
+                  {error}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setError("")}
+                  className="w-full text-[14px] text-[#6C5DD3] font-semibold py-2"
+                >
                   Search Again
                 </button>
               </div>
@@ -356,7 +435,10 @@ export default function FindAccountPage() {
               {loading ? "Searching..." : "Search Account"}
             </button>
 
-            <Link href="/login" className="block text-center text-[15px] text-[#6C5DD3] font-semibold mt-4">
+            <Link
+              href="/login"
+              className="block text-center text-[15px] text-[#6C5DD3] font-semibold mt-4"
+            >
               Back to Login
             </Link>
           </form>
@@ -369,7 +451,8 @@ export default function FindAccountPage() {
           <div className="text-center">
             <h2 className="text-[19px] font-bold text-[#1B1B23] mb-1">Check your email</h2>
             <p className="text-[13.5px] text-[#8A8A9E]">
-              If an account matches your details, we&apos;ve emailed a 6-digit reset code. Enter it below.
+              If an account matches your details, we&apos;ve emailed a 6-digit reset code. Enter it
+              below.
             </p>
           </div>
 
@@ -377,12 +460,27 @@ export default function FindAccountPage() {
           <div className="bg-[#F7F7FB] rounded-[18px] p-[18px] flex gap-3.5 items-center">
             <div className="w-12 h-12 rounded-full shrink-0 flex items-center justify-center bg-[#EDEBFA] text-[#6C5DD3]">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.6" />
-                <path d="M3.5 6.5L12 13L20.5 6.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                <rect
+                  x="3"
+                  y="5"
+                  width="18"
+                  height="14"
+                  rx="2.5"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                />
+                <path
+                  d="M3.5 6.5L12 13L20.5 6.5"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </div>
             <p className="text-[13px] text-[#8A8A9E] leading-relaxed">
-              For your privacy we never show account details here. Check the inbox (and Spam folder) of the email tied to your account.
+              For your privacy we never show account details here. Check the inbox (and Spam folder)
+              of the email tied to your account.
             </p>
           </div>
 
@@ -390,7 +488,9 @@ export default function FindAccountPage() {
           <div className="bg-[#F7F7FB] rounded-[18px] p-5">
             <p className="text-[16px] font-bold text-[#1B1B23] mb-1">Enter OTP</p>
             <p className="text-[13px] text-[#8A8A9E] mb-4">
-              {sendingOtp ? "Sending the code to your email..." : "Enter the 6-digit code from your email"}
+              {sendingOtp
+                ? "Sending the code to your email..."
+                : "Enter the 6-digit code from your email"}
             </p>
             {error && (
               <p className="text-[13px] text-[#e5484d] bg-[#e5484d]/10 px-3 py-2 rounded-lg mb-4">
@@ -401,7 +501,9 @@ export default function FindAccountPage() {
               {otp.map((digit, i) => (
                 <input
                   key={i}
-                  ref={(el) => { otpRefs.current[i] = el; }}
+                  ref={(el) => {
+                    otpRefs.current[i] = el;
+                  }}
                   type="text"
                   inputMode="numeric"
                   maxLength={1}
@@ -446,8 +548,19 @@ export default function FindAccountPage() {
             }}
           >
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-              <path d="M10 2L16.5 4.5V9.5C16.5 13.5 13.7 17 10 18C6.3 17 3.5 13.5 3.5 9.5V4.5L10 2Z" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
-              <path d="M7 10L9 12L13 8" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M10 2L16.5 4.5V9.5C16.5 13.5 13.7 17 10 18C6.3 17 3.5 13.5 3.5 9.5V4.5L10 2Z"
+                stroke="#fff"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M7 10L9 12L13 8"
+                stroke="#fff"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
             {verifying ? "Verifying..." : "Verify OTP"}
           </button>
@@ -472,7 +585,13 @@ export default function FindAccountPage() {
             className="w-full bg-[#EDEBFA] border-none rounded-[14px] py-[15px] text-[14.5px] font-bold text-[#6C5DD3] flex items-center justify-center gap-2"
           >
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
-              <path d="M12.5 15.5L6.5 10L12.5 4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M12.5 15.5L6.5 10L12.5 4.5"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
             No, this is not my account
           </button>
@@ -489,7 +608,9 @@ export default function FindAccountPage() {
           <div className="space-y-5 pt-3">
             {/* New Password */}
             <div>
-              <label className="block text-[13px] font-semibold text-[#1B1B23] mb-2">New Password</label>
+              <label className="block text-[13px] font-semibold text-[#1B1B23] mb-2">
+                New Password
+              </label>
               <div className="bg-[#F5F5FA] border-[1.5px] border-[#ECECF4] rounded-[24px] px-4 py-3.5 flex items-center gap-2.5 focus-within:border-[#6C5DD3] focus-within:bg-white transition-all">
                 <input
                   type={showPassword ? "text" : "password"}
@@ -498,16 +619,38 @@ export default function FindAccountPage() {
                   onChange={(e) => setNewPassword(e.target.value)}
                   className="flex-1 bg-transparent outline-none text-[17px] text-[#1B1B23] placeholder:text-[#B3B3C2] placeholder:text-[15px] placeholder:tracking-normal"
                 />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="text-[#8A8A9E] shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="text-[#8A8A9E] shrink-0"
+                >
                   {showPassword ? (
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                      <path d="M1.5 10C1.5 10 4.5 4 10 4C15.5 4 18.5 10 18.5 10C18.5 10 15.5 16 10 16C4.5 16 1.5 10 1.5 10Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                      <path
+                        d="M1.5 10C1.5 10 4.5 4 10 4C15.5 4 18.5 10 18.5 10C18.5 10 15.5 16 10 16C4.5 16 1.5 10 1.5 10Z"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinejoin="round"
+                      />
                       <circle cx="10" cy="10" r="2.5" stroke="currentColor" strokeWidth="1.5" />
-                      <line x1="3" y1="3" x2="17" y2="17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                      <line
+                        x1="3"
+                        y1="3"
+                        x2="17"
+                        y2="17"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                      />
                     </svg>
                   ) : (
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                      <path d="M1.5 10C1.5 10 4.5 4 10 4C15.5 4 18.5 10 18.5 10C18.5 10 15.5 16 10 16C4.5 16 1.5 10 1.5 10Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                      <path
+                        d="M1.5 10C1.5 10 4.5 4 10 4C15.5 4 18.5 10 18.5 10C18.5 10 15.5 16 10 16C4.5 16 1.5 10 1.5 10Z"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinejoin="round"
+                      />
                       <circle cx="10" cy="10" r="2.5" stroke="currentColor" strokeWidth="1.5" />
                     </svg>
                   )}
@@ -517,16 +660,23 @@ export default function FindAccountPage() {
               {newPassword.length > 0 && (
                 <div className="flex items-center gap-2.5 mt-2">
                   <div className="flex-1 h-[5px] bg-[#ECECF4] rounded-[3px] overflow-hidden">
-                    <div className="h-full rounded-[3px] transition-all duration-300" style={{ width: pwWidth, background: pwColor }} />
+                    <div
+                      className="h-full rounded-[3px] transition-all duration-300"
+                      style={{ width: pwWidth, background: pwColor }}
+                    />
                   </div>
-                  <span className="text-[12px] font-semibold shrink-0" style={{ color: pwColor }}>{pwLabel}</span>
+                  <span className="text-[12px] font-semibold shrink-0" style={{ color: pwColor }}>
+                    {pwLabel}
+                  </span>
                 </div>
               )}
             </div>
 
             {/* Confirm Password */}
             <div>
-              <label className="block text-[13px] font-semibold text-[#1B1B23] mb-2">Confirm New Password</label>
+              <label className="block text-[13px] font-semibold text-[#1B1B23] mb-2">
+                Confirm New Password
+              </label>
               <div className="bg-[#F5F5FA] border-[1.5px] border-[#ECECF4] rounded-[24px] px-4 py-3.5 flex items-center gap-2.5 focus-within:border-[#6C5DD3] focus-within:bg-white transition-all">
                 <input
                   type={showPassword ? "text" : "password"}
@@ -535,16 +685,38 @@ export default function FindAccountPage() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   className="flex-1 bg-transparent outline-none text-[17px] text-[#1B1B23] placeholder:text-[#B3B3C2] placeholder:text-[15px] placeholder:tracking-normal"
                 />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="text-[#8A8A9E] shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="text-[#8A8A9E] shrink-0"
+                >
                   {showPassword ? (
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                      <path d="M1.5 10C1.5 10 4.5 4 10 4C15.5 4 18.5 10 18.5 10C18.5 10 15.5 16 10 16C4.5 16 1.5 10 1.5 10Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                      <path
+                        d="M1.5 10C1.5 10 4.5 4 10 4C15.5 4 18.5 10 18.5 10C18.5 10 15.5 16 10 16C4.5 16 1.5 10 1.5 10Z"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinejoin="round"
+                      />
                       <circle cx="10" cy="10" r="2.5" stroke="currentColor" strokeWidth="1.5" />
-                      <line x1="3" y1="3" x2="17" y2="17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                      <line
+                        x1="3"
+                        y1="3"
+                        x2="17"
+                        y2="17"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                      />
                     </svg>
                   ) : (
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                      <path d="M1.5 10C1.5 10 4.5 4 10 4C15.5 4 18.5 10 18.5 10C18.5 10 15.5 16 10 16C4.5 16 1.5 10 1.5 10Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                      <path
+                        d="M1.5 10C1.5 10 4.5 4 10 4C15.5 4 18.5 10 18.5 10C18.5 10 15.5 16 10 16C4.5 16 1.5 10 1.5 10Z"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinejoin="round"
+                      />
                       <circle cx="10" cy="10" r="2.5" stroke="currentColor" strokeWidth="1.5" />
                     </svg>
                   )}
@@ -554,7 +726,9 @@ export default function FindAccountPage() {
 
             {/* Requirements card */}
             <div className="bg-[#F5F5FA] rounded-[16px] p-4">
-              <p className="text-[13px] font-semibold text-[#1B1B23] mb-2.5">Password must contain:</p>
+              <p className="text-[13px] font-semibold text-[#1B1B23] mb-2.5">
+                Password must contain:
+              </p>
               <ul className="space-y-2">
                 {[
                   { label: "At least 8 characters", met: hasMinLen },
@@ -562,14 +736,35 @@ export default function FindAccountPage() {
                   { label: "One number", met: hasNumber },
                   { label: "One special character", met: hasSpecial },
                 ].map((req) => (
-                  <li key={req.label} className="flex items-center gap-2 text-[13px] text-[#1B1B23]">
+                  <li
+                    key={req.label}
+                    className="flex items-center gap-2 text-[13px] text-[#1B1B23]"
+                  >
                     {req.met ? (
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="shrink-0">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        className="shrink-0"
+                      >
                         <circle cx="8" cy="8" r="8" fill="#3CB878" />
-                        <path d="M4.5 8.2L6.8 10.5L11.5 5.5" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        <path
+                          d="M4.5 8.2L6.8 10.5L11.5 5.5"
+                          stroke="#fff"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
                       </svg>
                     ) : (
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="shrink-0">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        className="shrink-0"
+                      >
                         <circle cx="8" cy="8" r="7.5" stroke="#ECECF4" />
                       </svg>
                     )}
@@ -595,7 +790,10 @@ export default function FindAccountPage() {
             </button>
 
             {/* Back to Login */}
-            <Link href="/login" className="block w-full text-center text-[15px] text-[#6C5DD3] font-semibold">
+            <Link
+              href="/login"
+              className="block w-full text-center text-[15px] text-[#6C5DD3] font-semibold"
+            >
               Back to Login
             </Link>
           </div>
@@ -608,7 +806,13 @@ export default function FindAccountPage() {
           <div className="bg-[#d9f2e0] rounded-2xl p-5">
             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" className="mx-auto mb-3">
               <circle cx="12" cy="12" r="10" stroke="#1fae70" strokeWidth="2" />
-              <path d="M8 12L11 15L16 9" stroke="#1fae70" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M8 12L11 15L16 9"
+                stroke="#1fae70"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
             <p className="text-[15px] font-bold text-[#1a6b40]">Password Reset Successful!</p>
             <p className="text-sm text-[#3a8a5a] mt-1">You can now login with your new password.</p>

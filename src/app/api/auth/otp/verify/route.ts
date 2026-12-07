@@ -38,21 +38,22 @@ export async function POST(request: Request) {
   if (purpose === "password-reset") {
     const payload = lookupToken ? await verifyLookupToken(lookupToken) : null;
     if (!payload) {
-      return NextResponse.json({ error: "Your reset session expired. Please start over." }, { status: 403 });
+      return NextResponse.json(
+        { error: "Your reset session expired. Please start over." },
+        { status: 403 }
+      );
     }
-    user = await queryOne<UserRow>(
-      "SELECT id, email, name FROM users WHERE id = $1",
-      [payload.userId]
-    );
+    user = await queryOne<UserRow>("SELECT id, email, name FROM users WHERE id = $1", [
+      payload.userId,
+    ]);
   } else {
     const normalized = normalizeEmail(email);
     if (!normalized) {
       return NextResponse.json({ error: "Email is required" }, { status: 400 });
     }
-    user = await queryOne<UserRow>(
-      "SELECT id, email, name FROM users WHERE email = $1",
-      [normalized]
-    );
+    user = await queryOne<UserRow>("SELECT id, email, name FROM users WHERE email = $1", [
+      normalized,
+    ]);
   }
 
   // Generic error so the response can't confirm whether an account exists.

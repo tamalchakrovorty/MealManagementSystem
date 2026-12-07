@@ -15,8 +15,11 @@ export function StockAccessRequest({ messId }: { messId: string }) {
       body: JSON.stringify({ messId }),
     });
     const data = await res.json();
-    if (!res.ok) { popup.error(data.error); }
-    else { popup.success("Stock access request sent to manager"); }
+    if (!res.ok) {
+      popup.error(data.error);
+    } else {
+      popup.success("Stock access request sent to manager");
+    }
     setLoading(false);
   };
 

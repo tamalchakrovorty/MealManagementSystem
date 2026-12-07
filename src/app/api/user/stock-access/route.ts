@@ -16,7 +16,10 @@ export async function POST(request: Request) {
   );
 
   if (existing) {
-    return NextResponse.json({ error: "You already have a pending stock access request" }, { status: 409 });
+    return NextResponse.json(
+      { error: "You already have a pending stock access request" },
+      { status: 409 }
+    );
   }
 
   await queryOne(

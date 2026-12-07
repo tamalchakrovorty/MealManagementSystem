@@ -22,7 +22,10 @@ export async function POST(request: Request) {
 
   const { requestId, mess_id, userId } = body;
   if (!requestId || !mess_id || !userId) {
-    return NextResponse.json({ error: "requestId, mess_id and userId are required" }, { status: 400 });
+    return NextResponse.json(
+      { error: "requestId, mess_id and userId are required" },
+      { status: 400 }
+    );
   }
 
   // Only managers/moderators of THIS mess may approve joins.

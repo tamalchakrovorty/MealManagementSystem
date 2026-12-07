@@ -16,7 +16,5 @@ module.exports = {
       { tsconfig: { esModuleInterop: true, allowJs: true, module: "commonjs" } },
     ],
   },
-  transformIgnorePatterns: [
-    "node_modules/(?!(jose|bcryptjs)/)",
-  ],
+  transformIgnorePatterns: ["node_modules/(?!(jose|bcryptjs)/)"],
 };

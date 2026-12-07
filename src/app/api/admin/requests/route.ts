@@ -5,10 +5,7 @@ import { requireMessMembership } from "@/lib/auth";
 export async function PUT(request: Request) {
   const { requestId, status } = await request.json();
 
-  const req = await queryOne(
-    "SELECT * FROM requests WHERE id = $1",
-    [requestId]
-  );
+  const req = await queryOne("SELECT * FROM requests WHERE id = $1", [requestId]);
   if (!req) return NextResponse.json({ error: "Request not found" }, { status: 404 });
 
   // If leave request, only the manager can accept/reject
@@ -21,10 +18,10 @@ export async function PUT(request: Request) {
     try {
       await client.query("BEGIN");
 
-      await client.query(
-        `UPDATE requests SET status = $1, updated_at = NOW() WHERE id = $2`,
-        [status, requestId]
-      );
+      await client.query(`UPDATE requests SET status = $1, updated_at = NOW() WHERE id = $2`, [
+        status,
+        requestId,
+      ]);
 
       if (status === "approved") {
         await client.query(
@@ -34,7 +31,11 @@ export async function PUT(request: Request) {
         await client.query(
           `INSERT INTO notifications (user_id, mess_id, type, message)
            VALUES ($1, $2, 'leave', $3)`,
-          [req.user_id, req.mess_id, `Your leave request has been approved. You are no longer a member of this mess.`]
+          [
+            req.user_id,
+            req.mess_id,
+            `Your leave request has been approved. You are no longer a member of this mess.`,
+          ]
         );
       } else if (status === "rejected") {
         await client.query(
@@ -59,10 +60,10 @@ export async function PUT(request: Request) {
   const auth = await requireMessMembership((req as any).mess_id, ["manager", "moderator"]);
   if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status });
 
-  await queryOne(
-    `UPDATE requests SET status = $1, updated_at = NOW() WHERE id = $2`,
-    [status, requestId]
-  );
+  await queryOne(`UPDATE requests SET status = $1, updated_at = NOW() WHERE id = $2`, [
+    status,
+    requestId,
+  ]);
 
   // Supersede older approved meal_off requests when a new one is approved
   if (status === "approved" && req.type === "meal_off" && req.details) {
@@ -84,7 +85,10 @@ export async function PUT(request: Request) {
   }
 
   // Notify user about meal_off/meal_on approval or rejection
-  if ((req.type === "meal_off" || req.type === "meal_on") && (status === "approved" || status === "rejected")) {
+  if (
+    (req.type === "meal_off" || req.type === "meal_on") &&
+    (status === "approved" || status === "rejected")
+  ) {
     const label = req.type === "meal_off" ? "Meal OFF" : "Meal ON";
     const action = status === "approved" ? "approved" : "rejected";
     await queryOne(

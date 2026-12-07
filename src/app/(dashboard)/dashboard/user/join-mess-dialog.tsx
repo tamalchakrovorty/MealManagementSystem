@@ -4,7 +4,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { popup } from "@/lib/popup";
 
 export function JoinMessDialog({ defaultOpen }: { defaultOpen?: boolean }) {
@@ -46,8 +53,19 @@ export function JoinMessDialog({ defaultOpen }: { defaultOpen?: boolean }) {
           <button className="w-full bg-card text-primary border-[1.6px] border-border rounded-2xl py-4 text-[15.5px] font-bold flex items-center justify-center gap-2.5">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
               <circle cx="9" cy="8" r="3" stroke="currentColor" strokeWidth="1.8" />
-              <path d="M3 20C3 16.7 5.7 14 9 14C10.5 14 11.9 14.6 12.9 15.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              <path d="M15 10L17 12L21 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M3 20C3 16.7 5.7 14 9 14C10.5 14 11.9 14.6 12.9 15.5"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+              <path
+                d="M15 10L17 12L21 8"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
             Join Mess
           </button>
@@ -56,9 +74,7 @@ export function JoinMessDialog({ defaultOpen }: { defaultOpen?: boolean }) {
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Join an Existing Mess</DialogTitle>
-          <DialogDescription>
-            Enter the mess code shared by your mess manager.
-          </DialogDescription>
+          <DialogDescription>Enter the mess code shared by your mess manager.</DialogDescription>
         </DialogHeader>
         <form onSubmit={handleJoin} className="space-y-4">
           <div className="space-y-2">

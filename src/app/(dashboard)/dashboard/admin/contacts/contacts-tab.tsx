@@ -19,7 +19,13 @@ const CATEGORIES = [
   "Custom",
 ];
 
-export function ContactsTab({ messId, contacts }: { messId: string; contacts: Record<string, string>[] }) {
+export function ContactsTab({
+  messId,
+  contacts,
+}: {
+  messId: string;
+  contacts: Record<string, string>[];
+}) {
   const router = useRouter();
   const [tab, setTab] = useState<"add" | "list">("add");
   const [name, setName] = useState("");
@@ -124,7 +130,9 @@ export function ContactsTab({ messId, contacts }: { messId: string; contacts: Re
             type="button"
             onClick={() => setTab("add")}
             className={`flex-1 py-2.5 rounded-[10px] text-[13px] font-bold transition-all ${
-              tab === "add" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground"
+              tab === "add"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground"
             }`}
           >
             Add Contact
@@ -133,7 +141,9 @@ export function ContactsTab({ messId, contacts }: { messId: string; contacts: Re
             type="button"
             onClick={() => setTab("list")}
             className={`flex-1 py-2.5 rounded-[10px] text-[13px] font-bold transition-all ${
-              tab === "list" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground"
+              tab === "list"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground"
             }`}
           >
             All Contacts
@@ -141,7 +151,9 @@ export function ContactsTab({ messId, contacts }: { messId: string; contacts: Re
         </div>
         {tab === "add" ? (
           <div className="bg-card rounded-[18px] p-4 md:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-border">
-            <h3 className="text-[15px] md:text-[17px] font-bold mb-3 md:mb-4">{editingId ? "Edit Contact" : "Add Contact"}</h3>
+            <h3 className="text-[15px] md:text-[17px] font-bold mb-3 md:mb-4">
+              {editingId ? "Edit Contact" : "Add Contact"}
+            </h3>
             <form onSubmit={handleSubmit} className="space-y-3">
               <div className="flex flex-col gap-2 md:flex-row">
                 <input
@@ -166,7 +178,9 @@ export function ContactsTab({ messId, contacts }: { messId: string; contacts: Re
                   className="flex-1 border border-input rounded-xl px-3 py-2.5 md:py-3 text-sm outline-none focus:border-primary transition-colors bg-card"
                 >
                   {CATEGORIES.map((c) => (
-                    <option key={c} value={c}>{c}</option>
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
                   ))}
                 </select>
                 {category === "Custom" && (
@@ -214,8 +228,12 @@ export function ContactsTab({ messId, contacts }: { messId: string; contacts: Re
                   <div key={contact.id} className="py-3 border-b border-border last:border-0">
                     <div className="flex items-center justify-between mb-1.5">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="text-sm md:text-[15px] font-semibold text-foreground truncate">{contact.name}</span>
-                        <span className={`text-[10px] md:text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${categoryColor(contact.category)}`}>
+                        <span className="text-sm md:text-[15px] font-semibold text-foreground truncate">
+                          {contact.name}
+                        </span>
+                        <span
+                          className={`text-[10px] md:text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${categoryColor(contact.category)}`}
+                        >
                           {contact.category}
                         </span>
                       </div>
@@ -224,20 +242,53 @@ export function ContactsTab({ messId, contacts }: { messId: string; contacts: Re
                           onClick={() => handleEdit(contact)}
                           className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center hover:bg-primary/10 transition-colors"
                         >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-muted-foreground"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
-                      </button>
-                      <button
-                        onClick={() => handleDelete(contact.id)}
-                        className="w-8 h-8 rounded-lg bg-[#fadada] flex items-center justify-center hover:bg-[#f8d0d0] transition-colors"
-                      >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" stroke="#e5484d" strokeWidth="2" strokeLinecap="round"/></svg>
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            className="text-muted-foreground"
+                          >
+                            <path
+                              d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                            />
+                            <path
+                              d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                            />
+                          </svg>
+                        </button>
+                        <button
+                          onClick={() => handleDelete(contact.id)}
+                          className="w-8 h-8 rounded-lg bg-[#fadada] flex items-center justify-center hover:bg-[#f8d0d0] transition-colors"
+                        >
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                            <path
+                              d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"
+                              stroke="#e5484d"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                            />
+                          </svg>
                         </button>
                       </div>
                     </div>
                     <div className="flex items-center gap-2 text-xs md:text-[13px] text-muted-foreground">
-                      <a href={`tel:${contact.phone}`} className="font-semibold text-primary hover:underline">{contact.phone}</a>
+                      <a
+                        href={`tel:${contact.phone}`}
+                        className="font-semibold text-primary hover:underline"
+                      >
+                        {contact.phone}
+                      </a>
                       {contact.description && <span className="text-[#bbb]">|</span>}
-                      {contact.description && <span className="truncate">{contact.description}</span>}
+                      {contact.description && (
+                        <span className="truncate">{contact.description}</span>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -245,9 +296,28 @@ export function ContactsTab({ messId, contacts }: { messId: string; contacts: Re
             ) : (
               <div className="text-center py-8">
                 <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mx-auto mb-3">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-muted-foreground">
-                    <rect x="5" y="2" width="14" height="20" rx="2" stroke="currentColor" strokeWidth="2" />
-                    <path d="M9 10H15M9 14H13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className="text-muted-foreground"
+                  >
+                    <rect
+                      x="5"
+                      y="2"
+                      width="14"
+                      height="20"
+                      rx="2"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    />
+                    <path
+                      d="M9 10H15M9 14H13"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
                   </svg>
                 </div>
                 <p className="text-[14px] text-muted-foreground">No contacts added yet</p>
@@ -260,7 +330,9 @@ export function ContactsTab({ messId, contacts }: { messId: string; contacts: Re
       {/* Desktop: Side by side */}
       <div className="hidden md:grid md:grid-cols-[1fr_1.5fr] md:gap-5">
         <div className="bg-card rounded-[18px] p-4 md:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-border">
-          <h3 className="text-[15px] md:text-[17px] font-bold mb-3 md:mb-4">{editingId ? "Edit Contact" : "Add Contact"}</h3>
+          <h3 className="text-[15px] md:text-[17px] font-bold mb-3 md:mb-4">
+            {editingId ? "Edit Contact" : "Add Contact"}
+          </h3>
           <form onSubmit={handleSubmit} className="space-y-3">
             <div className="flex flex-col gap-2 md:flex-row">
               <input
@@ -285,7 +357,9 @@ export function ContactsTab({ messId, contacts }: { messId: string; contacts: Re
                 className="flex-1 border border-input rounded-xl px-3 py-2.5 md:py-3 text-sm outline-none focus:border-primary transition-colors bg-card"
               >
                 {CATEGORIES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
                 ))}
               </select>
               {category === "Custom" && (
@@ -333,8 +407,12 @@ export function ContactsTab({ messId, contacts }: { messId: string; contacts: Re
                 <div key={contact.id} className="py-3 border-b border-border last:border-0">
                   <div className="flex items-center justify-between mb-1.5">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-sm md:text-[15px] font-semibold text-foreground truncate">{contact.name}</span>
-                      <span className={`text-[10px] md:text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${categoryColor(contact.category)}`}>
+                      <span className="text-sm md:text-[15px] font-semibold text-foreground truncate">
+                        {contact.name}
+                      </span>
+                      <span
+                        className={`text-[10px] md:text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${categoryColor(contact.category)}`}
+                      >
                         {contact.category}
                       </span>
                     </div>
@@ -343,18 +421,49 @@ export function ContactsTab({ messId, contacts }: { messId: string; contacts: Re
                         onClick={() => handleEdit(contact)}
                         className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center hover:bg-primary/10 transition-colors"
                       >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-muted-foreground"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          className="text-muted-foreground"
+                        >
+                          <path
+                            d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                          />
+                          <path
+                            d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                          />
+                        </svg>
                       </button>
                       <button
                         onClick={() => handleDelete(contact.id)}
                         className="w-8 h-8 rounded-lg bg-[#fadada] flex items-center justify-center hover:bg-[#f8d0d0] transition-colors"
                       >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" stroke="#e5484d" strokeWidth="2" strokeLinecap="round"/></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                          <path
+                            d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"
+                            stroke="#e5484d"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                          />
+                        </svg>
                       </button>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 text-xs md:text-[13px] text-muted-foreground">
-                    <a href={`tel:${contact.phone}`} className="font-semibold text-primary hover:underline">{contact.phone}</a>
+                    <a
+                      href={`tel:${contact.phone}`}
+                      className="font-semibold text-primary hover:underline"
+                    >
+                      {contact.phone}
+                    </a>
                     {contact.description && <span className="text-[#bbb]">|</span>}
                     {contact.description && <span className="truncate">{contact.description}</span>}
                   </div>
@@ -362,11 +471,30 @@ export function ContactsTab({ messId, contacts }: { messId: string; contacts: Re
               ))}
             </div>
           ) : (
-              <div className="text-center py-8">
+            <div className="text-center py-8">
               <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mx-auto mb-3">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-muted-foreground">
-                  <rect x="5" y="2" width="14" height="20" rx="2" stroke="currentColor" strokeWidth="2" />
-                  <path d="M9 10H15M9 14H13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="text-muted-foreground"
+                >
+                  <rect
+                    x="5"
+                    y="2"
+                    width="14"
+                    height="20"
+                    rx="2"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                  <path
+                    d="M9 10H15M9 14H13"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </div>
               <p className="text-[14px] text-muted-foreground">No contacts added yet</p>

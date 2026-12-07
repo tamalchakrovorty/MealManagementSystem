@@ -1,7 +1,7 @@
 /**
  * Small DB-backed rate limiter.
  *
- * Uses a single `rate_limits` table (see src/db/migrations/002_security.sql)
+ * Uses a single `rate_limits` table (see db/migrations/002_security.sql)
  * so limits are shared across processes/instances (works on Vercel and on a
  * single self-hosted box). Falls back to an in-memory counter if the database
  * is unavailable so that a transient DB hiccup cannot lock everybody out.

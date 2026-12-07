@@ -9,14 +9,14 @@ export async function PATCH(request: Request) {
   const auth = await requireMessMembership(mess_id, ["manager", "moderator"]);
   if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status });
 
-  const notice = await queryOne(
-    `SELECT message FROM notices WHERE id = $1 AND mess_id = $2`,
-    [id, mess_id]
-  );
+  const notice = await queryOne(`SELECT message FROM notices WHERE id = $1 AND mess_id = $2`, [
+    id,
+    mess_id,
+  ]);
 
   if (notice) {
     await query(
-       `UPDATE notifications SET message = $1, edited_at = NOW(), read_at = NULL
+      `UPDATE notifications SET message = $1, edited_at = NOW(), read_at = NULL
        WHERE mess_id = $2 AND type IN ('announcement', 'group_notice', 'personal_notice') AND message = $3`,
       [message, mess_id, (notice as any).message]
     );
@@ -106,21 +106,20 @@ export async function DELETE(request: Request) {
 
   if (!notice) return NextResponse.json({ error: "Notice not found" }, { status: 404 });
 
-  const notifType = (notice as any).target_type === "group"
-    ? "group_notice"
-    : (notice as any).target_type === "individual"
-      ? "personal_notice"
-      : "announcement";
+  const notifType =
+    (notice as any).target_type === "group"
+      ? "group_notice"
+      : (notice as any).target_type === "individual"
+        ? "personal_notice"
+        : "announcement";
 
-  await query(
-    `DELETE FROM notifications WHERE mess_id = $1 AND type = $2 AND message = $3`,
-    [mess_id, notifType, (notice as any).message]
-  );
+  await query(`DELETE FROM notifications WHERE mess_id = $1 AND type = $2 AND message = $3`, [
+    mess_id,
+    notifType,
+    (notice as any).message,
+  ]);
 
-  await queryOne(
-    `DELETE FROM notices WHERE id = $1 AND mess_id = $2`,
-    [id, mess_id]
-  );
+  await queryOne(`DELETE FROM notices WHERE id = $1 AND mess_id = $2`, [id, mess_id]);
 
   invalidateTags(["notices", "notifications"]);
 

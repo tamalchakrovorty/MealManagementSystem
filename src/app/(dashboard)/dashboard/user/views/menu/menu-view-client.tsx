@@ -33,7 +33,12 @@ export function MenuViewClient({ menus }: { menus: Menu[] }) {
       return {
         date: day,
         label: format(day, "dd MMM (EEE)"),
-        items: activeTab === "breakfast" ? menu?.breakfast : activeTab === "lunch" ? menu?.lunch : menu?.dinner,
+        items:
+          activeTab === "breakfast"
+            ? menu?.breakfast
+            : activeTab === "lunch"
+              ? menu?.lunch
+              : menu?.dinner,
       };
     })
     .filter((item) => item.items && item.items.trim() !== "")
@@ -53,7 +58,9 @@ export function MenuViewClient({ menus }: { menus: Menu[] }) {
         <button
           onClick={() => setActiveTab("breakfast")}
           className={`flex-1 py-3 md:py-3.5 rounded-[12px] text-[13px] md:text-[15px] font-bold transition-all ${
-            activeTab === "breakfast" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground"
+            activeTab === "breakfast"
+              ? "bg-primary text-primary-foreground shadow-sm"
+              : "text-muted-foreground"
           }`}
         >
           Breakfast
@@ -61,7 +68,9 @@ export function MenuViewClient({ menus }: { menus: Menu[] }) {
         <button
           onClick={() => setActiveTab("lunch")}
           className={`flex-1 py-3 md:py-3.5 rounded-[12px] text-[13px] md:text-[15px] font-bold transition-all ${
-            activeTab === "lunch" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground"
+            activeTab === "lunch"
+              ? "bg-primary text-primary-foreground shadow-sm"
+              : "text-muted-foreground"
           }`}
         >
           Lunch
@@ -69,7 +78,9 @@ export function MenuViewClient({ menus }: { menus: Menu[] }) {
         <button
           onClick={() => setActiveTab("dinner")}
           className={`flex-1 py-3 md:py-3.5 rounded-[12px] text-[13px] md:text-[15px] font-bold transition-all ${
-            activeTab === "dinner" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground"
+            activeTab === "dinner"
+              ? "bg-primary text-primary-foreground shadow-sm"
+              : "text-muted-foreground"
           }`}
         >
           Dinner
@@ -78,7 +89,13 @@ export function MenuViewClient({ menus }: { menus: Menu[] }) {
 
       {/* Date Search */}
       <div className="bg-card rounded-[14px] px-4 py-3 flex items-center gap-3 shadow-[0_2px_8px_rgba(30,30,60,0.05)]">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-muted-foreground shrink-0">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          className="text-muted-foreground shrink-0"
+        >
           <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
           <path d="M16 16L20 20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
@@ -95,8 +112,19 @@ export function MenuViewClient({ menus }: { menus: Menu[] }) {
             onClick={() => setDateSearch("")}
             className="w-6 h-6 rounded-full bg-[#f0f0f5] hover:bg-[#e4e4ed] flex items-center justify-center transition-colors shrink-0"
           >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" className="text-muted-foreground">
-              <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="text-muted-foreground"
+            >
+              <path
+                d="M18 6L6 18M6 6L18 18"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
             </svg>
           </button>
         )}
@@ -131,16 +159,23 @@ export function MenuViewClient({ menus }: { menus: Menu[] }) {
       ) : (
         <div className="bg-card rounded-[18px] p-8 md:p-10 shadow-[0_2px_10px_rgba(0,0,0,0.03)] text-center">
           <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-muted flex items-center justify-center mx-auto mb-3">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-muted-foreground">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="text-muted-foreground"
+            >
               <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
               <path d="M16 16L20 20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </div>
           <p className="text-[14px] md:text-[16px] text-muted-foreground">
-            {dateSearch
-              ? <>No menus found for &ldquo;{dateSearch}&rdquo;</>
-              : <>No {activeTab} menus for this month</>
-            }
+            {dateSearch ? (
+              <>No menus found for &ldquo;{dateSearch}&rdquo;</>
+            ) : (
+              <>No {activeTab} menus for this month</>
+            )}
           </p>
         </div>
       )}

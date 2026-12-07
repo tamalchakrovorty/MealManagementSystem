@@ -39,13 +39,26 @@ export default async function UserDashboardPage({
   const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
   const monthEnd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`;
 
-  const [mess, totalDepositResult, totalUserMealsResult, allExpensesResult, totalMealsResult] = await Promise.all([
-    getMessFull(messId),
-    queryOne("SELECT COALESCE(SUM(amount), 0)::numeric AS total FROM deposits WHERE mess_id = $1 AND user_id = $2 AND date >= $3 AND date <= $4", [messId, user.id, monthStart, monthEnd]),
-    queryOne("SELECT COALESCE(SUM(quantity), 0)::numeric AS total FROM meal_entries WHERE mess_id = $1 AND user_id = $2 AND date >= $3 AND date <= $4", [messId, user.id, monthStart, monthEnd]),
-    queryOne("SELECT COALESCE(SUM(amount), 0)::numeric AS total FROM bazar_expenses WHERE mess_id = $1 AND date >= $2 AND date <= $3", [messId, monthStart, monthEnd]),
-    queryOne("SELECT COALESCE(SUM(quantity), 0)::numeric AS total FROM meal_entries WHERE mess_id = $1 AND date >= $2 AND date <= $3", [messId, monthStart, monthEnd]),
-  ]);
+  const [mess, totalDepositResult, totalUserMealsResult, allExpensesResult, totalMealsResult] =
+    await Promise.all([
+      getMessFull(messId),
+      queryOne(
+        "SELECT COALESCE(SUM(amount), 0)::numeric AS total FROM deposits WHERE mess_id = $1 AND user_id = $2 AND date >= $3 AND date <= $4",
+        [messId, user.id, monthStart, monthEnd]
+      ),
+      queryOne(
+        "SELECT COALESCE(SUM(quantity), 0)::numeric AS total FROM meal_entries WHERE mess_id = $1 AND user_id = $2 AND date >= $3 AND date <= $4",
+        [messId, user.id, monthStart, monthEnd]
+      ),
+      queryOne(
+        "SELECT COALESCE(SUM(amount), 0)::numeric AS total FROM bazar_expenses WHERE mess_id = $1 AND date >= $2 AND date <= $3",
+        [messId, monthStart, monthEnd]
+      ),
+      queryOne(
+        "SELECT COALESCE(SUM(quantity), 0)::numeric AS total FROM meal_entries WHERE mess_id = $1 AND date >= $2 AND date <= $3",
+        [messId, monthStart, monthEnd]
+      ),
+    ]);
 
   const totalExpenses = Number((allExpensesResult as any)?.total || 0);
   const totalMeals = Number((totalMealsResult as any)?.total || 0);
@@ -67,8 +80,12 @@ export default async function UserDashboardPage({
       {/* Header */}
       <div className="flex items-center justify-between pt-3 pb-1">
         <div>
-          <h1 className="text-[22px] md:text-[28px] font-extrabold text-foreground leading-tight">Dashboard</h1>
-          <p className="text-[13px] md:text-[15px] text-muted-foreground">Welcome back! Here&apos;s what&apos;s happening today.</p>
+          <h1 className="text-[22px] md:text-[28px] font-extrabold text-foreground leading-tight">
+            Dashboard
+          </h1>
+          <p className="text-[13px] md:text-[15px] text-muted-foreground">
+            Welcome back! Here&apos;s what&apos;s happening today.
+          </p>
         </div>
       </div>
 
@@ -102,14 +119,20 @@ export default async function UserDashboardPage({
             />
           ) : (
             <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-primary flex items-center justify-center text-xl md:text-2xl font-bold text-primary-foreground shrink-0">
-              {((profile as any)?.name?.charAt(0)?.toUpperCase() || "U")}
+              {(profile as any)?.name?.charAt(0)?.toUpperCase() || "U"}
             </div>
           )}
           <div>
-            <div className="text-[15px] md:text-[17px] font-bold">{(profile as any)?.name || "User"}</div>
-            <div className="text-[12.5px] md:text-[14px] text-muted-foreground leading-snug">{user.email}</div>
+            <div className="text-[15px] md:text-[17px] font-bold">
+              {(profile as any)?.name || "User"}
+            </div>
+            <div className="text-[12.5px] md:text-[14px] text-muted-foreground leading-snug">
+              {user.email}
+            </div>
             {(profile as any)?.phone && (
-              <div className="text-[12.5px] md:text-[14px] text-muted-foreground">{(profile as any).phone}</div>
+              <div className="text-[12.5px] md:text-[14px] text-muted-foreground">
+                {(profile as any).phone}
+              </div>
             )}
           </div>
         </div>
@@ -128,31 +151,60 @@ export default async function UserDashboardPage({
       {/* Stats Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         <div className="bg-card rounded-[18px] p-4 md:p-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] md:hover:-translate-y-[3px] md:transition-all md:duration-300">
-          <div className="text-[12px] md:text-[13px] text-muted-foreground font-semibold mb-2.5">Total Deposit</div>
-          <div className="text-[18px] md:text-[22px] font-extrabold text-[#1fae70] mb-2">৳ {totalDeposit.toFixed(0)}</div>
-          <Link href="/dashboard/user/views/deposits" className="text-[12px] md:text-[13px] font-semibold text-[#1fae70]">
+          <div className="text-[12px] md:text-[13px] text-muted-foreground font-semibold mb-2.5">
+            Total Deposit
+          </div>
+          <div className="text-[18px] md:text-[22px] font-extrabold text-[#1fae70] mb-2">
+            ৳ {totalDeposit.toFixed(0)}
+          </div>
+          <Link
+            href="/dashboard/user/views/deposits"
+            className="text-[12px] md:text-[13px] font-semibold text-[#1fae70]"
+          >
             View History →
           </Link>
         </div>
         <div className="bg-card rounded-[18px] p-4 md:p-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] md:hover:-translate-y-[3px] md:transition-all md:duration-300">
-          <div className="text-[12px] md:text-[13px] text-muted-foreground font-semibold mb-2.5">Total Expense</div>
-          <div className="text-[18px] md:text-[22px] font-extrabold text-[#e5484d]">৳ {userExpense.toFixed(0)}</div>
+          <div className="text-[12px] md:text-[13px] text-muted-foreground font-semibold mb-2.5">
+            Total Expense
+          </div>
+          <div className="text-[18px] md:text-[22px] font-extrabold text-[#e5484d]">
+            ৳ {userExpense.toFixed(0)}
+          </div>
         </div>
         <div className="bg-card rounded-[18px] p-4 md:p-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] md:hover:-translate-y-[3px] md:transition-all md:duration-300">
-          <div className="text-[12px] md:text-[13px] text-muted-foreground font-semibold mb-2.5">Current Balance</div>
-          <div className={`text-[18px] md:text-[22px] font-extrabold ${balance < 0 ? "text-[#e5484d]" : "text-[#1fae70]"}`}>
+          <div className="text-[12px] md:text-[13px] text-muted-foreground font-semibold mb-2.5">
+            Current Balance
+          </div>
+          <div
+            className={`text-[18px] md:text-[22px] font-extrabold ${balance < 0 ? "text-[#e5484d]" : "text-[#1fae70]"}`}
+          >
             ৳ {balance.toFixed(0)}
           </div>
         </div>
         <div className="bg-card rounded-[18px] p-4 md:p-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] md:hover:-translate-y-[3px] md:transition-all md:duration-300">
-          <div className="text-[12px] md:text-[13px] text-muted-foreground font-semibold mb-2.5">Estimated Deposit</div>
-          <div className={`text-[18px] md:text-[22px] font-extrabold ${estimatedDeposit > 0 ? "text-[#e5484d]" : estimatedDeposit < 0 ? "text-[#2f6fed]" : "text-foreground"}`}>
+          <div className="text-[12px] md:text-[13px] text-muted-foreground font-semibold mb-2.5">
+            Estimated Deposit
+          </div>
+          <div
+            className={`text-[18px] md:text-[22px] font-extrabold ${estimatedDeposit > 0 ? "text-[#e5484d]" : estimatedDeposit < 0 ? "text-[#2f6fed]" : "text-foreground"}`}
+          >
             ৳ {Math.abs(estimatedDeposit).toFixed(0)}
           </div>
-          <div className={`mt-1.5 text-[10px] md:text-[11px] font-semibold px-2 py-0.5 rounded-full inline-block ${
-            estimatedDeposit > 0 ? "bg-[#ffe9ee] text-[#e5484d]" : estimatedDeposit < 0 ? "bg-[#e4f1ff] text-[#2f6fed]" : "bg-muted text-muted-foreground"
-          }`}>
-            {estimatedDeposit > 0 ? "Have to Pay" : estimatedDeposit < 0 ? "Surplus" : "No Additional Deposit Required"}
+          <div
+            className={`mt-1.5 text-[10px] md:text-[11px] font-semibold px-2 py-0.5 rounded-full inline-block ${
+              estimatedDeposit > 0
+                ? "bg-[#ffe9ee] text-[#e5484d]"
+                : estimatedDeposit < 0
+                  ? "bg-[#e4f1ff] text-[#2f6fed]"
+                  : "bg-muted text-muted-foreground"
+            }`}
+          >
+            {estimatedDeposit > 0
+              ? "Have to Pay"
+              : estimatedDeposit < 0
+                ? "Surplus"
+                : "No Additional Deposit Required"}
           </div>
         </div>
       </div>
@@ -169,8 +221,12 @@ async function NoMessView({ profile, action }: { profile: any; action?: string }
       {/* Header */}
       <div className="flex items-center gap-3 pt-5 pb-2">
         <div>
-          <h1 className="text-[22px] md:text-[28px] font-extrabold text-foreground leading-tight">Create / Join Mess</h1>
-          <p className="text-[13px] md:text-[15px] text-muted-foreground">Get started with your mess</p>
+          <h1 className="text-[22px] md:text-[28px] font-extrabold text-foreground leading-tight">
+            Create / Join Mess
+          </h1>
+          <p className="text-[13px] md:text-[15px] text-muted-foreground">
+            Get started with your mess
+          </p>
         </div>
       </div>
 

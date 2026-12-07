@@ -39,7 +39,9 @@ export function InfoPopupProvider({ children }: { children: React.ReactNode }) {
           <DialogHeader>
             <div className="flex items-center gap-3 px-6 pt-6">
               {icons[type]}
-              <DialogTitle>{type === "success" ? "Success" : type === "error" ? "Error" : "Info"}</DialogTitle>
+              <DialogTitle>
+                {type === "success" ? "Success" : type === "error" ? "Error" : "Info"}
+              </DialogTitle>
             </div>
             <DialogDescription className="px-6 pt-2 text-sm text-muted-foreground">
               {message}

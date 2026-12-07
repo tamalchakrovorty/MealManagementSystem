@@ -2,7 +2,13 @@ import { NextResponse } from "next/server";
 import { format, parse, eachMonthOfInterval, eachDayOfInterval } from "date-fns";
 import { query, queryOne } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
-import { buildWorkbook, type BuildParams, type ExportDay, type ExportMember, type ExportMenuDay } from "@/lib/export-log";
+import {
+  buildWorkbook,
+  type BuildParams,
+  type ExportDay,
+  type ExportMember,
+  type ExportMenuDay,
+} from "@/lib/export-log";
 
 const XLSX_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
@@ -73,7 +79,10 @@ export async function GET(request: Request) {
 
   for (const monthDate of monthDates) {
     const monthStart = format(monthDate, "yyyy-MM-dd");
-    const nextMonthStart = format(new Date(monthDate.getFullYear(), monthDate.getMonth() + 1, 1), "yyyy-MM-dd");
+    const nextMonthStart = format(
+      new Date(monthDate.getFullYear(), monthDate.getMonth() + 1, 1),
+      "yyyy-MM-dd"
+    );
 
     const [mealRows, guestRows, depositRows, expenseRows, menuRows, rateMeals, rateExpenses] =
       await Promise.all([
@@ -187,9 +196,7 @@ export async function GET(request: Request) {
 
   if (allDays.length === 0) {
     const message =
-      start === end
-        ? "No data found for this month"
-        : "No data found for the selected months";
+      start === end ? "No data found for this month" : "No data found for the selected months";
     return NextResponse.json({ error: message }, { status: 404 });
   }
 
@@ -216,8 +223,7 @@ export async function GET(request: Request) {
     monthDates.length > 1 ? ` to ${lastMonth}` : ""
   }.xlsx`;
   // Sanitise the header value (strip quotes / newlines / control chars).
-  const asciiFilename =
-    rawFilename.replace(/[^\w.\- ]+/g, "_").slice(0, 120) || "meal-log.xlsx";
+  const asciiFilename = rawFilename.replace(/[^\w.\- ]+/g, "_").slice(0, 120) || "meal-log.xlsx";
 
   return new Response(new Uint8Array(buffer), {
     headers: {

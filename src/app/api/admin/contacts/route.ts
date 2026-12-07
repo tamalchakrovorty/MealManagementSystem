@@ -46,7 +46,14 @@ export async function POST(request: Request) {
   const contact = await queryOne(
     `INSERT INTO contacts (mess_id, name, category, phone, description, sort_order)
      VALUES ($1, $2, $3, $4, $5, $6) RETURNING *`,
-    [mess_id, name, category || "General", phone, description || null, (maxOrder as Record<string, number>).next_order]
+    [
+      mess_id,
+      name,
+      category || "General",
+      phone,
+      description || null,
+      (maxOrder as Record<string, number>).next_order,
+    ]
   );
 
   invalidateTags(["contacts"]);
@@ -58,7 +65,9 @@ export async function PUT(request: Request) {
   const { id, name, category, phone, description, sort_order } = await request.json();
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
 
-  const existing = await queryOne("SELECT * FROM contacts WHERE id = $1", [id]) as ContactRow | null;
+  const existing = (await queryOne("SELECT * FROM contacts WHERE id = $1", [
+    id,
+  ])) as ContactRow | null;
   if (!existing) return NextResponse.json({ error: "Contact not found" }, { status: 404 });
 
   const auth = await requireMessMembership(existing.mess_id, ["manager", "moderator"]);
@@ -79,7 +88,9 @@ export async function DELETE(request: Request) {
   const { id } = await request.json();
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
 
-  const existing = await queryOne("SELECT * FROM contacts WHERE id = $1", [id]) as ContactRow | null;
+  const existing = (await queryOne("SELECT * FROM contacts WHERE id = $1", [
+    id,
+  ])) as ContactRow | null;
   if (!existing) return NextResponse.json({ error: "Contact not found" }, { status: 404 });
 
   const auth = await requireMessMembership(existing.mess_id, ["manager", "moderator"]);

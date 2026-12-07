@@ -32,8 +32,22 @@ export function MonthPickerField({ label, value, onChange }: MonthPickerFieldPro
         className="w-full flex items-center justify-between bg-muted rounded-[14px] px-4 py-3.5 text-left"
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-primary shrink-0">
-            <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="1.8" />
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            className="text-primary shrink-0"
+          >
+            <rect
+              x="3"
+              y="4"
+              width="18"
+              height="18"
+              rx="2"
+              stroke="currentColor"
+              strokeWidth="1.8"
+            />
             <path d="M3 10H21" stroke="currentColor" strokeWidth="1.8" />
             <path d="M8 2V6M16 2V6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
@@ -41,13 +55,28 @@ export function MonthPickerField({ label, value, onChange }: MonthPickerFieldPro
             {format(new Date(`${value}-01`), "MMMM yyyy")}
           </span>
         </div>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-muted-foreground shrink-0">
-          <path d="M6 9L12 15L18 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          className="text-muted-foreground shrink-0"
+        >
+          <path
+            d="M6 9L12 15L18 9"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-[100] flex items-end justify-center" onClick={() => setOpen(false)}>
+        <div
+          className="fixed inset-0 z-[100] flex items-end justify-center"
+          onClick={() => setOpen(false)}
+        >
           <style>{`@keyframes monthSheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }`}</style>
           <div className="absolute inset-0 bg-black/40" />
 
@@ -61,14 +90,21 @@ export function MonthPickerField({ label, value, onChange }: MonthPickerFieldPro
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h3 className="text-[17px] font-bold text-foreground">Set {label}</h3>
-                <p className="text-[12px] text-muted-foreground">Scroll or use arrow keys to pick</p>
+                <p className="text-[12px] text-muted-foreground">
+                  Scroll or use arrow keys to pick
+                </p>
               </div>
               <button
                 onClick={() => setOpen(false)}
                 className="w-8 h-8 rounded-full bg-muted flex items-center justify-center"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                  <path d="M6 6L18 18M6 18L18 6" stroke="#666" strokeWidth="2.2" strokeLinecap="round" />
+                  <path
+                    d="M6 6L18 18M6 18L18 6"
+                    stroke="#666"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </button>
             </div>

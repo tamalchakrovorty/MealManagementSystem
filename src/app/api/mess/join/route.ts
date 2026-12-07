@@ -23,10 +23,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Mess code is required" }, { status: 400 });
   }
 
-  const mess = await queryOne(
-    "SELECT id, name FROM messes WHERE mess_code = $1",
-    [code.trim().toUpperCase().slice(0, 16)]
-  );
+  const mess = await queryOne("SELECT id, name FROM messes WHERE mess_code = $1", [
+    code.trim().toUpperCase().slice(0, 16),
+  ]);
 
   if (!mess) {
     return NextResponse.json({ error: "Invalid mess code. No mess found." }, { status: 404 });
@@ -38,7 +37,10 @@ export async function POST(request: Request) {
   );
 
   if (existingRequest) {
-    return NextResponse.json({ error: "You already have a pending request for this mess." }, { status: 409 });
+    return NextResponse.json(
+      { error: "You already have a pending request for this mess." },
+      { status: 409 }
+    );
   }
 
   const existingMembership = await queryOne(
@@ -56,7 +58,10 @@ export async function POST(request: Request) {
   );
 
   if (activeMembership) {
-    return NextResponse.json({ error: "You must leave your current mess before joining another." }, { status: 400 });
+    return NextResponse.json(
+      { error: "You must leave your current mess before joining another." },
+      { status: 400 }
+    );
   }
 
   const pendingLeave = await queryOne(
@@ -65,7 +70,10 @@ export async function POST(request: Request) {
   );
   if (pendingLeave) {
     return NextResponse.json(
-      { error: "You have a pending leave request. Please wait for it to be processed before joining another mess." },
+      {
+        error:
+          "You have a pending leave request. Please wait for it to be processed before joining another mess.",
+      },
       { status: 400 }
     );
   }
@@ -108,10 +116,7 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
-    return NextResponse.json(
-      { error: "Failed to create join request" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Failed to create join request" }, { status: 500 });
   }
 
   return NextResponse.json({ success: true });

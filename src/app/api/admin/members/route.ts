@@ -30,7 +30,10 @@ export async function PUT(request: Request) {
     }
 
     if (userId === auth.user.id) {
-      return NextResponse.json({ error: "Cannot transfer managership to yourself" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Cannot transfer managership to yourself" },
+        { status: 400 }
+      );
     }
 
     const targetMember = await queryOne(
@@ -38,7 +41,10 @@ export async function PUT(request: Request) {
       [mess_id, userId]
     );
     if (!targetMember) {
-      return NextResponse.json({ error: "Target user is not an active member of this mess" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Target user is not an active member of this mess" },
+        { status: 400 }
+      );
     }
 
     const client = await pool.connect();
@@ -122,10 +128,10 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ error: "Member not found" }, { status: 404 });
   }
 
-  await queryOne(
-    `UPDATE memberships SET status = 'left' WHERE mess_id = $1 AND user_id = $2`,
-    [mess_id, userId]
-  );
+  await queryOne(`UPDATE memberships SET status = 'left' WHERE mess_id = $1 AND user_id = $2`, [
+    mess_id,
+    userId,
+  ]);
 
   await queryOne(
     `INSERT INTO notifications (user_id, mess_id, type, message) VALUES ($1, $2, 'removed', $3)`,

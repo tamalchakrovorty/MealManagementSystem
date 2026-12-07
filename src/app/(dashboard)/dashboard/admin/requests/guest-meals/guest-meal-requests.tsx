@@ -60,19 +60,25 @@ export function GuestMealRequests({ requests, members }: { requests: any[]; memb
       <div className="grid grid-cols-3 gap-3 md:gap-4">
         <div className="bg-card rounded-[18px] p-4 md:p-5 text-center shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-border transition-all duration-300 md:hover:-translate-y-[2px] md:hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)]">
           <div className="w-9 h-9 md:w-11 md:h-11 rounded-full bg-[#fff2df] flex items-center justify-center mx-auto mb-2 transition-all">
-            <span className="text-[15px] md:text-[17px] font-bold text-[#d98a1c]">{pending.length}</span>
+            <span className="text-[15px] md:text-[17px] font-bold text-[#d98a1c]">
+              {pending.length}
+            </span>
           </div>
           <p className="text-[11px] md:text-[13px] font-semibold text-muted-foreground">Pending</p>
         </div>
         <div className="bg-card rounded-[18px] p-4 md:p-5 text-center shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-border transition-all duration-300 md:hover:-translate-y-[2px] md:hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)]">
           <div className="w-9 h-9 md:w-11 md:h-11 rounded-full bg-[#d9f2e0] flex items-center justify-center mx-auto mb-2 transition-all">
-            <span className="text-[15px] md:text-[17px] font-bold text-[#1fae70]">{approved.length}</span>
+            <span className="text-[15px] md:text-[17px] font-bold text-[#1fae70]">
+              {approved.length}
+            </span>
           </div>
           <p className="text-[11px] md:text-[13px] font-semibold text-muted-foreground">Approved</p>
         </div>
         <div className="bg-card rounded-[18px] p-4 md:p-5 text-center shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-border transition-all duration-300 md:hover:-translate-y-[2px] md:hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)]">
           <div className="w-9 h-9 md:w-11 md:h-11 rounded-full bg-[#fadada] flex items-center justify-center mx-auto mb-2 transition-all">
-            <span className="text-[15px] md:text-[17px] font-bold text-[#e5484d]">{rejected.length}</span>
+            <span className="text-[15px] md:text-[17px] font-bold text-[#e5484d]">
+              {rejected.length}
+            </span>
           </div>
           <p className="text-[11px] md:text-[13px] font-semibold text-muted-foreground">Rejected</p>
         </div>
@@ -97,7 +103,9 @@ export function GuestMealRequests({ requests, members }: { requests: any[]; memb
       {/* Request List */}
       {filtered.length === 0 ? (
         <div className="bg-card rounded-[18px] p-8 md:p-12 shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-border">
-          <p className="text-sm md:text-base text-muted-foreground">No {filter === "all" ? "" : filter} requests</p>
+          <p className="text-sm md:text-base text-muted-foreground">
+            No {filter === "all" ? "" : filter} requests
+          </p>
         </div>
       ) : (
         <div className="space-y-3 md:space-y-0 md:grid md:grid-cols-2 md:gap-4">
@@ -105,13 +113,16 @@ export function GuestMealRequests({ requests, members }: { requests: any[]; memb
             const details = typeof req.details === "string" ? JSON.parse(req.details) : req.details;
             const guests = details?.guests || [];
             const allDates: string[] = details?.dates || (details?.date ? [details.date] : []);
-            const dateStr = allDates.length === 1
-              ? format(parseISO(allDates[0]), "d MMM, yyyy")
-              : allDates.length > 1
-                ? `${format(parseISO(allDates[0]), "d MMM")} - ${format(parseISO(allDates[allDates.length - 1]), "d MMM, yyyy")} (${allDates.length} days)`
-                : null;
+            const dateStr =
+              allDates.length === 1
+                ? format(parseISO(allDates[0]), "d MMM, yyyy")
+                : allDates.length > 1
+                  ? `${format(parseISO(allDates[0]), "d MMM")} - ${format(parseISO(allDates[allDates.length - 1]), "d MMM, yyyy")} (${allDates.length} days)`
+                  : null;
             const statusStyle = STATUS_CONFIG[req.status] || STATUS_CONFIG.pending;
-            const sharedWith = [...new Set<string>(guests.flatMap((g: any) => g.shared_with || []))];
+            const sharedWith = [
+              ...new Set<string>(guests.flatMap((g: any) => g.shared_with || [])),
+            ];
 
             return (
               <div
@@ -125,9 +136,13 @@ export function GuestMealRequests({ requests, members }: { requests: any[]; memb
                       {(req.name || "U").charAt(0).toUpperCase()}
                     </div>
                     <div>
-                      <p className="text-sm md:text-base font-semibold text-foreground">{req.name || "Unknown"}</p>
+                      <p className="text-sm md:text-base font-semibold text-foreground">
+                        {req.name || "Unknown"}
+                      </p>
                       {dateStr && (
-                        <p className="text-[11px] md:text-[12px] text-muted-foreground mt-0.5">{dateStr}</p>
+                        <p className="text-[11px] md:text-[12px] text-muted-foreground mt-0.5">
+                          {dateStr}
+                        </p>
                       )}
                     </div>
                   </div>
@@ -143,19 +158,25 @@ export function GuestMealRequests({ requests, members }: { requests: any[]; memb
                 {guests.length > 0 && (
                   <div className="space-y-2 mb-3">
                     {guests.map((g: any, i: number) => {
-                      const breakfastBadge = g.breakfast > 0 ? getBadge(g.breakfast_type || "full") : null;
+                      const breakfastBadge =
+                        g.breakfast > 0 ? getBadge(g.breakfast_type || "full") : null;
                       const lunchBadge = g.lunch > 0 ? getBadge(g.lunch_type || "full") : null;
                       const dinnerBadge = g.dinner > 0 ? getBadge(g.dinner_type || "full") : null;
                       return (
                         <div key={i} className="bg-muted/50 rounded-xl px-3 py-2.5 md:px-4 md:py-3">
-                          <p className="text-[13px] font-semibold text-foreground mb-1.5">{g.name}</p>
+                          <p className="text-[13px] font-semibold text-foreground mb-1.5">
+                            {g.name}
+                          </p>
                           <div className="flex gap-2">
                             {breakfastBadge && (
                               <div className="flex items-center gap-1.5">
                                 <span className="text-[10px] font-bold text-[#6a4fd8]">B:</span>
                                 <span
                                   className="text-[10px] font-bold px-1.5 py-0.5 rounded"
-                                  style={{ color: breakfastBadge.color, background: breakfastBadge.bg }}
+                                  style={{
+                                    color: breakfastBadge.color,
+                                    background: breakfastBadge.bg,
+                                  }}
                                 >
                                   {breakfastBadge.label}
                                 </span>

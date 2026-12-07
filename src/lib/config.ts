@@ -38,9 +38,7 @@ export function getJwtSecret(): Uint8Array {
   }
 
   if (isProd && secret.length < MIN_SECRET_LENGTH) {
-    throw new Error(
-      `JWT_SECRET must be at least ${MIN_SECRET_LENGTH} characters in production.`
-    );
+    throw new Error(`JWT_SECRET must be at least ${MIN_SECRET_LENGTH} characters in production.`);
   }
 
   return new TextEncoder().encode(secret);

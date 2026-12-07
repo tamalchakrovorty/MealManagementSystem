@@ -10,7 +10,8 @@ export async function GET(request: Request) {
   const isGuest = searchParams.get("is_guest") || "false";
   const mealOffDate = searchParams.get("meal_off_date");
 
-  if (!messId || !date) return NextResponse.json({ error: "mess_id and date required" }, { status: 400 });
+  if (!messId || !date)
+    return NextResponse.json({ error: "mess_id and date required" }, { status: 400 });
 
   const auth = await requireMessMembership(messId);
   if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status });
@@ -73,7 +74,7 @@ export async function POST(request: Request) {
       const params: any[] = [];
       let i = 1;
       for (const e of toUpsert) {
-        values.push(`($${i}, $${i+1}, $${i+2}, $${i+3}, $${i+4}, $${i+5})`);
+        values.push(`($${i}, $${i + 1}, $${i + 2}, $${i + 3}, $${i + 4}, $${i + 5})`);
         params.push(e.mess_id, e.user_id, e.date, e.slot, e.quantity, e.is_guest || false);
         i += 6;
       }
@@ -91,14 +92,13 @@ export async function POST(request: Request) {
       const params: any[] = [];
       let i = 1;
       for (const e of toDelete) {
-        conditions.push(`(mess_id = $${i} AND user_id = $${i+1} AND date = $${i+2} AND slot = $${i+3} AND is_guest = $${i+4})`);
+        conditions.push(
+          `(mess_id = $${i} AND user_id = $${i + 1} AND date = $${i + 2} AND slot = $${i + 3} AND is_guest = $${i + 4})`
+        );
         params.push(e.mess_id, e.user_id, e.date, e.slot, e.is_guest || false);
         i += 5;
       }
-      await client.query(
-        `DELETE FROM meal_entries WHERE ${conditions.join(" OR ")}`,
-        params
-      );
+      await client.query(`DELETE FROM meal_entries WHERE ${conditions.join(" OR ")}`, params);
     }
 
     await client.query("COMMIT");

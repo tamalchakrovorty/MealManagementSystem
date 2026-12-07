@@ -21,6 +21,8 @@ export const popup = {
   },
   _subscribe(cb: Listener) {
     listener = cb;
-    return () => { listener = null; };
+    return () => {
+      listener = null;
+    };
   },
 };

@@ -37,13 +37,16 @@ function WheelCol({ items, index, onIndexChange, label }: WheelColProps) {
     onIndexChangeRef.current = onIndexChange;
   }, [onIndexChange]);
 
-  const applyDisplay = useCallback((el: HTMLDivElement, i: number) => {
-    el.querySelectorAll("[role=option]").forEach((child, idx) => {
-      if (idx >= count) return;
-      child.className = itemClass(Math.abs(idx - i));
-      child.setAttribute("aria-selected", String(idx === i));
-    });
-  }, [count]);
+  const applyDisplay = useCallback(
+    (el: HTMLDivElement, i: number) => {
+      el.querySelectorAll("[role=option]").forEach((child, idx) => {
+        if (idx >= count) return;
+        child.className = itemClass(Math.abs(idx - i));
+        child.setAttribute("aria-selected", String(idx === i));
+      });
+    },
+    [count]
+  );
 
   const settle = useCallback(() => {
     if (!colRef.current) return;
@@ -145,7 +148,13 @@ function WheelCol({ items, index, onIndexChange, label }: WheelColProps) {
             itemRefs.current[i] = el;
           }}
           className={itemClass(Math.abs(i - index))}
-          style={{ height: ITEM_HEIGHT, flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}
+          style={{
+            height: ITEM_HEIGHT,
+            flexShrink: 0,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
           role="option"
           aria-selected={i === index}
         >
@@ -177,15 +186,29 @@ export function MonthWheelPicker({ value, onChange }: MonthWheelPickerProps) {
       <div
         className="relative flex justify-center gap-8 h-[220px] rounded-[16px] bg-muted overflow-hidden"
         style={{
-          WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%)",
-          maskImage: "linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%)",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, #000 28%, #000 72%, transparent 100%)",
         }}
       >
         <div className="absolute top-1/2 left-3 right-3 h-[44px] -translate-y-1/2 border-t border-b border-border pointer-events-none" />
-        <WheelCol items={MONTHS} index={monthIndex} onIndexChange={(m) => emit(yearIndex, m)} label="Month" />
-        <WheelCol items={years} index={yearIndex} onIndexChange={(y) => emit(y, monthIndex)} label="Year" />
+        <WheelCol
+          items={MONTHS}
+          index={monthIndex}
+          onIndexChange={(m) => emit(yearIndex, m)}
+          label="Month"
+        />
+        <WheelCol
+          items={years}
+          index={yearIndex}
+          onIndexChange={(y) => emit(y, monthIndex)}
+          label="Year"
+        />
       </div>
-      <p className="text-center text-[11px] text-muted-foreground mt-2">Use arrow keys on desktop</p>
+      <p className="text-center text-[11px] text-muted-foreground mt-2">
+        Use arrow keys on desktop
+      </p>
     </div>
   );
 }

@@ -36,7 +36,10 @@ export default function UserLoading() {
       {/* Actions */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="bg-card rounded-[18px] p-4 shadow-sm flex flex-col items-center gap-2">
+          <div
+            key={i}
+            className="bg-card rounded-[18px] p-4 shadow-sm flex flex-col items-center gap-2"
+          >
             <div className="w-10 h-10 rounded-[12px] bg-muted" />
             <div className="h-3 w-16 bg-muted rounded" />
           </div>

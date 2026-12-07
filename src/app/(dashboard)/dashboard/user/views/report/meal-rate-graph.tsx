@@ -7,7 +7,15 @@ interface DayData {
   rate: number;
 }
 
-export function MealRateGraph({ data, monthLabel, mealRate }: { data: DayData[]; monthLabel: string; mealRate: number }) {
+export function MealRateGraph({
+  data,
+  monthLabel,
+  mealRate,
+}: {
+  data: DayData[];
+  monthLabel: string;
+  mealRate: number;
+}) {
   const [open, setOpen] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
@@ -35,24 +43,47 @@ export function MealRateGraph({ data, monthLabel, mealRate }: { data: DayData[];
       >
         <div className="w-[38px] h-[38px] md:w-[42px] md:h-[42px] rounded-full bg-[#fff2df] dark:bg-[#4a3520] flex items-center justify-center mb-3">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-            <path d="M3 20L8 14L12 16L16 10L21 4" stroke="#f2a03d" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M15 4H21V10" stroke="#f2a03d" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M3 20L8 14L12 16L16 10L21 4"
+              stroke="#f2a03d"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M15 4H21V10"
+              stroke="#f2a03d"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </div>
-        <p className="text-[11px] md:text-[13px] text-muted-foreground font-semibold mb-1">Meal Rate</p>
+        <p className="text-[11px] md:text-[13px] text-muted-foreground font-semibold mb-1">
+          Meal Rate
+        </p>
         <p className="text-[20px] md:text-[24px] font-extrabold text-foreground">
           ৳{mealRate.toFixed(2)}
         </p>
         <p className="text-[10px] md:text-[11px] text-muted-foreground mt-1 flex items-center gap-1">
           <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
-            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M5 12H19M19 12L12 5M19 12L12 19"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
           Tap to view graph
         </p>
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-[100] flex items-end md:items-center justify-center" onClick={() => setOpen(false)}>
+        <div
+          className="fixed inset-0 z-[100] flex items-end md:items-center justify-center"
+          onClick={() => setOpen(false)}
+        >
           <style>{`@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }`}</style>
           <div className="absolute inset-0 bg-black/40" />
 
@@ -65,15 +96,28 @@ export function MealRateGraph({ data, monthLabel, mealRate }: { data: DayData[];
 
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-[17px] md:text-[19px] font-bold text-foreground">Meal Rate Trend</h3>
+                <h3 className="text-[17px] md:text-[19px] font-bold text-foreground">
+                  Meal Rate Trend
+                </h3>
                 <p className="text-[12px] md:text-[13px] text-muted-foreground">{monthLabel}</p>
               </div>
               <button
                 onClick={() => setOpen(false)}
                 className="w-8 h-8 rounded-full bg-muted flex items-center justify-center"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-muted-foreground">
-                  <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="text-muted-foreground"
+                >
+                  <path
+                    d="M6 6L18 18M6 18L18 6"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </button>
             </div>
@@ -119,14 +163,17 @@ export function MealRateGraph({ data, monthLabel, mealRate }: { data: DayData[];
                       return (
                         <g key={i}>
                           {/* Hover zone */}
-                           <rect
+                          <rect
                             x={x - plotWidth / data.length / 2}
                             y={padding.top}
                             width={plotWidth / data.length}
                             height={plotHeight}
                             fill="transparent"
                             onMouseEnter={() => setHoveredIndex(i)}
-                            onTouchEnd={(e) => { e.preventDefault(); setHoveredIndex(i); }}
+                            onTouchEnd={(e) => {
+                              e.preventDefault();
+                              setHoveredIndex(i);
+                            }}
                           />
                           {/* Dot */}
                           {d.rate > 0 && (
@@ -186,25 +233,45 @@ export function MealRateGraph({ data, monthLabel, mealRate }: { data: DayData[];
                   {data.map((d, i) => {
                     const dayNum = new Date(d.date).getDate();
                     const show = dayNum === 1 || dayNum % 5 === 0 || i === data.length - 1;
-                    if (!show) return <span key={i} className="text-[8px] md:text-[10px] text-transparent">{dayNum}</span>;
+                    if (!show)
+                      return (
+                        <span key={i} className="text-[8px] md:text-[10px] text-transparent">
+                          {dayNum}
+                        </span>
+                      );
                     return (
-                      <span key={i} className="text-[8px] md:text-[10px] text-muted-foreground font-medium">{dayNum}</span>
+                      <span
+                        key={i}
+                        className="text-[8px] md:text-[10px] text-muted-foreground font-medium"
+                      >
+                        {dayNum}
+                      </span>
                     );
                   })}
                 </div>
 
                 {/* Summary */}
                 <div className="mt-3 pt-3 border-t border-border flex items-center justify-between">
-                  <span className="text-[11px] md:text-[13px] text-muted-foreground font-semibold">Avg Daily Rate</span>
-                  <span className="text-[13px] md:text-[15px] font-bold text-[#f2a03d]">৳{avgRate.toFixed(2)}</span>
+                  <span className="text-[11px] md:text-[13px] text-muted-foreground font-semibold">
+                    Avg Daily Rate
+                  </span>
+                  <span className="text-[13px] md:text-[15px] font-bold text-[#f2a03d]">
+                    ৳{avgRate.toFixed(2)}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] md:text-[13px] text-muted-foreground font-semibold">Month Meal Rate</span>
-                  <span className="text-[13px] md:text-[15px] font-bold text-foreground">৳{mealRate.toFixed(2)}</span>
+                  <span className="text-[11px] md:text-[13px] text-muted-foreground font-semibold">
+                    Month Meal Rate
+                  </span>
+                  <span className="text-[13px] md:text-[15px] font-bold text-foreground">
+                    ৳{mealRate.toFixed(2)}
+                  </span>
                 </div>
               </div>
             ) : (
-              <p className="text-sm text-muted-foreground text-center py-10">No data for this month</p>
+              <p className="text-sm text-muted-foreground text-center py-10">
+                No data for this month
+              </p>
             )}
           </div>
         </div>

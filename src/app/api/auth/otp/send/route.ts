@@ -82,7 +82,10 @@ export async function POST(request: Request) {
     await sendOtpEmail({ to: user.email, name: user.name, code: otp.code, purpose });
   } catch (error) {
     console.error("[otp/send] email delivery failed:", error);
-    return NextResponse.json({ error: "Could not send the email. Please try again." }, { status: 502 });
+    return NextResponse.json(
+      { error: "Could not send the email. Please try again." },
+      { status: 502 }
+    );
   }
 
   return NextResponse.json({ success: true, purpose });

@@ -32,7 +32,10 @@ export async function POST(request: Request) {
   );
 
   if (activeMembership) {
-    return NextResponse.json({ error: "You must leave your current mess before joining another." }, { status: 400 });
+    return NextResponse.json(
+      { error: "You must leave your current mess before joining another." },
+      { status: 400 }
+    );
   }
 
   const mess_code = await uniqueMessCode();

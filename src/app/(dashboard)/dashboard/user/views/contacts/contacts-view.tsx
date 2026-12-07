@@ -74,13 +74,36 @@ export function ContactsView({ contacts }: { contacts: Contact[] }) {
     return (
       <div className="bg-card rounded-[18px] p-8 md:p-10 text-center shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
         <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-4">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" className="text-muted-foreground">
-            <rect x="5" y="2" width="14" height="20" rx="2" stroke="currentColor" strokeWidth="1.8" />
-            <path d="M9 10H15M9 14H13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            className="text-muted-foreground"
+          >
+            <rect
+              x="5"
+              y="2"
+              width="14"
+              height="20"
+              rx="2"
+              stroke="currentColor"
+              strokeWidth="1.8"
+            />
+            <path
+              d="M9 10H15M9 14H13"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
           </svg>
         </div>
-        <p className="text-[15px] md:text-[17px] font-semibold text-foreground mb-1">No contacts yet</p>
-        <p className="text-[13px] md:text-[14px] text-muted-foreground">Important contacts will appear here once added by the admin.</p>
+        <p className="text-[15px] md:text-[17px] font-semibold text-foreground mb-1">
+          No contacts yet
+        </p>
+        <p className="text-[13px] md:text-[14px] text-muted-foreground">
+          Important contacts will appear here once added by the admin.
+        </p>
       </div>
     );
   }
@@ -96,8 +119,12 @@ export function ContactsView({ contacts }: { contacts: Contact[] }) {
             <div className="flex items-center gap-2.5">
               <span className="text-xl md:text-2xl">{categoryIcon(contact.category)}</span>
               <div>
-                <span className="text-[15px] md:text-[16px] font-bold text-foreground block">{contact.name}</span>
-                <span className={`text-[10px] md:text-[11px] font-bold px-2 py-0.5 rounded-full ${categoryColor(contact.category)}`}>
+                <span className="text-[15px] md:text-[16px] font-bold text-foreground block">
+                  {contact.name}
+                </span>
+                <span
+                  className={`text-[10px] md:text-[11px] font-bold px-2 py-0.5 rounded-full ${categoryColor(contact.category)}`}
+                >
                   {contact.category}
                 </span>
               </div>
@@ -105,7 +132,9 @@ export function ContactsView({ contacts }: { contacts: Contact[] }) {
           </div>
 
           {contact.description && (
-            <p className="text-[13px] md:text-[14px] text-muted-foreground mb-3 ml-9">{contact.description}</p>
+            <p className="text-[13px] md:text-[14px] text-muted-foreground mb-3 ml-9">
+              {contact.description}
+            </p>
           )}
 
           <div className="flex items-center gap-2 ml-9">
@@ -114,7 +143,13 @@ export function ContactsView({ contacts }: { contacts: Contact[] }) {
               className="flex-1 flex items-center justify-center gap-2 bg-[#1fae70] text-white rounded-xl py-2.5 md:py-3 text-[13px] md:text-[14px] font-bold hover:bg-[#189960] transition-colors"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                  d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"
+                  stroke="#fff"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
               Call
             </a>
@@ -127,8 +162,21 @@ export function ContactsView({ contacts }: { contacts: Contact[] }) {
               }`}
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" strokeWidth="2" />
-                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <rect
+                  x="9"
+                  y="9"
+                  width="13"
+                  height="13"
+                  rx="2"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
               </svg>
               {copiedId === contact.id ? "Copied!" : "Copy"}
             </button>

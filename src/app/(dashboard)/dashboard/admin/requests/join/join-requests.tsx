@@ -64,19 +64,25 @@ export function JoinRequests({ requests, messId }: { requests: any[]; messId: st
       <div className="grid grid-cols-3 gap-3 md:gap-4">
         <div className="bg-card rounded-[18px] p-4 md:p-5 text-center shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-border transition-all duration-300 md:hover:-translate-y-[2px] md:hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)]">
           <div className="w-9 h-9 md:w-11 md:h-11 rounded-full bg-[#fff2df] flex items-center justify-center mx-auto mb-2 transition-all">
-            <span className="text-[15px] md:text-[17px] font-bold text-[#d98a1c]">{pending.length}</span>
+            <span className="text-[15px] md:text-[17px] font-bold text-[#d98a1c]">
+              {pending.length}
+            </span>
           </div>
           <p className="text-[11px] md:text-[13px] font-semibold text-muted-foreground">Pending</p>
         </div>
         <div className="bg-card rounded-[18px] p-4 md:p-5 text-center shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-border transition-all duration-300 md:hover:-translate-y-[2px] md:hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)]">
           <div className="w-9 h-9 md:w-11 md:h-11 rounded-full bg-[#d9f2e0] flex items-center justify-center mx-auto mb-2 transition-all">
-            <span className="text-[15px] md:text-[17px] font-bold text-[#1fae70]">{approved.length}</span>
+            <span className="text-[15px] md:text-[17px] font-bold text-[#1fae70]">
+              {approved.length}
+            </span>
           </div>
           <p className="text-[11px] md:text-[13px] font-semibold text-muted-foreground">Approved</p>
         </div>
         <div className="bg-card rounded-[18px] p-4 md:p-5 text-center shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-border transition-all duration-300 md:hover:-translate-y-[2px] md:hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)]">
           <div className="w-9 h-9 md:w-11 md:h-11 rounded-full bg-[#fadada] flex items-center justify-center mx-auto mb-2 transition-all">
-            <span className="text-[15px] md:text-[17px] font-bold text-[#e5484d]">{rejected.length}</span>
+            <span className="text-[15px] md:text-[17px] font-bold text-[#e5484d]">
+              {rejected.length}
+            </span>
           </div>
           <p className="text-[11px] md:text-[13px] font-semibold text-muted-foreground">Rejected</p>
         </div>
@@ -101,7 +107,9 @@ export function JoinRequests({ requests, messId }: { requests: any[]; messId: st
       {/* Request List */}
       {filtered.length === 0 ? (
         <div className="bg-card rounded-[18px] p-8 md:p-12 shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-border">
-          <p className="text-sm md:text-base text-muted-foreground">No {filter === "all" ? "" : filter} requests</p>
+          <p className="text-sm md:text-base text-muted-foreground">
+            No {filter === "all" ? "" : filter} requests
+          </p>
         </div>
       ) : (
         <div className="space-y-3 md:space-y-0 md:grid md:grid-cols-2 md:gap-4">
@@ -121,9 +129,13 @@ export function JoinRequests({ requests, messId }: { requests: any[]; messId: st
                       {(req.name || "U").charAt(0).toUpperCase()}
                     </div>
                     <div>
-                      <p className="text-sm md:text-base font-semibold text-foreground">{req.name || "Unknown"}</p>
+                      <p className="text-sm md:text-base font-semibold text-foreground">
+                        {req.name || "Unknown"}
+                      </p>
                       {dateStr && (
-                        <p className="text-[11px] md:text-[12px] text-muted-foreground mt-0.5">Requested {dateStr}</p>
+                        <p className="text-[11px] md:text-[12px] text-muted-foreground mt-0.5">
+                          Requested {dateStr}
+                        </p>
                       )}
                     </div>
                   </div>
@@ -138,13 +150,36 @@ export function JoinRequests({ requests, messId }: { requests: any[]; messId: st
                 {/* Info */}
                 <div className="bg-muted/50 rounded-xl px-3 py-2.5 md:px-4 md:py-3 mb-3">
                   <div className="flex items-center gap-2">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-primary">
-                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="text-primary"
+                    >
+                      <path
+                        d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
                       <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2" />
-                      <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                      <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                      <path
+                        d="M23 21v-2a4 4 0 0 0-3-3.87"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
+                      <path
+                        d="M16 3.13a4 4 0 0 1 0 7.75"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
                     </svg>
-                    <span className="text-[12px] font-semibold text-primary">Wants to join this mess</span>
+                    <span className="text-[12px] font-semibold text-primary">
+                      Wants to join this mess
+                    </span>
                   </div>
                 </div>
 

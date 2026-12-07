@@ -220,7 +220,9 @@ export default function RegisterPage() {
 
             {/* Email */}
             <div>
-              <label className="text-xs font-semibold text-[#666] block mb-1.5">Email Address</label>
+              <label className="text-xs font-semibold text-[#666] block mb-1.5">
+                Email Address
+              </label>
               <input
                 type="email"
                 placeholder="tomaremail@amargmail.com"
@@ -256,15 +258,37 @@ export default function RegisterPage() {
                   className="w-full bg-white border-[1.4px] border-[#e3e0f5] rounded-xl px-3.5 py-3 pr-10 text-sm text-[#222] font-semibold placeholder:text-[#aaa] placeholder:font-normal outline-none focus:border-[#5b3fd6] transition-colors"
                   required
                 />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#999]">
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#999]"
+                >
                   {showPassword ? (
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                      <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                      <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                      <path
+                        d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <line
+                        x1="1"
+                        y1="1"
+                        x2="23"
+                        y2="23"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                      />
                     </svg>
                   ) : (
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                      <path d="M2 12C2 12 5.5 5 12 5C18.5 5 22 12 22 12C22 12 18.5 19 12 19C5.5 19 2 12 2 12Z" stroke="currentColor" strokeWidth="1.8" />
+                      <path
+                        d="M2 12C2 12 5.5 5 12 5C18.5 5 22 12 22 12C22 12 18.5 19 12 19C5.5 19 2 12 2 12Z"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                      />
                       <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.8" />
                     </svg>
                   )}
@@ -274,7 +298,9 @@ export default function RegisterPage() {
 
             {/* Confirm Password */}
             <div>
-              <label className="text-xs font-semibold text-[#666] block mb-1.5">Confirm Password</label>
+              <label className="text-xs font-semibold text-[#666] block mb-1.5">
+                Confirm Password
+              </label>
               <div className="relative">
                 <input
                   type={showConfirm ? "text" : "password"}
@@ -284,15 +310,37 @@ export default function RegisterPage() {
                   className="w-full bg-white border-[1.4px] border-[#e3e0f5] rounded-xl px-3.5 py-3 pr-10 text-sm text-[#222] font-semibold placeholder:text-[#aaa] placeholder:font-normal outline-none focus:border-[#5b3fd6] transition-colors"
                   required
                 />
-                <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#999]">
+                <button
+                  type="button"
+                  onClick={() => setShowConfirm(!showConfirm)}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#999]"
+                >
                   {showConfirm ? (
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                      <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                      <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                      <path
+                        d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <line
+                        x1="1"
+                        y1="1"
+                        x2="23"
+                        y2="23"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                      />
                     </svg>
                   ) : (
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                      <path d="M2 12C2 12 5.5 5 12 5C18.5 5 22 12 22 12C22 12 18.5 19 12 19C5.5 19 2 12 2 12Z" stroke="currentColor" strokeWidth="1.8" />
+                      <path
+                        d="M2 12C2 12 5.5 5 12 5C18.5 5 22 12 22 12C22 12 18.5 19 12 19C5.5 19 2 12 2 12Z"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                      />
                       <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.8" />
                     </svg>
                   )}
@@ -300,7 +348,9 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            {error && <p className="text-sm text-[#e5484d] bg-[#e5484d]/10 px-3 py-2 rounded-lg">{error}</p>}
+            {error && (
+              <p className="text-sm text-[#e5484d] bg-[#e5484d]/10 px-3 py-2 rounded-lg">{error}</p>
+            )}
 
             <button
               type="submit"
@@ -314,7 +364,9 @@ export default function RegisterPage() {
           {/* Login Link */}
           <p className="text-center text-[13px] text-[#555]">
             Already have an account?{" "}
-            <Link href="/login" className="text-[#6a4fd8] font-bold">Login</Link>
+            <Link href="/login" className="text-[#6a4fd8] font-bold">
+              Login
+            </Link>
           </p>
         </>
       )}
@@ -334,7 +386,13 @@ export default function RegisterPage() {
               className="w-10 h-10 flex items-center justify-center"
             >
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M12.5 15.5L6.5 10L12.5 4.5" stroke="#1B1B23" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                  d="M12.5 15.5L6.5 10L12.5 4.5"
+                  stroke="#1B1B23"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </button>
           </div>
@@ -343,7 +401,8 @@ export default function RegisterPage() {
           <div className="text-center px-7">
             <h1 className="text-[21px] font-bold text-[#1B1B23] mb-2.5">Verify Your Email</h1>
             <p className="text-[14px] leading-relaxed text-[#8A8A9E]">
-              We have sent a 6-digit OTP to<br />
+              We have sent a 6-digit OTP to
+              <br />
               <span className="text-[#6C5DD3] font-bold">{email}</span>
             </p>
           </div>
@@ -353,12 +412,34 @@ export default function RegisterPage() {
             <svg width="140" height="140" viewBox="0 0 160 160" fill="none">
               <circle cx="80" cy="80" r="80" fill="#F1EFFB" />
               <rect x="35" y="52" width="90" height="62" rx="10" fill="#DCD6F5" />
-              <rect x="35" y="58" width="90" height="56" rx="10" fill="#FFFFFF" stroke="#C7BFEF" strokeWidth="2" />
-              <path d="M37 60L80 90L123 60" stroke="#B9AEEA" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              <rect
+                x="35"
+                y="58"
+                width="90"
+                height="56"
+                rx="10"
+                fill="#FFFFFF"
+                stroke="#C7BFEF"
+                strokeWidth="2"
+              />
+              <path
+                d="M37 60L80 90L123 60"
+                stroke="#B9AEEA"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+              />
               <rect x="55" y="72" width="30" height="4" rx="2" fill="#C7BFEF" />
               <rect x="55" y="80" width="40" height="4" rx="2" fill="#C7BFEF" />
               <circle cx="112" cy="104" r="18" fill="#3CB878" stroke="#fff" strokeWidth="4" />
-              <path d="M103.5 104.5L109 110L121 97" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M103.5 104.5L109 110L121 97"
+                stroke="#fff"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </div>
 
@@ -378,7 +459,9 @@ export default function RegisterPage() {
               {otp.map((digit, i) => (
                 <input
                   key={i}
-                  ref={(el) => { otpRefs.current[i] = el; }}
+                  ref={(el) => {
+                    otpRefs.current[i] = el;
+                  }}
                   type="text"
                   inputMode="numeric"
                   maxLength={1}

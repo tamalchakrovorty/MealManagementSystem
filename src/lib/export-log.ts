@@ -34,8 +34,16 @@ export interface BuildParams {
   totalExpenses: number;
 }
 
-const HEADER_FILL: ExcelJS.Fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF6A4FD8" } };
-const TOTAL_FILL: ExcelJS.Fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFECE9FE" } };
+const HEADER_FILL: ExcelJS.Fill = {
+  type: "pattern",
+  pattern: "solid",
+  fgColor: { argb: "FF6A4FD8" },
+};
+const TOTAL_FILL: ExcelJS.Fill = {
+  type: "pattern",
+  pattern: "solid",
+  fgColor: { argb: "FFECE9FE" },
+};
 const HEADER_FONT: Partial<ExcelJS.Font> = { bold: true, color: { argb: "FFFFFFFF" }, size: 11 };
 const TOTAL_FONT: Partial<ExcelJS.Font> = { bold: true, color: { argb: "FF1E2130" }, size: 11 };
 const BORDER: Partial<ExcelJS.Borders> = {
@@ -150,7 +158,11 @@ interface MatrixSheetOpts {
 }
 
 function addMatrixSheet(wb: ExcelJS.Workbook, opts: MatrixSheetOpts) {
-  const headers = ["Date", ...opts.members.map((m) => safeText(m.name)), ...(opts.withNote ? ["Notes"] : [])];
+  const headers = [
+    "Date",
+    ...opts.members.map((m) => safeText(m.name)),
+    ...(opts.withNote ? ["Notes"] : []),
+  ];
   const numCols = headers.length;
 
   const ws = wb.addWorksheet(opts.sheetName);
@@ -207,7 +219,11 @@ function addSummarySheet(wb: ExcelJS.Workbook, params: BuildParams) {
   ];
 
   addTitle(ws, `Mess Meal Management System — ${params.messName}`, numCols);
-  addSubtitle(ws, `Final Report — ${params.monthLabel} (${params.scope === "full" ? "Full Mess Log" : "My Log"})`, numCols);
+  addSubtitle(
+    ws,
+    `Final Report — ${params.monthLabel} (${params.scope === "full" ? "Full Mess Log" : "My Log"})`,
+    numCols
+  );
   ws.addRow([]);
   addHeaderRow(ws, headers);
 
@@ -251,7 +267,10 @@ function addSummarySheet(wb: ExcelJS.Workbook, params: BuildParams) {
       },
       [0, 0, 0, 0, 0, 0, 0]
     );
-    const totalRow = addTotalsRow(ws, ["Total", "", ...sums.slice(2)], { numCols: numCols - 1, numFmt: MONEY_FMT });
+    const totalRow = addTotalsRow(ws, ["Total", "", ...sums.slice(2)], {
+      numCols: numCols - 1,
+      numFmt: MONEY_FMT,
+    });
     totalRow.getCell(3).numFmt = MEAL_FMT;
     totalRow.getCell(4).numFmt = MEAL_FMT;
   }
@@ -266,7 +285,11 @@ function addSummarySheet(wb: ExcelJS.Workbook, params: BuildParams) {
   const balRow = ws.addRow(["Remaining Balance for Bazar", remaining]);
   balRow.getCell(2).numFmt = MONEY_FMT;
   balRow.getCell(1).font = { bold: true, size: 11, color: { argb: "FF1E2130" } };
-  balRow.getCell(2).font = { bold: true, size: 12, color: { argb: remaining < 0 ? "FFE5484D" : "FF12B76A" } };
+  balRow.getCell(2).font = {
+    bold: true,
+    size: 12,
+    color: { argb: remaining < 0 ? "FFE5484D" : "FF12B76A" },
+  };
 
   return ws;
 }

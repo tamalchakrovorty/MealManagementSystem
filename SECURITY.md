@@ -31,7 +31,7 @@ require the `manager` or `moderator` role.
 
 Login, registration, OTP send/verify, password reset and mess joins are throttled
 using a DB-backed counter (`rate_limits` table, see
-`src/db/migrations/002_security.sql`). If the database is unavailable the limiter
+`db/migrations/002_security.sql`). If the database is unavailable the limiter
 degrades to a per-process in-memory counter.
 
 ## Uploads

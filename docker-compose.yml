@@ -4,8 +4,8 @@
 #   docker compose up --build
 #   open http://localhost:3000
 #
-# The schema in supabase/schema.sql is applied automatically on first start.
-# To load demo data, mount supabase/seed.sql as an extra init script.
+# The schema in db/schema.sql is applied automatically on first start.
+# To load demo data, mount db/seed.sql as an extra init script.
 
 services:
   db:
@@ -17,7 +17,7 @@ services:
       POSTGRES_DB: mms
     volumes:
       - mms_db:/var/lib/postgresql/data
-      - ./supabase/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U mmsuser -d mms"]
       interval: 5s

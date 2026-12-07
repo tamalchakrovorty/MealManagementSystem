@@ -10,7 +10,8 @@ export async function GET(request: Request) {
     const messId = searchParams.get("mess_id");
     const date = searchParams.get("date");
 
-    if (!messId || !date) return NextResponse.json({ error: "mess_id and date required" }, { status: 400 });
+    if (!messId || !date)
+      return NextResponse.json({ error: "mess_id and date required" }, { status: 400 });
 
     const auth = await requireMessMembership(messId);
     if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status });
@@ -35,11 +36,15 @@ export async function GET(request: Request) {
     );
 
     const approvedDetails = approvedRow
-      ? (typeof approvedRow.details === "string" ? JSON.parse(approvedRow.details) : approvedRow.details)
+      ? typeof approvedRow.details === "string"
+        ? JSON.parse(approvedRow.details)
+        : approvedRow.details
       : null;
 
     const pendingDetails = pendingRow
-      ? (typeof pendingRow.details === "string" ? JSON.parse(pendingRow.details) : pendingRow.details)
+      ? typeof pendingRow.details === "string"
+        ? JSON.parse(pendingRow.details)
+        : pendingRow.details
       : null;
 
     const currentBreakfast = approvedDetails?.breakfast || "on";
@@ -115,7 +120,16 @@ export async function POST(request: Request) {
       await query(
         `INSERT INTO requests (mess_id, user_id, type, status, details)
          VALUES ($1, $2, 'meal_off', 'pending', $3)`,
-        [mess_id, user.id, JSON.stringify({ dates: allDates, breakfast: breakfast || "on", lunch: lunch || "on", dinner: dinner || "on" })]
+        [
+          mess_id,
+          user.id,
+          JSON.stringify({
+            dates: allDates,
+            breakfast: breakfast || "on",
+            lunch: lunch || "on",
+            dinner: dinner || "on",
+          }),
+        ]
       );
     } else {
       // Individual requests for ≤ 3 days
@@ -123,7 +137,16 @@ export async function POST(request: Request) {
         await query(
           `INSERT INTO requests (mess_id, user_id, type, status, details)
            VALUES ($1, $2, 'meal_off', 'pending', $3)`,
-          [mess_id, user.id, JSON.stringify({ date: d, breakfast: breakfast || "on", lunch: lunch || "on", dinner: dinner || "on" })]
+          [
+            mess_id,
+            user.id,
+            JSON.stringify({
+              date: d,
+              breakfast: breakfast || "on",
+              lunch: lunch || "on",
+              dinner: dinner || "on",
+            }),
+          ]
         );
       }
     }

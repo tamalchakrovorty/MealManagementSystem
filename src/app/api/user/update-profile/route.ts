@@ -25,14 +25,18 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid avatar image" }, { status: 400 });
   }
 
-  await queryOne(
-    "UPDATE profiles SET name = $1, phone = $2, avatar_url = $3 WHERE id = $4",
-    [name, phone, avatar, user.id]
-  );
-  await queryOne(
-    "UPDATE users SET name = $1, phone = $2, avatar_url = $3 WHERE id = $4",
-    [name, phone, avatar, user.id]
-  );
+  await queryOne("UPDATE profiles SET name = $1, phone = $2, avatar_url = $3 WHERE id = $4", [
+    name,
+    phone,
+    avatar,
+    user.id,
+  ]);
+  await queryOne("UPDATE users SET name = $1, phone = $2, avatar_url = $3 WHERE id = $4", [
+    name,
+    phone,
+    avatar,
+    user.id,
+  ]);
 
   invalidateTags(["profile"]);
 

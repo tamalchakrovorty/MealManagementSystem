@@ -29,10 +29,14 @@ export function NoticesTab({
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const initialMode = (["post", "view"] as ModeType[]).includes(searchParams.get("mode") as ModeType)
+  const initialMode = (["post", "view"] as ModeType[]).includes(
+    searchParams.get("mode") as ModeType
+  )
     ? (searchParams.get("mode") as ModeType)
     : "post";
-  const initialTab = (["post", "group", "individual", "event"] as TabType[]).includes(searchParams.get("tab") as TabType)
+  const initialTab = (["post", "group", "individual", "event"] as TabType[]).includes(
+    searchParams.get("tab") as TabType
+  )
     ? (searchParams.get("tab") as TabType)
     : "post";
 
@@ -94,7 +98,10 @@ export function NoticesTab({
   };
 
   const handleSubmit = async (targetType: string, targetUserIds?: string[]) => {
-    if (!message.trim()) { popup.error("Please write a message"); return; }
+    if (!message.trim()) {
+      popup.error("Please write a message");
+      return;
+    }
     setLoading(true);
     try {
       const res = await fetch("/api/admin/notices", {
@@ -107,8 +114,10 @@ export function NoticesTab({
           targetUserIds: targetUserIds || null,
         }),
       });
-      if (!res.ok) { const d = await res.json(); popup.error(d.error); }
-      else {
+      if (!res.ok) {
+        const d = await res.json();
+        popup.error(d.error);
+      } else {
         popup.success("Notice posted!");
         setMessage("");
         setSelectedIds(new Set());
@@ -123,7 +132,10 @@ export function NoticesTab({
 
   const handleEventSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!eventTitle.trim() || !eventDate) { popup.error("Title and date required"); return; }
+    if (!eventTitle.trim() || !eventDate) {
+      popup.error("Title and date required");
+      return;
+    }
     setEventLoading(true);
     try {
       const res = await fetch("/api/admin/events", {
@@ -135,8 +147,10 @@ export function NoticesTab({
           eventDate,
         }),
       });
-      if (!res.ok) { const d = await res.json(); popup.error(d.error); }
-      else {
+      if (!res.ok) {
+        const d = await res.json();
+        popup.error(d.error);
+      } else {
         popup.success("Event created!");
         setEventTitle("");
         setEventDescription("");
@@ -149,7 +163,10 @@ export function NoticesTab({
   };
 
   const handleEditNotice = async (noticeId: string) => {
-    if (!editingMessage.trim()) { popup.error("Message cannot be empty"); return; }
+    if (!editingMessage.trim()) {
+      popup.error("Message cannot be empty");
+      return;
+    }
     setEditLoading(true);
     try {
       const res = await fetch("/api/admin/notices", {
@@ -157,8 +174,10 @@ export function NoticesTab({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: noticeId, mess_id: messId, message: editingMessage.trim() }),
       });
-      if (!res.ok) { const d = await res.json(); popup.error(d.error); }
-      else {
+      if (!res.ok) {
+        const d = await res.json();
+        popup.error(d.error);
+      } else {
         popup.success("Notice updated");
         setEditingNoticeId(null);
         setEditingMessage("");
@@ -188,8 +207,10 @@ export function NoticesTab({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: noticeId, mess_id: messId }),
       });
-      if (!res.ok) { const d = await res.json(); popup.error(d.error); }
-      else {
+      if (!res.ok) {
+        const d = await res.json();
+        popup.error(d.error);
+      } else {
         popup.success("Notice deleted");
         router.refresh();
       }
@@ -215,7 +236,17 @@ export function NoticesTab({
       >
         {mode === "post" ? (
           <>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-primary" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="text-primary"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
               <circle cx="12" cy="12" r="3" />
             </svg>
@@ -223,7 +254,17 @@ export function NoticesTab({
           </>
         ) : (
           <>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-primary" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              className="text-primary"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
               <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
             </svg>
@@ -255,7 +296,13 @@ export function NoticesTab({
       {mode === "post" && tab === "post" && (
         <div className="bg-card rounded-[18px] p-4 md:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-border transition-all duration-300 md:hover:-translate-y-[2px] md:hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)]">
           <h3 className="text-[15px] font-bold mb-3">Post an Announcement</h3>
-          <form onSubmit={(e) => { e.preventDefault(); handleSubmit("all"); }} className="space-y-3">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleSubmit("all");
+            }}
+            className="space-y-3"
+          >
             <textarea
               placeholder="Write your notice here..."
               value={message}
@@ -294,11 +341,16 @@ export function NoticesTab({
                 onChange={toggleAll}
                 className="w-4 h-4 rounded accent-[#6a4fd8]"
               />
-              <span className="text-sm font-semibold text-foreground">Select All ({members.length})</span>
+              <span className="text-sm font-semibold text-foreground">
+                Select All ({members.length})
+              </span>
             </label>
             <div className="max-h-[240px] overflow-y-auto grid grid-cols-1 md:grid-cols-2">
               {members.map((m) => (
-                <label key={m.user_id} className="flex items-center gap-3 px-3 py-2.5 border-b border-border last:border-0 cursor-pointer">
+                <label
+                  key={m.user_id}
+                  className="flex items-center gap-3 px-3 py-2.5 border-b border-border last:border-0 cursor-pointer"
+                >
                   <input
                     type="checkbox"
                     checked={selectedIds.has(m.user_id)}
@@ -307,7 +359,11 @@ export function NoticesTab({
                   />
                   <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-xs font-bold text-primary-foreground shrink-0">
                     {m.avatar_url ? (
-                      <img src={m.avatar_url} alt="" className="w-full h-full rounded-full object-cover" />
+                      <img
+                        src={m.avatar_url}
+                        alt=""
+                        className="w-full h-full rounded-full object-cover"
+                      />
                     ) : (
                       m.name?.charAt(0)?.toUpperCase() || "?"
                     )}
@@ -344,16 +400,27 @@ export function NoticesTab({
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-xs font-bold text-primary-foreground shrink-0">
                   {members.find((m) => m.user_id === selectedSingle)?.avatar_url ? (
-                    <img src={members.find((m) => m.user_id === selectedSingle)!.avatar_url!} alt="" className="w-full h-full rounded-full object-cover" />
+                    <img
+                      src={members.find((m) => m.user_id === selectedSingle)!.avatar_url!}
+                      alt=""
+                      className="w-full h-full rounded-full object-cover"
+                    />
                   ) : (
-                    members.find((m) => m.user_id === selectedSingle)?.name?.charAt(0)?.toUpperCase() || "?"
+                    members
+                      .find((m) => m.user_id === selectedSingle)
+                      ?.name?.charAt(0)
+                      ?.toUpperCase() || "?"
                   )}
                 </div>
                 <span className="text-sm font-semibold text-foreground">
                   {members.find((m) => m.user_id === selectedSingle)?.name || "Unknown"}
                 </span>
               </div>
-              <button type="button" onClick={() => setSelectedSingle(null)} className="text-xs text-primary font-bold">
+              <button
+                type="button"
+                onClick={() => setSelectedSingle(null)}
+                className="text-xs text-primary font-bold"
+              >
                 Change
               </button>
             </div>
@@ -374,12 +441,19 @@ export function NoticesTab({
                     <button
                       key={m.user_id}
                       type="button"
-                      onClick={() => { setSelectedSingle(m.user_id); setSearchQuery(""); }}
+                      onClick={() => {
+                        setSelectedSingle(m.user_id);
+                        setSearchQuery("");
+                      }}
                       className="w-full flex items-center gap-3 px-3 py-2.5 border-b border-border last:border-0 hover:bg-muted transition-colors text-left"
                     >
                       <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-xs font-bold text-primary-foreground shrink-0">
                         {m.avatar_url ? (
-                          <img src={m.avatar_url} alt="" className="w-full h-full rounded-full object-cover" />
+                          <img
+                            src={m.avatar_url}
+                            alt=""
+                            className="w-full h-full rounded-full object-cover"
+                          />
                         ) : (
                           m.name?.charAt(0)?.toUpperCase() || "?"
                         )}
@@ -393,11 +467,15 @@ export function NoticesTab({
           )}
 
           <button
-            onClick={() => handleSubmit("individual", selectedSingle ? [selectedSingle] : undefined)}
+            onClick={() =>
+              handleSubmit("individual", selectedSingle ? [selectedSingle] : undefined)
+            }
             disabled={loading || !selectedSingle || !message.trim()}
             className="w-full bg-primary text-primary-foreground rounded-xl py-3 text-sm font-bold disabled:opacity-60"
           >
-            {loading ? "Posting..." : `Post to ${selectedSingle ? members.find((m) => m.user_id === selectedSingle)?.name || "Member" : "..."}`}
+            {loading
+              ? "Posting..."
+              : `Post to ${selectedSingle ? members.find((m) => m.user_id === selectedSingle)?.name || "Member" : "..."}`}
           </button>
         </div>
       )}
@@ -407,7 +485,9 @@ export function NoticesTab({
           <h3 className="text-[15px] font-bold mb-3">Create Event</h3>
           <form onSubmit={handleEventSubmit} className="space-y-3">
             <div>
-              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">Event Title</label>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
+                Event Title
+              </label>
               <input
                 type="text"
                 placeholder="e.g. Mess Meeting"
@@ -418,11 +498,15 @@ export function NoticesTab({
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">Date</label>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
+                Date
+              </label>
               <DatePickerField value={eventDate} onChange={setEventDate} className="w-full" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">Description (optional)</label>
+              <label className="block text-xs font-semibold text-muted-foreground mb-1.5">
+                Description (optional)
+              </label>
               <textarea
                 placeholder="What is this event about?"
                 value={eventDescription}
@@ -453,18 +537,41 @@ export function NoticesTab({
               >
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 md:w-12 md:h-12 rounded-[12px] bg-primary/10 flex items-center justify-center shrink-0">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" className="text-primary">
-                      <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="1.8" />
-                      <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="text-primary"
+                    >
+                      <rect
+                        x="3"
+                        y="4"
+                        width="18"
+                        height="18"
+                        rx="2"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                      />
+                      <path
+                        d="M16 2v4M8 2v4M3 10h18"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                      />
                     </svg>
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-[14px] md:text-[15px] font-bold text-foreground mb-1">{event.title}</p>
+                    <p className="text-[14px] md:text-[15px] font-bold text-foreground mb-1">
+                      {event.title}
+                    </p>
                     <p className="text-[12px] md:text-[13px] text-muted-foreground">
                       {format(new Date(event.event_date), "EEE, d MMM yyyy")}
                     </p>
                     {event.description && (
-                      <p className="text-[13px] md:text-[14px] text-muted-foreground mt-2 leading-relaxed">{event.description}</p>
+                      <p className="text-[13px] md:text-[14px] text-muted-foreground mt-2 leading-relaxed">
+                        {event.description}
+                      </p>
                     )}
                   </div>
                 </div>
@@ -473,9 +580,28 @@ export function NoticesTab({
           ) : (
             <div className="bg-card rounded-[18px] p-8 md:p-10 shadow-[0_2px_8px_rgba(0,0,0,0.06)] text-center">
               <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-muted flex items-center justify-center mx-auto mb-3">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-muted-foreground">
-                  <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2" />
-                  <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="text-muted-foreground"
+                >
+                  <rect
+                    x="3"
+                    y="4"
+                    width="18"
+                    height="18"
+                    rx="2"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                  <path
+                    d="M16 2v4M8 2v4M3 10h18"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </div>
               <p className="text-[14px] md:text-[16px] text-muted-foreground">No events yet</p>
@@ -521,11 +647,14 @@ export function NoticesTab({
                   </div>
                 ) : (
                   <>
-                    <p className="text-[14px] md:text-[15px] text-foreground leading-relaxed mb-3 whitespace-pre-line">{notice.message}</p>
+                    <p className="text-[14px] md:text-[15px] text-foreground leading-relaxed mb-3 whitespace-pre-line">
+                      {notice.message}
+                    </p>
                     <div className="flex items-center justify-between gap-2 pt-3 border-t border-border">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="text-[11px] md:text-[12px] text-muted-foreground truncate">
-                          {notice.author_name} · {format(new Date(notice.created_at), "d MMM, yyyy")}
+                          {notice.author_name} ·{" "}
+                          {format(new Date(notice.created_at), "d MMM, yyyy")}
                         </span>
                         {notice.edited_at && (
                           <span className="text-[10px] text-primary font-semibold bg-primary/10 px-1.5 py-0.5 rounded-full shrink-0">
@@ -556,10 +685,34 @@ export function NoticesTab({
           ) : (
             <div className="bg-card rounded-[18px] p-8 md:p-10 shadow-[0_2px_8px_rgba(0,0,0,0.06)] text-center">
               <div className="w-12 h-12 md:w-14 md:h-14 rounded-full bg-muted flex items-center justify-center mx-auto mb-3">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" className="text-muted-foreground">
-                  <path d="M18 8C18 5.79 16.21 4 14 4C12.5 4 11.2 4.8 10.5 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                  <rect x="3" y="8" width="14" height="12" rx="2" stroke="currentColor" strokeWidth="2" />
-                  <path d="M8 13H12M8 16H12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="text-muted-foreground"
+                >
+                  <path
+                    d="M18 8C18 5.79 16.21 4 14 4C12.5 4 11.2 4.8 10.5 6"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                  <rect
+                    x="3"
+                    y="8"
+                    width="14"
+                    height="12"
+                    rx="2"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                  <path
+                    d="M8 13H12M8 16H12"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </div>
               <p className="text-[14px] md:text-[16px] text-muted-foreground">

@@ -160,7 +160,9 @@ class SmtpClient {
         settled = true;
         clearTimeout(timer);
         connection.destroy();
-        reject(new SmtpError(`Could not connect to SMTP server ${host}:${port} — ${error.message}`));
+        reject(
+          new SmtpError(`Could not connect to SMTP server ${host}:${port} — ${error.message}`)
+        );
       });
     });
 

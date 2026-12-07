@@ -67,13 +67,17 @@ export function UserSwitchMess({
           render={
             <button className="w-full flex items-center justify-between gap-2 text-left">
               <div className="min-w-0">
-                <div className="text-[13px] text-muted-foreground font-semibold mb-1">Select My Mess</div>
+                <div className="text-[13px] text-muted-foreground font-semibold mb-1">
+                  Select My Mess
+                </div>
                 <div className="flex items-center gap-2">
                   <span className="text-base font-bold truncate">{currentMessName}</span>
-                  <span className={cn(
-                    "text-[10px] font-semibold uppercase rounded-full px-2 py-0.5 shrink-0",
-                    ROLE_BADGE[currentRole] || ROLE_BADGE.member
-                  )}>
+                  <span
+                    className={cn(
+                      "text-[10px] font-semibold uppercase rounded-full px-2 py-0.5 shrink-0",
+                      ROLE_BADGE[currentRole] || ROLE_BADGE.member
+                    )}
+                  >
                     {currentRole}
                   </span>
                 </div>
@@ -104,10 +108,12 @@ export function UserSwitchMess({
                   </span>
                 </span>
                 <span className="flex items-center gap-2 shrink-0">
-                  <span className={cn(
-                    "text-[10px] font-semibold uppercase rounded-full px-2 py-0.5",
-                    ROLE_BADGE[mess.role] || ROLE_BADGE.member
-                  )}>
+                  <span
+                    className={cn(
+                      "text-[10px] font-semibold uppercase rounded-full px-2 py-0.5",
+                      ROLE_BADGE[mess.role] || ROLE_BADGE.member
+                    )}
+                  >
                     {mess.role}
                   </span>
                   {mess.id === currentMessId && <Check className="h-4 w-4 text-primary" />}

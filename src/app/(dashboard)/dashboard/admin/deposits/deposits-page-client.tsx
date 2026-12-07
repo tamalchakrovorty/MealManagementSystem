@@ -4,7 +4,15 @@ import { useState } from "react";
 import { DepositsTab } from "../tabs/deposits-tab";
 import { DepositHistory } from "../tabs/deposit-history";
 
-export function DepositsPageClient({ messId, members, deposits }: { messId: string; members: any[]; deposits: any[] }) {
+export function DepositsPageClient({
+  messId,
+  members,
+  deposits,
+}: {
+  messId: string;
+  members: any[];
+  deposits: any[];
+}) {
   const [tab, setTab] = useState<"input" | "history">("input");
 
   return (
@@ -14,7 +22,9 @@ export function DepositsPageClient({ messId, members, deposits }: { messId: stri
           type="button"
           onClick={() => setTab("input")}
           className={`flex-1 py-2.5 md:py-3 rounded-[12px] text-[13px] md:text-[15px] font-bold transition-all ${
-            tab === "input" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground"
+            tab === "input"
+              ? "bg-primary text-primary-foreground shadow-sm"
+              : "text-muted-foreground"
           }`}
         >
           Input Deposit
@@ -23,7 +33,9 @@ export function DepositsPageClient({ messId, members, deposits }: { messId: stri
           type="button"
           onClick={() => setTab("history")}
           className={`flex-1 py-2.5 md:py-3 rounded-[12px] text-[13px] md:text-[15px] font-bold transition-all ${
-            tab === "history" ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground"
+            tab === "history"
+              ? "bg-primary text-primary-foreground shadow-sm"
+              : "text-muted-foreground"
           }`}
         >
           History

@@ -83,9 +83,14 @@ export function JoinMessClient() {
     setCameraError("");
     setScannerOpen(true);
 
-    const isSecure = window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+    const isSecure =
+      window.location.protocol === "https:" ||
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
     if (!isSecure) {
-      setCameraError("Camera requires HTTPS. Please use the mess code input above, or access the site via HTTPS.");
+      setCameraError(
+        "Camera requires HTTPS. Please use the mess code input above, or access the site via HTTPS."
+      );
       return;
     }
 
@@ -145,7 +150,13 @@ export function JoinMessClient() {
       <div className="flex items-center px-4 pt-4 pb-2">
         <Link href="/homepage" className="p-2 -ml-2">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="#222" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M19 12H5M5 12L12 19M5 12L12 5"
+              stroke="#222"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </Link>
       </div>
@@ -154,7 +165,9 @@ export function JoinMessClient() {
         {/* Title */}
         <h1 className="text-xl font-bold text-center mt-1 mb-1.5">Join a Mess</h1>
         <p className="text-[13.5px] text-muted-foreground text-center leading-relaxed mb-5">
-          Enter the mess code shared<br />with you
+          Enter the mess code shared
+          <br />
+          with you
         </p>
 
         {/* Illustration */}
@@ -171,7 +184,10 @@ export function JoinMessClient() {
             <path d="M209 89C209 78 216 71 225 71C234 71 241 78 241 89" fill="#1a1410" />
             <rect x="206" y="103" width="38" height="47" rx="12" fill="#e0a23a" />
           </svg>
-          <div className="absolute left-1/2 top-[62%] -translate-x-1/2 -translate-y-1/2 w-[34px] h-[34px] rounded-full bg-primary flex items-center justify-center" style={{ boxShadow: "0 3px 8px rgba(91,63,214,0.4)" }}>
+          <div
+            className="absolute left-1/2 top-[62%] -translate-x-1/2 -translate-y-1/2 w-[34px] h-[34px] rounded-full bg-primary flex items-center justify-center"
+            style={{ boxShadow: "0 3px 8px rgba(91,63,214,0.4)" }}
+          >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
               <path d="M12 5V19M5 12H19" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
             </svg>
@@ -180,7 +196,9 @@ export function JoinMessClient() {
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="w-full">
-          <label className="block text-[12.5px] font-semibold text-muted-foreground mb-2">Mess Code</label>
+          <label className="block text-[12.5px] font-semibold text-muted-foreground mb-2">
+            Mess Code
+          </label>
           <input
             type="text"
             value={code}
@@ -205,10 +223,30 @@ export function JoinMessClient() {
             className="w-full bg-card text-primary border-[1.6px] border-border rounded-xl py-3.5 text-sm font-bold flex items-center justify-center gap-2.5 mb-4"
           >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
-              <path d="M4 8V5C4 4.44772 4.44772 4 5 4H8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              <path d="M16 4H19C19.5523 4 20 4.44772 20 5V8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              <path d="M20 16V19C20 19.5523 19.5523 20 19 20H16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              <path d="M8 20H5C4.44772 20 4 19.5523 4 19V16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <path
+                d="M4 8V5C4 4.44772 4.44772 4 5 4H8"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M16 4H19C19.5523 4 20 4.44772 20 5V8"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M20 16V19C20 19.5523 19.5523 20 19 20H16"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M8 20H5C4.44772 20 4 19.5523 4 19V16"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
               <rect x="8" y="8" width="8" height="8" rx="1" stroke="currentColor" strokeWidth="2" />
             </svg>
             Scan QR Code
@@ -254,14 +292,24 @@ export function JoinMessClient() {
               className="w-[34px] h-[34px] rounded-full bg-white/15 flex items-center justify-center"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <path d="M6 6L18 18M6 18L18 6" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+                <path
+                  d="M6 6L18 18M6 18L18 6"
+                  stroke="#fff"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
               </svg>
             </button>
           </div>
 
           {/* Video */}
           <div className="flex-1 relative flex items-center justify-center overflow-hidden">
-            <video ref={videoRef} playsInline muted className="absolute inset-0 w-full h-full object-cover" />
+            <video
+              ref={videoRef}
+              playsInline
+              muted
+              className="absolute inset-0 w-full h-full object-cover"
+            />
             <canvas ref={canvasRef} className="hidden" />
 
             {/* Scan Frame */}
@@ -285,7 +333,9 @@ export function JoinMessClient() {
             <p className="text-center text-white text-sm py-2 px-6">{cameraError}</p>
           ) : null}
           <p className="text-center text-white/85 text-[13px] font-medium py-4 px-12 pb-12">
-            Point your camera at the mess QR code<br />to join automatically
+            Point your camera at the mess QR code
+            <br />
+            to join automatically
           </p>
         </div>
       )}
@@ -293,9 +343,15 @@ export function JoinMessClient() {
       {/* Scan line animation */}
       <style jsx global>{`
         @keyframes scanmove {
-          0% { top: 6px; }
-          50% { top: 210px; }
-          100% { top: 6px; }
+          0% {
+            top: 6px;
+          }
+          50% {
+            top: 210px;
+          }
+          100% {
+            top: 6px;
+          }
         }
       `}</style>
     </div>

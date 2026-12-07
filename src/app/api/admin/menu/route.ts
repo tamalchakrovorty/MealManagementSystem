@@ -8,7 +8,8 @@ export async function GET(request: Request) {
   const messId = searchParams.get("mess_id");
   const date = searchParams.get("date");
 
-  if (!messId || !date) return NextResponse.json({ error: "mess_id and date required" }, { status: 400 });
+  if (!messId || !date)
+    return NextResponse.json({ error: "mess_id and date required" }, { status: 400 });
 
   const auth = await requireMessMembership(messId);
   if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status });
@@ -19,13 +20,18 @@ export async function GET(request: Request) {
   );
 
   const raw = (rows as any[])[0] || { breakfast: "", lunch: "", dinner: "" };
-  const menu = { breakfast_menu: raw.breakfast || "", lunch_menu: raw.lunch || "", dinner_menu: raw.dinner || "" };
+  const menu = {
+    breakfast_menu: raw.breakfast || "",
+    lunch_menu: raw.lunch || "",
+    dinner_menu: raw.dinner || "",
+  };
   return NextResponse.json({ menu });
 }
 
 export async function POST(request: Request) {
   const { mess_id, date, breakfast_menu, lunch_menu, dinner_menu } = await request.json();
-  if (!mess_id || !date) return NextResponse.json({ error: "mess_id and date required" }, { status: 400 });
+  if (!mess_id || !date)
+    return NextResponse.json({ error: "mess_id and date required" }, { status: 400 });
 
   const auth = await requireMessMembership(mess_id, ["manager", "moderator"]);
   if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status });

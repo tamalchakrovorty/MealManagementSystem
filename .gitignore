@@ -44,6 +44,7 @@ certs/
 *.tsbuildinfo
 next-env.d.ts
 
-# uploads
-public/uploads/avatars/*
-!public/uploads/avatars/.gitkeep
+# package managers (npm is canonical)
+/yarn.lock
+/pnpm-lock.yaml
+/bun.lockb

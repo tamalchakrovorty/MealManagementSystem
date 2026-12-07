@@ -38,17 +38,37 @@ export default async function HomepagePage() {
 
   const today = format(new Date(), "yyyy-MM-dd");
 
-  const [, latestNotice, todayMenu, totalMealsResult, totalExpensesResult, depositsResult, userMealsResult, negativeBalanceResult] =
-    await Promise.all([
-      getMessInfo(messId),
-      getLatestNotice(messId),
-      getTodayMenu(messId, today),
-      queryOne("SELECT COALESCE(SUM(quantity), 0)::numeric AS total FROM meal_entries WHERE mess_id = $1 AND date >= $2 AND date <= $3", [messId, mStart, mEnd]),
-      queryOne("SELECT COALESCE(SUM(amount), 0)::numeric AS total FROM bazar_expenses WHERE mess_id = $1 AND date >= $2 AND date <= $3", [messId, mStart, mEnd]),
-      queryOne("SELECT COALESCE(SUM(amount), 0)::numeric AS total FROM deposits WHERE mess_id = $1 AND user_id = $2 AND date >= $3 AND date <= $4", [messId, user.id, mStart, mEnd]),
-      queryOne("SELECT COALESCE(SUM(quantity), 0)::numeric AS total FROM meal_entries WHERE mess_id = $1 AND user_id = $2 AND date >= $3 AND date <= $4", [messId, user.id, mStart, mEnd]),
-      queryOne(
-        `SELECT COUNT(*)::int as count FROM (
+  const [
+    ,
+    latestNotice,
+    todayMenu,
+    totalMealsResult,
+    totalExpensesResult,
+    depositsResult,
+    userMealsResult,
+    negativeBalanceResult,
+  ] = await Promise.all([
+    getMessInfo(messId),
+    getLatestNotice(messId),
+    getTodayMenu(messId, today),
+    queryOne(
+      "SELECT COALESCE(SUM(quantity), 0)::numeric AS total FROM meal_entries WHERE mess_id = $1 AND date >= $2 AND date <= $3",
+      [messId, mStart, mEnd]
+    ),
+    queryOne(
+      "SELECT COALESCE(SUM(amount), 0)::numeric AS total FROM bazar_expenses WHERE mess_id = $1 AND date >= $2 AND date <= $3",
+      [messId, mStart, mEnd]
+    ),
+    queryOne(
+      "SELECT COALESCE(SUM(amount), 0)::numeric AS total FROM deposits WHERE mess_id = $1 AND user_id = $2 AND date >= $3 AND date <= $4",
+      [messId, user.id, mStart, mEnd]
+    ),
+    queryOne(
+      "SELECT COALESCE(SUM(quantity), 0)::numeric AS total FROM meal_entries WHERE mess_id = $1 AND user_id = $2 AND date >= $3 AND date <= $4",
+      [messId, user.id, mStart, mEnd]
+    ),
+    queryOne(
+      `SELECT COUNT(*)::int as count FROM (
           SELECT m.user_id,
             COALESCE(d.total_deposit, 0) - COALESCE(me.total_meals, 0) *
               NULLIF(COALESCE(te.total_expenses, 0), 0) / NULLIF(COALESCE(tm.total_meals, 0), 0) as balance
@@ -66,9 +86,9 @@ export default async function HomepagePage() {
           CROSS JOIN (SELECT COALESCE(SUM(quantity), 0) as total_meals FROM meal_entries WHERE mess_id = $1 AND date >= $2 AND date <= $3) tm
           WHERE m.mess_id = $1 AND m.status = 'active'
         ) sub WHERE sub.balance < 0`,
-        [messId, mStart, mEnd]
-      ),
-    ]);
+      [messId, mStart, mEnd]
+    ),
+  ]);
 
   const totalMeals = Number((totalMealsResult as any)?.total || 0);
   const totalExpenses = Number((totalExpensesResult as any)?.total || 0);
@@ -82,11 +102,23 @@ export default async function HomepagePage() {
   return (
     <div className="space-y-4 md:space-y-6 max-w-lg md:max-w-4xl mx-auto">
       {/* Notice Card - Purple Gradient */}
-      <div className="rounded-[18px] p-5 md:p-6 text-white shadow-[0_10px_25px_rgba(108,99,255,.3)]" style={{ background: "linear-gradient(135deg, #6c63ff 0%, #8a7dff 100%)" }}>
+      <div
+        className="rounded-[18px] p-5 md:p-6 text-white shadow-[0_10px_25px_rgba(108,99,255,.3)]"
+        style={{ background: "linear-gradient(135deg, #6c63ff 0%, #8a7dff 100%)" }}
+      >
         <div className="inline-flex items-center gap-1.5 bg-white/18 px-2.5 py-1 rounded-full text-[11px] mb-3">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-            <path d="M3 11L18 5V19L3 13V11Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-            <path d="M18 9C19.5 9.5 21 10.5 21 12C21 13.5 19.5 14.5 18 15" stroke="currentColor" strokeWidth="2" />
+            <path
+              d="M3 11L18 5V19L3 13V11Z"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M18 9C19.5 9.5 21 10.5 21 12C21 13.5 19.5 14.5 18 15"
+              stroke="currentColor"
+              strokeWidth="2"
+            />
           </svg>
           Announcement
         </div>
@@ -98,13 +130,19 @@ export default async function HomepagePage() {
             <div className="flex justify-between items-end">
               <div className="flex items-center gap-2">
                 {(latestNotice as any).author_avatar ? (
-                  <img src={(latestNotice as any).author_avatar} alt="" className="w-[28px] h-[28px] rounded-full object-cover" />
+                  <img
+                    src={(latestNotice as any).author_avatar}
+                    alt=""
+                    className="w-[28px] h-[28px] rounded-full object-cover"
+                  />
                 ) : (
                   <div className="w-[28px] h-[28px] rounded-full bg-white/25 flex items-center justify-center text-[11px] font-bold">
                     {((latestNotice as any).author_name || "M").charAt(0).toUpperCase()}
                   </div>
                 )}
-                <span className="text-[12px]">{(latestNotice as any).author_name || "Manager"}</span>
+                <span className="text-[12px]">
+                  {(latestNotice as any).author_name || "Manager"}
+                </span>
               </div>
               <div className="flex items-center gap-1.5">
                 {(latestNotice as any).edited_at && (
@@ -129,7 +167,13 @@ export default async function HomepagePage() {
         <div className="bg-card rounded-[16px] p-3.5 md:p-4 shadow-[0_2px_10px_rgba(0,0,0,0.06)] border border-border transition-all duration-300 md:hover:-translate-y-[2px] md:hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)]">
           <div className="w-[38px] h-[38px] rounded-[10px] bg-[#4f8cff] flex items-center justify-center mb-2">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path d="M4 20L20 4M20 4H12M20 4V12" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M4 20L20 4M20 4H12M20 4V12"
+                stroke="#fff"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
               <rect x="3" y="14" width="7" height="7" rx="1.5" stroke="#fff" strokeWidth="1.8" />
             </svg>
           </div>
@@ -142,11 +186,18 @@ export default async function HomepagePage() {
           <div className="w-[38px] h-[38px] rounded-[10px] bg-[#22c55e] flex items-center justify-center mb-2">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
               <rect x="4" y="3" width="16" height="18" rx="2" stroke="#fff" strokeWidth="1.8" />
-              <path d="M8 8H16M8 12H16M8 16H12" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+              <path
+                d="M8 8H16M8 12H16M8 16H12"
+                stroke="#fff"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
             </svg>
           </div>
           <p className="text-[12px] font-semibold text-muted-foreground mb-1">Balance</p>
-          <p className={`text-[22px] font-extrabold ${balance < 0 ? "text-[#ef4444]" : ""}`}>৳{balance.toFixed(0)}</p>
+          <p className={`text-[22px] font-extrabold ${balance < 0 ? "text-[#ef4444]" : ""}`}>
+            ৳{balance.toFixed(0)}
+          </p>
         </div>
 
         {/* Estimated Deposit - Desktop only */}
@@ -172,7 +223,9 @@ export default async function HomepagePage() {
             </svg>
           </div>
           <p className="text-[12px] font-semibold text-muted-foreground mb-1">Negative Balance</p>
-          <p className={`text-[22px] font-extrabold ${negativeCount > 0 ? "text-[#ef4444]" : ""}`}>{negativeCount}</p>
+          <p className={`text-[22px] font-extrabold ${negativeCount > 0 ? "text-[#ef4444]" : ""}`}>
+            {negativeCount}
+          </p>
         </div>
       </div>
 
@@ -191,17 +244,19 @@ export default async function HomepagePage() {
             <p className="text-[13px] text-muted-foreground leading-snug mb-1 max-w-[180px] line-clamp-2">
               {(todayMenu as any)?.breakfast || "Not set"}
             </p>
-            <small className="text-muted-foreground text-[11px]">{format(new Date(), "EEEE")}</small>
+            <small className="text-muted-foreground text-[11px]">
+              {format(new Date(), "EEEE")}
+            </small>
           </div>
-            <div className="w-[72px] h-[72px] md:w-[80px] md:h-[80px] rounded-[14px] bg-muted shrink-0 overflow-hidden">
-              <Image
-                src={getFoodImage((todayMenu as any)?.breakfast || "", 0)}
-                alt="breakfast"
-                width={80}
-                height={80}
-                className="w-full h-full object-cover"
-              />
-            </div>
+          <div className="w-[72px] h-[72px] md:w-[80px] md:h-[80px] rounded-[14px] bg-muted shrink-0 overflow-hidden">
+            <Image
+              src={getFoodImage((todayMenu as any)?.breakfast || "", 0)}
+              alt="breakfast"
+              width={80}
+              height={80}
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
 
         {/* Today's Lunch */}
@@ -211,17 +266,19 @@ export default async function HomepagePage() {
             <p className="text-[13px] text-muted-foreground leading-snug mb-1 max-w-[180px] line-clamp-2">
               {(todayMenu as any)?.lunch || "Not set"}
             </p>
-            <small className="text-muted-foreground text-[11px]">{format(new Date(), "EEEE")}</small>
+            <small className="text-muted-foreground text-[11px]">
+              {format(new Date(), "EEEE")}
+            </small>
           </div>
-            <div className="w-[72px] h-[72px] md:w-[80px] md:h-[80px] rounded-[14px] bg-muted shrink-0 overflow-hidden">
-              <Image
-                src={getFoodImage((todayMenu as any)?.lunch || "", 0)}
-                alt="lunch"
-                width={80}
-                height={80}
-                className="w-full h-full object-cover"
-              />
-            </div>
+          <div className="w-[72px] h-[72px] md:w-[80px] md:h-[80px] rounded-[14px] bg-muted shrink-0 overflow-hidden">
+            <Image
+              src={getFoodImage((todayMenu as any)?.lunch || "", 0)}
+              alt="lunch"
+              width={80}
+              height={80}
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
 
         {/* Today's Dinner */}
@@ -231,17 +288,19 @@ export default async function HomepagePage() {
             <p className="text-[13px] text-muted-foreground leading-snug mb-1 max-w-[180px] line-clamp-2">
               {(todayMenu as any)?.dinner || "Not set"}
             </p>
-            <small className="text-muted-foreground text-[11px]">{format(new Date(), "EEEE")}</small>
+            <small className="text-muted-foreground text-[11px]">
+              {format(new Date(), "EEEE")}
+            </small>
           </div>
-            <div className="w-[72px] h-[72px] md:w-[80px] md:h-[80px] rounded-[14px] bg-muted shrink-0 overflow-hidden">
-              <Image
-                src={getFoodImage((todayMenu as any)?.dinner || "", 1)}
-                alt="dinner"
-                width={80}
-                height={80}
-                className="w-full h-full object-cover"
-              />
-            </div>
+          <div className="w-[72px] h-[72px] md:w-[80px] md:h-[80px] rounded-[14px] bg-muted shrink-0 overflow-hidden">
+            <Image
+              src={getFoodImage((todayMenu as any)?.dinner || "", 1)}
+              alt="dinner"
+              width={80}
+              height={80}
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -254,8 +313,12 @@ async function NoMessView() {
       {/* Header */}
       <div className="flex items-center gap-3 pt-5 pb-2">
         <div>
-          <h1 className="text-[22px] md:text-[28px] font-extrabold text-foreground leading-tight">Create / Join Mess</h1>
-          <p className="text-[13px] md:text-[15px] text-muted-foreground">Get started with your mess</p>
+          <h1 className="text-[22px] md:text-[28px] font-extrabold text-foreground leading-tight">
+            Create / Join Mess
+          </h1>
+          <p className="text-[13px] md:text-[15px] text-muted-foreground">
+            Get started with your mess
+          </p>
         </div>
       </div>
 
@@ -298,8 +361,19 @@ async function NoMessView() {
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
             <circle cx="9" cy="8" r="3" stroke="currentColor" strokeWidth="1.8" />
-            <path d="M3 20C3 16.7 5.7 14 9 14C10.5 14 11.9 14.6 12.9 15.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-            <path d="M15 10L17 12L21 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M3 20C3 16.7 5.7 14 9 14C10.5 14 11.9 14.6 12.9 15.5"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+            <path
+              d="M15 10L17 12L21 8"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
           Join Mess
         </Link>

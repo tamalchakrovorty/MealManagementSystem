@@ -45,9 +45,7 @@ export function BazarHistory({ expenses }: { expenses: Expense[] }) {
 
   return (
     <div className="bg-card rounded-[18px] p-4 md:p-5 shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-border transition-all duration-300 md:hover:-translate-y-[2px] md:hover:shadow-[0_4px_16px_rgba(0,0,0,0.1)]">
-      <h3 className="text-[15px] md:text-[17px] font-bold mb-4">
-        This Month&apos;s Expenses
-      </h3>
+      <h3 className="text-[15px] md:text-[17px] font-bold mb-4">This Month&apos;s Expenses</h3>
       {thisMonth.length === 0 ? (
         <p className="text-sm text-muted-foreground text-center py-6">No expenses this month</p>
       ) : (
@@ -55,17 +53,31 @@ export function BazarHistory({ expenses }: { expenses: Expense[] }) {
           {thisMonth.map((e) => {
             const colorClass = getAvatarColor(e.name || "U");
             return (
-              <div key={e.id} className="flex items-center gap-3 py-2.5 px-2 rounded-lg md:hover:bg-muted md:transition-colors">
+              <div
+                key={e.id}
+                className="flex items-center gap-3 py-2.5 px-2 rounded-lg md:hover:bg-muted md:transition-colors"
+              >
                 {e.avatar_url ? (
-                  <img src={e.avatar_url} alt="" className="w-8 h-8 rounded-full object-cover shrink-0" />
+                  <img
+                    src={e.avatar_url}
+                    alt=""
+                    className="w-8 h-8 rounded-full object-cover shrink-0"
+                  />
                 ) : (
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-[11px] shrink-0 ${colorClass}`}>
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-[11px] shrink-0 ${colorClass}`}
+                  >
                     {(e.name || "?").charAt(0).toUpperCase()}
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
-                  <p className="text-[13px] md:text-[14px] font-semibold text-foreground truncate">{e.name || "Unknown"}</p>
-                  <p className="text-[11px] text-muted-foreground">{formatDate(e.date)}{e.notes ? ` · ${e.notes}` : ""}</p>
+                  <p className="text-[13px] md:text-[14px] font-semibold text-foreground truncate">
+                    {e.name || "Unknown"}
+                  </p>
+                  <p className="text-[11px] text-muted-foreground">
+                    {formatDate(e.date)}
+                    {e.notes ? ` · ${e.notes}` : ""}
+                  </p>
                 </div>
                 <span className="text-[13px] md:text-[14px] font-bold shrink-0 text-[#e5484d]">
                   ৳{Number(e.amount).toFixed(0)}

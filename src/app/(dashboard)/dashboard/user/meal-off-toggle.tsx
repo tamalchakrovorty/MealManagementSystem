@@ -12,8 +12,20 @@ type RequestStatus = "pending" | "approved" | null;
 const OPTIONS: { value: MealOption; label: string; color: string; bg: string; icon: string }[] = [
   { value: "on", label: "On", color: "var(--success)", bg: "var(--success-bg)", icon: "✓" },
   { value: "off", label: "Off", color: "var(--danger)", bg: "var(--danger-bg)", icon: "✕" },
-  { value: "rice_only", label: "Rice Only", color: "var(--warning)", bg: "var(--warning-bg)", icon: "🍚" },
-  { value: "curry_only", label: "Curry Only", color: "var(--warning)", bg: "var(--warning-bg)", icon: "🍛" },
+  {
+    value: "rice_only",
+    label: "Rice Only",
+    color: "var(--warning)",
+    bg: "var(--warning-bg)",
+    icon: "🍚",
+  },
+  {
+    value: "curry_only",
+    label: "Curry Only",
+    color: "var(--warning)",
+    bg: "var(--warning-bg)",
+    icon: "🍛",
+  },
 ];
 
 export function MealOffToggle({ messId }: { messId: string }) {
@@ -38,7 +50,8 @@ export function MealOffToggle({ messId }: { messId: string }) {
   const [fetching, setFetching] = useState(false);
 
   // Button enabled when selection differs from the current approved status
-  const hasChanges = breakfast !== currentBreakfast || lunch !== currentLunch || dinner !== currentDinner;
+  const hasChanges =
+    breakfast !== currentBreakfast || lunch !== currentLunch || dinner !== currentDinner;
   const activeDate = duration === "one_time" ? date : startDate;
 
   useEffect(() => {
@@ -135,17 +148,39 @@ export function MealOffToggle({ messId }: { messId: string }) {
   };
 
   const renderSlot = (slot: "breakfast" | "lunch" | "dinner", value: MealOption) => {
-    const isCurrent = slot === "breakfast" ? value === currentBreakfast : slot === "lunch" ? value === currentLunch : value === currentDinner;
-    const isPending = requestStatus === "pending" && (
-      slot === "breakfast" ? value === pendingBreakfast : slot === "lunch" ? value === pendingLunch : value === pendingDinner
-    );
+    const isCurrent =
+      slot === "breakfast"
+        ? value === currentBreakfast
+        : slot === "lunch"
+          ? value === currentLunch
+          : value === currentDinner;
+    const isPending =
+      requestStatus === "pending" &&
+      (slot === "breakfast"
+        ? value === pendingBreakfast
+        : slot === "lunch"
+          ? value === pendingLunch
+          : value === pendingDinner);
     return (
-      <div className={`rounded-[14px] md:rounded-[18px] p-3 md:p-4 border ${
-        slot === "breakfast" ? "bg-breakfast-bg border-breakfast-border" : slot === "lunch" ? "bg-lunch-bg border-lunch-border" : "bg-dinner-bg border-dinner-border"
-      }`} style={{ borderWidth: "1.5px" }}>
+      <div
+        className={`rounded-[14px] md:rounded-[18px] p-3 md:p-4 border ${
+          slot === "breakfast"
+            ? "bg-breakfast-bg border-breakfast-border"
+            : slot === "lunch"
+              ? "bg-lunch-bg border-lunch-border"
+              : "bg-dinner-bg border-dinner-border"
+        }`}
+        style={{ borderWidth: "1.5px" }}
+      >
         <div className="flex items-center gap-1.5 mb-2.5 md:mb-3">
-          <div className={`w-2 h-2 md:w-2.5 md:h-2.5 rounded-full ${slot === "breakfast" ? "bg-breakfast" : slot === "lunch" ? "bg-lunch" : "bg-dinner"}`} />
-          <h4 className={`text-[13px] md:text-[15px] font-bold capitalize ${slot === "breakfast" ? "text-breakfast" : slot === "lunch" ? "text-lunch" : "text-dinner"}`}>{slot}</h4>
+          <div
+            className={`w-2 h-2 md:w-2.5 md:h-2.5 rounded-full ${slot === "breakfast" ? "bg-breakfast" : slot === "lunch" ? "bg-lunch" : "bg-dinner"}`}
+          />
+          <h4
+            className={`text-[13px] md:text-[15px] font-bold capitalize ${slot === "breakfast" ? "text-breakfast" : slot === "lunch" ? "text-lunch" : "text-dinner"}`}
+          >
+            {slot}
+          </h4>
           {requestStatus === "pending" && isPending && !isCurrent && (
             <span className="text-[9px] md:text-[11px] font-bold px-1.5 md:px-2 py-0.5 rounded-full ml-auto bg-warning-bg text-warning">
               Pending
@@ -154,24 +189,34 @@ export function MealOffToggle({ messId }: { messId: string }) {
           {isCurrent && (
             <span
               className="text-[9px] md:text-[11px] font-bold px-1.5 md:px-2 py-0.5 rounded-full ml-auto"
-              style={{ color: OPTIONS.find((o) => o.value === value)?.color, background: OPTIONS.find((o) => o.value === value)?.bg }}
+              style={{
+                color: OPTIONS.find((o) => o.value === value)?.color,
+                background: OPTIONS.find((o) => o.value === value)?.bg,
+              }}
             >
               {value === "on" ? "Current" : OPTIONS.find((o) => o.value === value)?.label}
             </span>
           )}
-          {!isCurrent && (!requestStatus || requestStatus !== "pending" || !isPending) && value === "on" && (
-            <span className="text-[9px] md:text-[11px] font-bold px-1.5 md:px-2 py-0.5 rounded-full ml-auto bg-success-bg text-success">
-              Selected
-            </span>
-          )}
-          {!isCurrent && (!requestStatus || requestStatus !== "pending" || !isPending) && value !== "on" && (
-            <span
-              className="text-[9px] md:text-[11px] font-bold px-1.5 md:px-2 py-0.5 rounded-full ml-auto"
-              style={{ color: OPTIONS.find((o) => o.value === value)?.color, background: OPTIONS.find((o) => o.value === value)?.bg }}
-            >
-              Selected
-            </span>
-          )}
+          {!isCurrent &&
+            (!requestStatus || requestStatus !== "pending" || !isPending) &&
+            value === "on" && (
+              <span className="text-[9px] md:text-[11px] font-bold px-1.5 md:px-2 py-0.5 rounded-full ml-auto bg-success-bg text-success">
+                Selected
+              </span>
+            )}
+          {!isCurrent &&
+            (!requestStatus || requestStatus !== "pending" || !isPending) &&
+            value !== "on" && (
+              <span
+                className="text-[9px] md:text-[11px] font-bold px-1.5 md:px-2 py-0.5 rounded-full ml-auto"
+                style={{
+                  color: OPTIONS.find((o) => o.value === value)?.color,
+                  background: OPTIONS.find((o) => o.value === value)?.bg,
+                }}
+              >
+                Selected
+              </span>
+            )}
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 md:gap-2">
           {OPTIONS.map((opt) => (
@@ -179,12 +224,19 @@ export function MealOffToggle({ messId }: { messId: string }) {
               key={opt.value}
               type="button"
               disabled={fetching}
-              onClick={() => slot === "breakfast" ? setBreakfast(opt.value) : slot === "lunch" ? setLunch(opt.value) : setDinner(opt.value)}
+              onClick={() =>
+                slot === "breakfast"
+                  ? setBreakfast(opt.value)
+                  : slot === "lunch"
+                    ? setLunch(opt.value)
+                    : setDinner(opt.value)
+              }
               className="py-2 md:py-2.5 rounded-lg md:rounded-xl text-[10px] md:text-[13px] font-bold transition-all disabled:opacity-50 leading-tight"
               style={{
                 background: value === opt.value ? opt.bg : "var(--card)",
                 color: value === opt.value ? opt.color : "var(--muted-foreground)",
-                border: value === opt.value ? `1.5px solid ${opt.color}44` : "1.5px solid var(--border)",
+                border:
+                  value === opt.value ? `1.5px solid ${opt.color}44` : "1.5px solid var(--border)",
               }}
             >
               <span className="block text-[12px] md:text-[16px] mb-0.5">{opt.icon}</span>
@@ -223,18 +275,37 @@ export function MealOffToggle({ messId }: { messId: string }) {
       {/* Date Pickers */}
       {duration === "one_time" ? (
         <div>
-          <label className="block text-[11px] md:text-[13px] font-semibold text-muted-foreground mb-1.5">Date</label>
-          <DatePickerField value={date} onChange={setDate} className="w-full !h-[42px] md:!h-[48px] !rounded-[12px] md:!rounded-[14px] !text-[13px] md:!text-[14px]" />
+          <label className="block text-[11px] md:text-[13px] font-semibold text-muted-foreground mb-1.5">
+            Date
+          </label>
+          <DatePickerField
+            value={date}
+            onChange={setDate}
+            className="w-full !h-[42px] md:!h-[48px] !rounded-[12px] md:!rounded-[14px] !text-[13px] md:!text-[14px]"
+          />
         </div>
       ) : (
         <div className="flex flex-col sm:flex-row gap-2.5">
           <div className="flex-1">
-            <label className="block text-[11px] md:text-[13px] font-semibold text-muted-foreground mb-1.5">From</label>
-            <DatePickerField value={startDate} onChange={setStartDate} className="w-full !h-[42px] md:!h-[48px] !rounded-[12px] md:!rounded-[14px] !text-[13px] md:!text-[14px]" />
+            <label className="block text-[11px] md:text-[13px] font-semibold text-muted-foreground mb-1.5">
+              From
+            </label>
+            <DatePickerField
+              value={startDate}
+              onChange={setStartDate}
+              className="w-full !h-[42px] md:!h-[48px] !rounded-[12px] md:!rounded-[14px] !text-[13px] md:!text-[14px]"
+            />
           </div>
           <div className="flex-1">
-            <label className="block text-[11px] md:text-[13px] font-semibold text-muted-foreground mb-1.5">To</label>
-            <DatePickerField value={endDate} onChange={setEndDate} min={startDate} className="w-full !h-[42px] md:!h-[48px] !rounded-[12px] md:!rounded-[14px] !text-[13px] md:!text-[14px]" />
+            <label className="block text-[11px] md:text-[13px] font-semibold text-muted-foreground mb-1.5">
+              To
+            </label>
+            <DatePickerField
+              value={endDate}
+              onChange={setEndDate}
+              min={startDate}
+              className="w-full !h-[42px] md:!h-[48px] !rounded-[12px] md:!rounded-[14px] !text-[13px] md:!text-[14px]"
+            />
           </div>
         </div>
       )}
@@ -242,12 +313,18 @@ export function MealOffToggle({ messId }: { messId: string }) {
       {/* Status */}
       {requestStatus && (
         <div className="flex items-center gap-2">
-          <span className="text-[11px] md:text-[13px] font-semibold text-muted-foreground">Request:</span>
+          <span className="text-[11px] md:text-[13px] font-semibold text-muted-foreground">
+            Request:
+          </span>
           {requestStatus === "pending" && (
-            <span className="text-[10px] md:text-[12px] font-bold px-2 md:px-2.5 py-0.5 rounded-full bg-[#fff2df] text-[#d98a1c]">Pending Approval</span>
+            <span className="text-[10px] md:text-[12px] font-bold px-2 md:px-2.5 py-0.5 rounded-full bg-[#fff2df] text-[#d98a1c]">
+              Pending Approval
+            </span>
           )}
           {requestStatus === "approved" && (
-            <span className="text-[10px] md:text-[12px] font-bold px-2 md:px-2.5 py-0.5 rounded-full bg-[#e3faf0] text-[#1fae70]">Approved</span>
+            <span className="text-[10px] md:text-[12px] font-bold px-2 md:px-2.5 py-0.5 rounded-full bg-[#e3faf0] text-[#1fae70]">
+              Approved
+            </span>
           )}
         </div>
       )}
@@ -257,11 +334,12 @@ export function MealOffToggle({ messId }: { messId: string }) {
         <div className="bg-primary/10 rounded-[14px] md:rounded-[16px] px-3 md:px-4 py-2 md:py-2.5 flex items-center gap-2">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
             <circle cx="12" cy="12" r="9" stroke="#6a4fd8" strokeWidth="1.8" />
-            <path d="M12 8V13"             stroke="#6a4fd8" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M12 8V13" stroke="#6a4fd8" strokeWidth="1.8" strokeLinecap="round" />
             <circle cx="12" cy="16.5" r="1" fill="#6a4fd8" />
           </svg>
           <span className="text-[11px] md:text-[13px] font-semibold text-primary">
-            Long-time request ({format(parseISO(combinedDates[0]), "d MMM")} – {format(parseISO(combinedDates[combinedDates.length - 1]), "d MMM")})
+            Long-time request ({format(parseISO(combinedDates[0]), "d MMM")} –{" "}
+            {format(parseISO(combinedDates[combinedDates.length - 1]), "d MMM")})
           </span>
         </div>
       )}

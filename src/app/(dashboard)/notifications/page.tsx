@@ -35,7 +35,13 @@ export default async function NotificationsPage() {
         <div className="flex items-center justify-between px-1">
           <Link href="/homepage" className="p-2 -ml-2 text-foreground">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <path
+                d="M19 12H5M5 12L12 19M5 12L12 5"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
             </svg>
           </Link>
           <span className="text-lg md:text-xl font-bold">Notifications</span>
@@ -44,10 +50,18 @@ export default async function NotificationsPage() {
     );
   }
 
-  const [notifications, events, bazarDuties, activityLogs, mealData, depositData, expenseData, profilesData] =
-    await Promise.all([
-      query(
-        `SELECT n.*,
+  const [
+    notifications,
+    events,
+    bazarDuties,
+    activityLogs,
+    mealData,
+    depositData,
+    expenseData,
+    profilesData,
+  ] = await Promise.all([
+    query(
+      `SELECT n.*,
           (SELECT au.name FROM notices no2
            LEFT JOIN profiles au ON au.id = no2.author_id
            WHERE no2.mess_id = n.mess_id AND no2.message = n.message
@@ -60,40 +74,51 @@ export default async function NotificationsPage() {
          WHERE n.mess_id = $1 AND n.user_id = $2
          ORDER BY COALESCE(n.edited_at, n.created_at) DESC
          LIMIT 50`,
-        [messId, user.id]
-      ),
-      query(
-        `SELECT e.*, p.name as author_name FROM events e
+      [messId, user.id]
+    ),
+    query(
+      `SELECT e.*, p.name as author_name FROM events e
          LEFT JOIN profiles p ON p.id = e.author_id
          WHERE e.mess_id = $1
          ORDER BY e.event_date DESC LIMIT 20`,
-        [messId]
-      ),
-      query(
-        `SELECT bd.*, p.name as user_name FROM bazar_duties bd
+      [messId]
+    ),
+    query(
+      `SELECT bd.*, p.name as user_name FROM bazar_duties bd
          LEFT JOIN profiles p ON p.id = bd.user_id
          WHERE bd.mess_id = $1
          ORDER BY bd.assigned_date DESC LIMIT 20`,
-        [messId]
-      ),
-      query(
-        `SELECT DISTINCT ON (type, message) type, message, created_at FROM notifications
+      [messId]
+    ),
+    query(
+      `SELECT DISTINCT ON (type, message) type, message, created_at FROM notifications
          WHERE mess_id = $1 AND user_id = $2
          AND type IN ('join_accepted', 'leave', 'removed')
          AND message NOT LIKE 'Your%'
          ORDER BY type, message, created_at DESC LIMIT 20`,
-        [messId, user.id]
-      ),
-      query("SELECT user_id, quantity FROM meal_entries WHERE mess_id = $1 AND date >= $2 AND date <= $3", [messId, mStart, mEnd]),
-      query("SELECT user_id, amount FROM deposits WHERE mess_id = $1 AND date >= $2 AND date <= $3", [messId, mStart, mEnd]),
-      query("SELECT amount FROM bazar_expenses WHERE mess_id = $1 AND date >= $2 AND date <= $3", [messId, mStart, mEnd]),
-      query(
-        `SELECT m.user_id, m.status, p.name, p.avatar_url FROM memberships m
+      [messId, user.id]
+    ),
+    query(
+      "SELECT user_id, quantity FROM meal_entries WHERE mess_id = $1 AND date >= $2 AND date <= $3",
+      [messId, mStart, mEnd]
+    ),
+    query("SELECT user_id, amount FROM deposits WHERE mess_id = $1 AND date >= $2 AND date <= $3", [
+      messId,
+      mStart,
+      mEnd,
+    ]),
+    query("SELECT amount FROM bazar_expenses WHERE mess_id = $1 AND date >= $2 AND date <= $3", [
+      messId,
+      mStart,
+      mEnd,
+    ]),
+    query(
+      `SELECT m.user_id, m.status, p.name, p.avatar_url FROM memberships m
          LEFT JOIN profiles p ON p.id = m.user_id
          WHERE m.mess_id = $1`,
-        [messId]
-      ),
-    ]);
+      [messId]
+    ),
+  ]);
 
   await query(
     "UPDATE notifications SET read_at = NOW() WHERE user_id = $1 AND mess_id = $2 AND read_at IS NULL",
@@ -117,7 +142,11 @@ export default async function NotificationsPage() {
 
   const profileMap = new Map<string, { name: string; avatar_url: string | null; status: string }>();
   for (const p of profilesData) {
-    profileMap.set(p.user_id, { name: p.name || "Unknown", avatar_url: p.avatar_url || null, status: p.status });
+    profileMap.set(p.user_id, {
+      name: p.name || "Unknown",
+      avatar_url: p.avatar_url || null,
+      status: p.status,
+    });
   }
 
   for (const [uid, meals] of userMap) {
@@ -125,7 +154,11 @@ export default async function NotificationsPage() {
     const expense = meals * mealRate;
     const balance = deposit - expense;
     if (balance < 0) {
-      const profile = profileMap.get(uid) || { name: "Unknown", avatar_url: null, status: "active" };
+      const profile = profileMap.get(uid) || {
+        name: "Unknown",
+        avatar_url: null,
+        status: "active",
+      };
       negativeUsers.push({
         id: uid,
         name: profile.name,
@@ -144,7 +177,13 @@ export default async function NotificationsPage() {
       <div className="flex items-center justify-between px-1">
         <Link href="/homepage" className="p-2 -ml-2 text-foreground">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M19 12H5M5 12L12 19M5 12L12 5"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </Link>
         <span className="text-lg md:text-xl font-bold">Notifications</span>

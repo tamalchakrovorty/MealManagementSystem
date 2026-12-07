@@ -51,7 +51,13 @@ export function MessCodeClient({ messCode }: { messCode: string }) {
       <div className="flex items-center justify-center relative px-1 pt-4">
         <Link href="/dashboard/admin" className="absolute left-1 p-2 text-foreground">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M19 12H5M5 12L12 19M5 12L12 5"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </Link>
         <span className="text-[17px] font-bold">Your Mess Code</span>
@@ -59,7 +65,9 @@ export function MessCodeClient({ messCode }: { messCode: string }) {
 
       {/* Subtitle */}
       <p className="text-center text-[13.5px] text-primary font-medium leading-relaxed px-6">
-        Share this code with others<br />to join your mess
+        Share this code with others
+        <br />
+        to join your mess
       </p>
 
       {/* Code Box */}
@@ -84,7 +92,10 @@ export function MessCodeClient({ messCode }: { messCode: string }) {
       </div>
 
       {/* QR Code */}
-      <div className="bg-card rounded-2xl p-5 flex justify-center" style={{ boxShadow: "0 2px 10px rgba(0,0,0,0.04)" }}>
+      <div
+        className="bg-card rounded-2xl p-5 flex justify-center"
+        style={{ boxShadow: "0 2px 10px rgba(0,0,0,0.04)" }}
+      >
         <img
           src={`https://api.qrserver.com/v1/create-qr-code/?size=190x190&data=${code}&color=1a1a1a&bgcolor=ffffff`}
           alt="QR Code"
@@ -99,10 +110,32 @@ export function MessCodeClient({ messCode }: { messCode: string }) {
         className="w-full bg-card text-primary border-[1.6px] border-primary/20 rounded-[14px] py-3.5 text-[14.5px] font-bold flex items-center justify-center gap-2 disabled:opacity-60"
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-          <path d="M4 12C4 7.58 7.58 4 12 4C15 4 17.6 5.6 19 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          <path d="M20 12C20 16.42 16.42 20 12 20C9 20 6.4 18.4 5 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          <path d="M19 4V8H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M5 20V16H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M4 12C4 7.58 7.58 4 12 4C15 4 17.6 5.6 19 8"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M20 12C20 16.42 16.42 20 12 20C9 20 6.4 18.4 5 16"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M19 4V8H15"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M5 20V16H9"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
         {regenerating ? "Regenerating..." : "Regenerate Code"}
       </button>

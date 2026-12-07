@@ -4,7 +4,13 @@ import { hashPassword } from "@/lib/auth";
 import { createOtp } from "@/lib/otp";
 import { sendOtpEmail } from "@/lib/mailer";
 import { rateLimit, clientIp, rateLimitPayload } from "@/lib/rate-limit";
-import { normalizeEmail, normalizePhone, isEmail, sanitizeText, validatePassword } from "@/lib/validation";
+import {
+  normalizeEmail,
+  normalizePhone,
+  isEmail,
+  sanitizeText,
+  validatePassword,
+} from "@/lib/validation";
 
 export async function POST(request: Request) {
   let body: { email?: string; password?: string; name?: string; phone?: string };
@@ -26,10 +32,7 @@ export async function POST(request: Request) {
   const phone = normalizePhone(body.phone) || null;
 
   if (!email || !password || !name) {
-    return NextResponse.json(
-      { error: "Email, password, and name are required" },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "Email, password, and name are required" }, { status: 400 });
   }
 
   if (!isEmail(email)) {
@@ -43,7 +46,10 @@ export async function POST(request: Request) {
 
   const existing = await queryOne("SELECT id, email_verified FROM users WHERE email = $1", [email]);
   if (existing) {
-    return NextResponse.json({ error: "An account with this email already exists" }, { status: 409 });
+    return NextResponse.json(
+      { error: "An account with this email already exists" },
+      { status: 409 }
+    );
   }
 
   if (phone) {

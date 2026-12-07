@@ -28,8 +28,7 @@ export function hashOtp(email: string, purpose: OtpPurpose, code: string): strin
 }
 
 export type CreateOtpResult =
-  | { ok: true; code: string }
-  | { ok: false; error: string; status: number; retryAfter?: number };
+  { ok: true; code: string } | { ok: false; error: string; status: number; retryAfter?: number };
 
 export type VerifyOtpResult = { ok: true } | { ok: false; error: string; status: number };
 

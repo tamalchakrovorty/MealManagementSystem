@@ -14,16 +14,14 @@ function detectImageType(buf: Buffer): string | null {
   if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
     return "image/jpeg";
   }
-  if (
-    buf.length >= 8 &&
-    buf[0] === 0x89 &&
-    buf[1] === 0x50 &&
-    buf[2] === 0x4e &&
-    buf[3] === 0x47
-  ) {
+  if (buf.length >= 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
     return "image/png";
   }
-  if (buf.length >= 12 && buf.toString("ascii", 0, 4) === "RIFF" && buf.toString("ascii", 8, 12) === "WEBP") {
+  if (
+    buf.length >= 12 &&
+    buf.toString("ascii", 0, 4) === "RIFF" &&
+    buf.toString("ascii", 8, 12) === "WEBP"
+  ) {
     return "image/webp";
   }
   return null;
@@ -38,7 +36,10 @@ export async function POST(request: Request) {
   if (!file) return NextResponse.json({ error: "No file provided" }, { status: 400 });
 
   if (!ALLOWED_TYPES.includes(file.type)) {
-    return NextResponse.json({ error: "Only JPG, PNG, and WebP images are allowed" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Only JPG, PNG, and WebP images are allowed" },
+      { status: 400 }
+    );
   }
   if (file.size > MAX_SIZE) {
     return NextResponse.json({ error: "Image must be under 2MB" }, { status: 400 });

@@ -7,13 +7,18 @@ import { DepositsViewClient } from "./deposits-view-client";
 
 export const dynamic = "force-dynamic";
 
-export default async function DepositsViewPage({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
+export default async function DepositsViewPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ month?: string }>;
+}) {
   const user = await getSessionUser();
   if (!user) redirect("/login");
 
   const params = await searchParams;
   const now = new Date();
-  const month = params.month || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+  const month =
+    params.month || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 
   const membership = await getSelectedMembership(user.id);
   if (!membership) redirect("/homepage");

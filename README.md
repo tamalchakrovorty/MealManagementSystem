@@ -9,12 +9,19 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/tamalchakrovorty/MealManagementSystem/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/tamalchakrovorty/MealManagementSystem/actions/workflows/ci.yml/badge.svg" /></a>
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg" /></a>
   <img alt="Node 20.9+" src="https://img.shields.io/badge/node-%3E%3D20.9-brightgreen" />
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-black" />
+  <img alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" />
 </p>
 
 <p align="center">
-  <a href="https://mms.kotitakarwebsite.com/">Live Demo</a> &nbsp;|&nbsp; <a href="docs/USER_GUIDE.md">User Guide / ব্যবহার নির্দেশিকা</a>
+  <a href="https://mms.kotitakarwebsite.com/">Live Demo</a> &nbsp;|&nbsp;
+  <a href="./docs/USER_GUIDE.md">User Guide</a> &nbsp;|&nbsp;
+  <a href="./docs/ARCHITECTURE.md">Architecture</a> &nbsp;|&nbsp;
+  <a href="./docs/API.md">API</a> &nbsp;|&nbsp;
+  <a href="./docs/DEPLOYMENT.md">Deployment</a>
 </p>
 
 <p align="center">
@@ -71,12 +78,12 @@ npm install
 ```bash
 sudo -u postgres psql -c "CREATE USER mmsuser WITH PASSWORD 'mmspass';"
 sudo -u postgres psql -c "CREATE DATABASE mms OWNER mmsuser;"
-PGPASSWORD=mmspass psql -U mmsuser -h localhost -d mms -f supabase/schema.sql
+PGPASSWORD=mmspass psql -U mmsuser -h localhost -d mms -f db/schema.sql
 ```
 
 Migrations (email verification, security tables, …) are applied after the
 environment is configured — see step 3. To load a fictional demo account
-(`demo@example.com` / `Demo1234`) as well, run `psql … -f supabase/seed.sql`.
+(`demo@example.com` / `Demo1234`) as well, run `psql … -f db/seed.sql`.
 
 ### 3. Configure Environment
 ```bash
@@ -170,23 +177,21 @@ This project ships with the following protections:
 
 ## Project Structure
 ```
-src/
-├── app/
-│   ├── (auth)/              # Login, register, forgot password
-│   ├── (dashboard)/         # Dashboard pages
-│   │   ├── homepage/        # Home with stats & menu
-│   │   └── dashboard/
-│   │       ├── admin/       # Admin panel
-│   │       └── user/        # User views
-│   └── api/                 # REST API (~40 endpoints)
-├── components/
-│   ├── shared/              # Nav, theme toggle, popup
-│   └── ui/                  # shadcn/ui components
-└── lib/
-    ├── auth.ts              # JWT authentication
-    ├── db.ts                # Database connection
-    ├── types.ts             # TypeScript types
-    └── export-log.ts        # Excel export
+.
+├── src/
+│   ├── app/
+│   │   ├── (auth)/              # Login, register, forgot password
+│   │   ├── (dashboard)/         # Dashboard pages (admin + user)
+│   │   └── api/                 # REST API (~40 endpoints)
+│   ├── components/              # shared + shadcn/ui components
+│   ├── lib/                     # auth, db, validation, rate-limit, otp, mail, export
+│   └── __tests__/               # Jest tests
+├── db/                          # SQL schema, seed data, migrations
+├── scripts/                     # setup.sh and migrate.sh
+├── docs/                        # API, user guide, architecture, deployment
+├── public/                      # static assets
+├── Dockerfile / docker-compose.yml
+└── ...config files (Next.js, TS, ESLint, Jest)
 ```
 
 ## Contributing

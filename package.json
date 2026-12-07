@@ -3,6 +3,25 @@
   "version": "0.1.0",
   "description": "Mess Meal Management System — a self-hostable Next.js app for shared mess/house meal operations.",
   "license": "MIT",
+  "author": "Tamal Chakrovorty",
+  "homepage": "https://mms.kotitakarwebsite.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tamalchakrovorty/MealManagementSystem.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tamalchakrovorty/MealManagementSystem/issues"
+  },
+  "keywords": [
+    "mess",
+    "meal-management",
+    "nextjs",
+    "react",
+    "typescript",
+    "postgresql",
+    "self-hosted",
+    "open-source"
+  ],
   "engines": {
     "node": ">=20.9.0"
   },
@@ -11,9 +30,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "jest",
     "typecheck": "tsc --noEmit",
-    "db:migrate": "bash src/db/migrate.sh"
+    "test": "jest",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:migrate": "bash scripts/migrate.sh"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
@@ -46,6 +67,7 @@
     "eslint-config-next": "16.2.12",
     "jest": "^29.7.0",
     "pm2": "^7.0.3",
+    "prettier": "^3.10.2",
     "shadcn": "^4.16.0",
     "tailwindcss": "^4",
     "ts-jest": "^29.4.12",

@@ -11,9 +11,16 @@ export function OverviewTab({ notifications }: any) {
         {notifications && notifications.length > 0 ? (
           <div className="space-y-2">
             {notifications.slice(0, 10).map((n: any) => (
-              <div key={n.id} className="flex justify-between items-start py-2 border-b border-border last:border-0">
-                <span className="text-sm text-foreground min-w-0 truncate flex-1 mr-3">{n.message}</span>
-                <span className="text-xs text-muted-foreground shrink-0">{format(new Date(n.created_at), "d MMM")}</span>
+              <div
+                key={n.id}
+                className="flex justify-between items-start py-2 border-b border-border last:border-0"
+              >
+                <span className="text-sm text-foreground min-w-0 truncate flex-1 mr-3">
+                  {n.message}
+                </span>
+                <span className="text-xs text-muted-foreground shrink-0">
+                  {format(new Date(n.created_at), "d MMM")}
+                </span>
               </div>
             ))}
           </div>

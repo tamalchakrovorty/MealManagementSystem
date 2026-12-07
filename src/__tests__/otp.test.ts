@@ -1,4 +1,10 @@
-import { generateOtpCode, hashOtp, normalizeEmail, createResetToken, verifyResetToken } from "@/lib/otp";
+import {
+  generateOtpCode,
+  hashOtp,
+  normalizeEmail,
+  createResetToken,
+  verifyResetToken,
+} from "@/lib/otp";
 import { buildOtpEmailHtml } from "@/lib/mailer";
 import { SignJWT } from "jose";
 

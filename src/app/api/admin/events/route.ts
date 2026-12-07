@@ -29,7 +29,8 @@ export async function POST(request: Request) {
   if (!membership) return NextResponse.json({ error: "No active mess" }, { status: 400 });
 
   const { title, description, eventDate } = await request.json();
-  if (!title || !eventDate) return NextResponse.json({ error: "Title and date required" }, { status: 400 });
+  if (!title || !eventDate)
+    return NextResponse.json({ error: "Title and date required" }, { status: 400 });
 
   const messId = (membership as any).mess_id;
 

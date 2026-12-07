@@ -42,7 +42,8 @@ export async function POST(request: Request) {
     `SELECT id FROM bazar_duties WHERE mess_id = $1 AND user_id = $2 AND assigned_date = $3 AND status = 'pending'`,
     [messId, userId, assignedDate || new Date().toISOString().split("T")[0]]
   );
-  if (existing) return NextResponse.json({ error: "Already assigned for this date" }, { status: 409 });
+  if (existing)
+    return NextResponse.json({ error: "Already assigned for this date" }, { status: 409 });
 
   const duty = await queryOne(
     `INSERT INTO bazar_duties (mess_id, user_id, assigned_date)
@@ -67,7 +68,11 @@ export async function POST(request: Request) {
     await queryOne(
       `INSERT INTO notifications (user_id, mess_id, type, message)
        VALUES ($1, $2, 'assigned_bazar', $3)`,
-      [m.user_id, messId, `${assignerName} has assigned ${targetName} bazar duty on ${dateFormatted}.`]
+      [
+        m.user_id,
+        messId,
+        `${assignerName} has assigned ${targetName} bazar duty on ${dateFormatted}.`,
+      ]
     );
   }
 

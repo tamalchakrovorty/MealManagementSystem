@@ -52,9 +52,13 @@ export async function POST(request: Request) {
       [email, phone]
     );
   } else if (email) {
-    user = await queryOne<LookupUser>("SELECT id, name, email FROM users WHERE email = $1", [email]);
+    user = await queryOne<LookupUser>("SELECT id, name, email FROM users WHERE email = $1", [
+      email,
+    ]);
   } else {
-    user = await queryOne<LookupUser>("SELECT id, name, email FROM users WHERE phone = $1", [phone]);
+    user = await queryOne<LookupUser>("SELECT id, name, email FROM users WHERE phone = $1", [
+      phone,
+    ]);
   }
 
   // Always issue a token. For unknown accounts the subject is a throwaway UUID,

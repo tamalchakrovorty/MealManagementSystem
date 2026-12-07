@@ -82,10 +82,14 @@ export async function getUserRole(messId: string, userId: string): Promise<Role 
     "SELECT role FROM memberships WHERE mess_id = $1 AND user_id = $2 AND status = 'active'",
     [messId, userId]
   );
-  return result?.role as Role ?? null;
+  return (result?.role as Role) ?? null;
 }
 
-export async function requireRole(messId: string, userId: string, allowedRoles: Role[]): Promise<boolean> {
+export async function requireRole(
+  messId: string,
+  userId: string,
+  allowedRoles: Role[]
+): Promise<boolean> {
   const role = await getUserRole(messId, userId);
   return role !== null && allowedRoles.includes(role);
 }

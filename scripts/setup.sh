@@ -1,8 +1,15 @@
 #!/bin/bash
 # MMS Project - One-Command Setup
-# Run this on a new PC to set up everything automatically
+# Run this on a new PC to set up everything automatically.
+#
+# Usage (from anywhere):
+#   ./scripts/setup.sh
+#   SEED_DEMO=1 ./scripts/setup.sh   # also load the fictional demo account
 
 set -e
+
+# Always operate from the repository root.
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 echo "========================================="
 echo "  MMS Project Setup"
@@ -61,20 +68,20 @@ echo -e "${GREEN}OK: User and database ready${NC}"
 
 # 5. Import database schema
 echo -e "${YELLOW}[5/6]${NC} Creating database schema..."
-if [ -f "supabase/schema.sql" ]; then
-    PGPASSWORD=mmspass psql -U mmsuser -h localhost -d mms -v ON_ERROR_STOP=1 -q -f supabase/schema.sql
+if [ -f "db/schema.sql" ]; then
+    PGPASSWORD=mmspass psql -U mmsuser -h localhost -d mms -v ON_ERROR_STOP=1 -q -f db/schema.sql
     echo -e "${GREEN}OK: Schema applied${NC}"
-elif [ -f "supabase/schema-cockroachdb.sql" ]; then
-    PGPASSWORD=mmspass psql -U mmsuser -h localhost -d mms -v ON_ERROR_STOP=1 -q -f supabase/schema-cockroachdb.sql
+elif [ -f "db/schema-cockroachdb.sql" ]; then
+    PGPASSWORD=mmspass psql -U mmsuser -h localhost -d mms -v ON_ERROR_STOP=1 -q -f db/schema-cockroachdb.sql
     echo -e "${GREEN}OK: CockroachDB schema applied${NC}"
 else
-    echo -e "${RED}  No schema found in supabase/${NC}"
+    echo -e "${RED}  No schema found in db/${NC}"
     exit 1
 fi
 
 # 5b. Apply migrations (idempotent)
 shopt -s nullglob
-migration_files=(src/db/migrations/*.sql)
+migration_files=(db/migrations/*.sql)
 if [ ${#migration_files[@]} -gt 0 ]; then
     for migration in "${migration_files[@]}"; do
         PGPASSWORD=mmspass psql -U mmsuser -h localhost -d mms -v ON_ERROR_STOP=1 -q -f "$migration" \
@@ -84,8 +91,8 @@ if [ ${#migration_files[@]} -gt 0 ]; then
 fi
 
 # 5c. Optional demo data (fictional accounts only)
-if [ "${SEED_DEMO:-0}" = "1" ] && [ -f "supabase/seed.sql" ]; then
-    PGPASSWORD=mmspass psql -U mmsuser -h localhost -d mms -v ON_ERROR_STOP=1 -q -f supabase/seed.sql \
+if [ "${SEED_DEMO:-0}" = "1" ] && [ -f "db/seed.sql" ]; then
+    PGPASSWORD=mmspass psql -U mmsuser -h localhost -d mms -v ON_ERROR_STOP=1 -q -f db/seed.sql \
         && echo -e "${GREEN}OK: demo data loaded (demo@example.com / Demo1234)${NC}"
 fi
 

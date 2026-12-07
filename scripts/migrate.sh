@@ -2,15 +2,15 @@
 # Apply all SQL migrations in order.
 #
 # Usage (from the repo root):
-#   ./src/db/migrate.sh                     # reads DATABASE_URL from env or .env.local
-#   DATABASE_URL=postgres://... ./src/db/migrate.sh
+#   ./scripts/migrate.sh                     # reads DATABASE_URL from env or .env.local
+#   DATABASE_URL=postgres://... ./scripts/migrate.sh
 #
 # Safe to run repeatedly: every migration is written to be idempotent.
 
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-MIGRATIONS_DIR="$ROOT_DIR/src/db/migrations"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+MIGRATIONS_DIR="$ROOT_DIR/db/migrations"
 
 if [ -z "${DATABASE_URL:-}" ] && [ -f "$ROOT_DIR/.env.local" ]; then
   DATABASE_URL="$(grep -E '^DATABASE_URL=' "$ROOT_DIR/.env.local" | head -n1 | cut -d= -f2- || true)"

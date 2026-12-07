@@ -61,7 +61,9 @@ export function DashboardNav({
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleSignOut = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -78,14 +80,13 @@ export function DashboardNav({
   ];
 
   const adminLinks = isManagerOrModerator
-    ? [
-        { href: "/dashboard/admin", label: "Admin Dashboard", icon: Settings },
-      ]
+    ? [{ href: "/dashboard/admin", label: "Admin Dashboard", icon: Settings }]
     : [];
 
   const navLinks = [...userLinks, ...adminLinks];
 
-  const showSwitcher = accessibleMesses.length > 1 || (accessibleMesses.length === 1 && !membership);
+  const showSwitcher =
+    accessibleMesses.length > 1 || (accessibleMesses.length === 1 && !membership);
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background" suppressHydrationWarning>
@@ -96,56 +97,56 @@ export function DashboardNav({
               <Menu className="h-5 w-5" />
             </SheetTrigger>
             <SheetContent side="left" className="w-64 p-0">
-            <div className="p-4 border-b">
-              {showSwitcher ? (
-                <MessSwitcher messes={accessibleMesses} currentMessId={mess?.id || null} />
-              ) : (
-                <>
-                  <p className="font-semibold flex items-center gap-1.5">
-                    <Building2 className="h-4 w-4 text-muted-foreground" />
-                    {mess?.name || "No Mess"}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {mess?.mess_code ? `Code: ${mess.mess_code}` : ""}
-                  </p>
-                </>
-              )}
-            </div>
-            <nav className="flex flex-col p-2 gap-1">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setSheetOpen(false)}
-                  className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
-                    pathname === link.href
-                      ? "bg-primary text-primary-foreground"
-                      : "hover:bg-muted"
-                  }`}
-                >
-                  <div className="relative">
-                    <link.icon className="h-4 w-4" />
-                    {link.href === "/notifications" && unreadCount > 0 && (
-                      <span className="absolute -top-1.5 -right-1.5 bg-primary text-primary-foreground text-[9px] font-bold rounded-full min-w-[16px] h-[16px] flex items-center justify-center px-1 leading-none">
-                        {unreadCount > 99 ? "99+" : unreadCount}
-                      </span>
-                    )}
-                  </div>
-                  {link.label}
-                </Link>
-              ))}
-              {isManagerOrModerator && (
-                <>
-                  <div className="my-2 border-t" />
-                  <p className="px-3 text-xs font-medium text-muted-foreground">
-                    Admin Quick Links
-                  </p>
-                  <AdminSidebarLinks pathname={pathname} onNavigate={() => setSheetOpen(false)} />
-                </>
-              )}
-            </nav>
-          </SheetContent>
-        </Sheet>
+              <div className="p-4 border-b">
+                {showSwitcher ? (
+                  <MessSwitcher messes={accessibleMesses} currentMessId={mess?.id || null} />
+                ) : (
+                  <>
+                    <p className="font-semibold flex items-center gap-1.5">
+                      <Building2 className="h-4 w-4 text-muted-foreground" />
+                      {mess?.name || "No Mess"}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {mess?.mess_code ? `Code: ${mess.mess_code}` : ""}
+                    </p>
+                  </>
+                )}
+              </div>
+              <nav className="flex flex-col p-2 gap-1">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setSheetOpen(false)}
+                    className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
+                      pathname === link.href
+                        ? "bg-primary text-primary-foreground"
+                        : "hover:bg-muted"
+                    }`}
+                  >
+                    <div className="relative">
+                      <link.icon className="h-4 w-4" />
+                      {link.href === "/notifications" && unreadCount > 0 && (
+                        <span className="absolute -top-1.5 -right-1.5 bg-primary text-primary-foreground text-[9px] font-bold rounded-full min-w-[16px] h-[16px] flex items-center justify-center px-1 leading-none">
+                          {unreadCount > 99 ? "99+" : unreadCount}
+                        </span>
+                      )}
+                    </div>
+                    {link.label}
+                  </Link>
+                ))}
+                {isManagerOrModerator && (
+                  <>
+                    <div className="my-2 border-t" />
+                    <p className="px-3 text-xs font-medium text-muted-foreground">
+                      Admin Quick Links
+                    </p>
+                    <AdminSidebarLinks pathname={pathname} onNavigate={() => setSheetOpen(false)} />
+                  </>
+                )}
+              </nav>
+            </SheetContent>
+          </Sheet>
         )}
 
         {showSwitcher ? (
@@ -163,9 +164,7 @@ export function DashboardNav({
               key={link.href}
               href={link.href}
               className={`px-3 py-2 text-sm rounded-md transition-colors ${
-                pathname === link.href
-                  ? "bg-primary text-primary-foreground"
-                  : "hover:bg-muted"
+                pathname === link.href ? "bg-primary text-primary-foreground" : "hover:bg-muted"
               }`}
             >
               <span className="flex items-center gap-1.5">
@@ -190,12 +189,14 @@ export function DashboardNav({
           {mounted && (
             <DropdownMenu>
               <DropdownMenuTrigger
-                render={
-                  <Button variant="ghost" size="icon" className="rounded-full" />
-                }
+                render={<Button variant="ghost" size="icon" className="rounded-full" />}
               >
                 {profile?.avatar_url ? (
-                  <img src={profile.avatar_url} alt={profile?.name || "User"} className="h-8 w-8 rounded-full object-cover bg-[#ddd]" />
+                  <img
+                    src={profile.avatar_url}
+                    alt={profile?.name || "User"}
+                    className="h-8 w-8 rounded-full object-cover bg-[#ddd]"
+                  />
                 ) : (
                   <Avatar className="h-8 w-8">
                     <AvatarFallback>
@@ -208,9 +209,7 @@ export function DashboardNav({
                 <DropdownMenuGroup>
                   <DropdownMenuLabel>
                     {profile?.name || "User"}
-                    <p className="text-xs text-muted-foreground font-normal">
-                      {userEmail || ""}
-                    </p>
+                    <p className="text-xs text-muted-foreground font-normal">{userEmail || ""}</p>
                   </DropdownMenuLabel>
                 </DropdownMenuGroup>
                 <DropdownMenuSeparator />
@@ -233,7 +232,13 @@ export function DashboardNav({
   );
 }
 
-function AdminSidebarLinks({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) {
+function AdminSidebarLinks({
+  pathname,
+  onNavigate,
+}: {
+  pathname: string;
+  onNavigate?: () => void;
+}) {
   const links = [
     { href: "/dashboard/admin", label: "Overview", icon: Settings },
     { href: "/dashboard/admin?tab=meals", label: "Meals", icon: UtensilsCrossed },
@@ -254,9 +259,7 @@ function AdminSidebarLinks({ pathname, onNavigate }: { pathname: string; onNavig
           href={link.href}
           onClick={onNavigate}
           className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
-            pathname === link.href
-              ? "bg-primary text-primary-foreground"
-              : "hover:bg-muted"
+            pathname === link.href ? "bg-primary text-primary-foreground" : "hover:bg-muted"
           }`}
         >
           <link.icon className="h-4 w-4" />

@@ -33,7 +33,9 @@ export function MessSwitcher({
   const router = useRouter();
   const current = messes.find((m) => m.id === currentMessId) || messes[0];
   const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleSwitch = async (messId: string) => {
     if (messId === currentMessId) return;
@@ -75,9 +77,7 @@ export function MessSwitcher({
         <DropdownMenuGroup>
           <DropdownMenuLabel>
             Switch Mess
-            <p className="text-xs text-muted-foreground font-normal">
-              Messes you have access to
-            </p>
+            <p className="text-xs text-muted-foreground font-normal">Messes you have access to</p>
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />

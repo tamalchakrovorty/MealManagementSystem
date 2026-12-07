@@ -26,29 +26,69 @@ export default async function AdminDashboardPage() {
   const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
   const monthEnd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(lastDay).padStart(2, "0")}`;
 
-  const [mess, memberCountResult, pendingJoinResult, pendingMealResult, pendingGuestResult, pendingLeaveResult, overdueBazarResult, missingDaysResult, contactCountResult, totalDepositsResult, totalExpensesResult, totalMealsResult, perMemberResult] =
-    await Promise.all([
-      queryOne("SELECT id, name FROM messes WHERE id = $1", [messId]),
-      queryOne(`SELECT COUNT(*)::int AS count FROM memberships WHERE mess_id = $1 AND status = 'active'`, [messId]),
-      queryOne(`SELECT COUNT(*)::int AS count FROM requests WHERE mess_id = $1 AND type = 'join' AND status = 'pending'`, [messId]),
-      queryOne(`SELECT COUNT(*)::int AS count FROM requests WHERE mess_id = $1 AND type IN ('meal_off', 'meal_on') AND status = 'pending'`, [messId]),
-      queryOne(`SELECT COUNT(*)::int AS count FROM requests WHERE mess_id = $1 AND type = 'guest_meal' AND status = 'pending'`, [messId]),
-      queryOne(`SELECT COUNT(*)::int AS count FROM requests WHERE mess_id = $1 AND type = 'leave' AND status = 'pending'`, [messId]),
-      queryOne(`SELECT COUNT(*)::int AS count FROM bazar_duties WHERE mess_id = $1 AND status = 'pending' AND assigned_date < CURRENT_DATE`, [messId]),
-      queryOne(
-        `SELECT COUNT(*)::int AS count
+  const [
+    mess,
+    memberCountResult,
+    pendingJoinResult,
+    pendingMealResult,
+    pendingGuestResult,
+    pendingLeaveResult,
+    overdueBazarResult,
+    missingDaysResult,
+    contactCountResult,
+    totalDepositsResult,
+    totalExpensesResult,
+    totalMealsResult,
+    perMemberResult,
+  ] = await Promise.all([
+    queryOne("SELECT id, name FROM messes WHERE id = $1", [messId]),
+    queryOne(
+      `SELECT COUNT(*)::int AS count FROM memberships WHERE mess_id = $1 AND status = 'active'`,
+      [messId]
+    ),
+    queryOne(
+      `SELECT COUNT(*)::int AS count FROM requests WHERE mess_id = $1 AND type = 'join' AND status = 'pending'`,
+      [messId]
+    ),
+    queryOne(
+      `SELECT COUNT(*)::int AS count FROM requests WHERE mess_id = $1 AND type IN ('meal_off', 'meal_on') AND status = 'pending'`,
+      [messId]
+    ),
+    queryOne(
+      `SELECT COUNT(*)::int AS count FROM requests WHERE mess_id = $1 AND type = 'guest_meal' AND status = 'pending'`,
+      [messId]
+    ),
+    queryOne(
+      `SELECT COUNT(*)::int AS count FROM requests WHERE mess_id = $1 AND type = 'leave' AND status = 'pending'`,
+      [messId]
+    ),
+    queryOne(
+      `SELECT COUNT(*)::int AS count FROM bazar_duties WHERE mess_id = $1 AND status = 'pending' AND assigned_date < CURRENT_DATE`,
+      [messId]
+    ),
+    queryOne(
+      `SELECT COUNT(*)::int AS count
          FROM generate_series(1, 7) AS d(days_ago)
          WHERE NOT EXISTS (
            SELECT 1 FROM meal_entries me WHERE me.mess_id = $1 AND me.date = (CURRENT_DATE - d.days_ago)::date
          )`,
-        [messId]
-      ),
-      queryOne(`SELECT COUNT(*)::int AS count FROM contacts WHERE mess_id = $1`, [messId]),
-      queryOne(`SELECT COALESCE(SUM(amount), 0)::numeric AS total FROM deposits WHERE mess_id = $1 AND date >= $2 AND date <= $3`, [messId, monthStart, monthEnd]),
-      queryOne(`SELECT COALESCE(SUM(amount), 0)::numeric AS total FROM bazar_expenses WHERE mess_id = $1 AND date >= $2 AND date <= $3`, [messId, monthStart, monthEnd]),
-      queryOne(`SELECT COALESCE(SUM(quantity), 0)::numeric AS total FROM meal_entries WHERE mess_id = $1 AND date >= $2 AND date <= $3`, [messId, monthStart, monthEnd]),
-      query(
-        `SELECT m.user_id, m.status, p.name, p.avatar_url,
+      [messId]
+    ),
+    queryOne(`SELECT COUNT(*)::int AS count FROM contacts WHERE mess_id = $1`, [messId]),
+    queryOne(
+      `SELECT COALESCE(SUM(amount), 0)::numeric AS total FROM deposits WHERE mess_id = $1 AND date >= $2 AND date <= $3`,
+      [messId, monthStart, monthEnd]
+    ),
+    queryOne(
+      `SELECT COALESCE(SUM(amount), 0)::numeric AS total FROM bazar_expenses WHERE mess_id = $1 AND date >= $2 AND date <= $3`,
+      [messId, monthStart, monthEnd]
+    ),
+    queryOne(
+      `SELECT COALESCE(SUM(quantity), 0)::numeric AS total FROM meal_entries WHERE mess_id = $1 AND date >= $2 AND date <= $3`,
+      [messId, monthStart, monthEnd]
+    ),
+    query(
+      `SELECT m.user_id, m.status, p.name, p.avatar_url,
                 COALESCE(me.meals, 0)::numeric AS meals,
                 COALESCE(d.deposits, 0)::numeric AS deposits
          FROM memberships m
@@ -66,9 +106,9 @@ export default async function AdminDashboardPage() {
            GROUP BY user_id
          ) d ON d.user_id = m.user_id
          WHERE m.mess_id = $1`,
-        [messId, monthStart, monthEnd]
-      ),
-    ]);
+      [messId, monthStart, monthEnd]
+    ),
+  ]);
 
   const memberCount = (memberCountResult as any)?.count || 0;
   const pendingJoinCount = (pendingJoinResult as any)?.count || 0;
@@ -77,7 +117,13 @@ export default async function AdminDashboardPage() {
   const pendingLeaveCount = (pendingLeaveResult as any)?.count || 0;
   const overdueBazarCount = (overdueBazarResult as any)?.count || 0;
   const missingDaysCount = (missingDaysResult as any)?.count || 0;
-  const totalPendingCount = pendingJoinCount + pendingMealCount + pendingGuestCount + pendingLeaveCount + overdueBazarCount + missingDaysCount;
+  const totalPendingCount =
+    pendingJoinCount +
+    pendingMealCount +
+    pendingGuestCount +
+    pendingLeaveCount +
+    overdueBazarCount +
+    missingDaysCount;
   const contactCount = (contactCountResult as any)?.count || 0;
   const totalDeposits = Number((totalDepositsResult as any)?.total || 0);
   const totalExpenses = Number((totalExpensesResult as any)?.total || 0);

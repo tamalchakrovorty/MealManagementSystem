@@ -25,7 +25,10 @@ export async function POST(request: Request) {
       [messId]
     );
     if ((activeCount as any).count > 1) {
-      return NextResponse.json({ error: "Manager cannot leave while other members exist. Transfer managership first." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Manager cannot leave while other members exist. Transfer managership first." },
+        { status: 400 }
+      );
     }
   }
 
@@ -34,7 +37,10 @@ export async function POST(request: Request) {
     [messId, user.id]
   );
   if (existing) {
-    return NextResponse.json({ error: "You already have a pending leave request" }, { status: 409 });
+    return NextResponse.json(
+      { error: "You already have a pending leave request" },
+      { status: 409 }
+    );
   }
 
   const depositsResult = await query(
