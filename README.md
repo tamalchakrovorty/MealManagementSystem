@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg" /></a>
-  <img alt="Node 18+" src="https://img.shields.io/badge/node-%3E%3D18-brightgreen" />
+  <img alt="Node 20.9+" src="https://img.shields.io/badge/node-%3E%3D20.9-brightgreen" />
 </p>
 
 <p align="center">
@@ -57,7 +57,7 @@
 ## Quick Start / দ্রুত শুরু
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 20.9+
 - PostgreSQL (or CockroachDB)
 
 ### 1. Clone & Install

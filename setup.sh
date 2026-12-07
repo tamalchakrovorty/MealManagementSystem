@@ -19,12 +19,13 @@ NC='\033[0m'
 echo -e "${YELLOW}[1/6]${NC} Checking Node.js..."
 if ! command -v node &> /dev/null; then
     echo -e "${RED}ERROR: Node.js is not installed.${NC}"
-    echo "  Please install Node.js 18+ from https://nodejs.org"
+    echo "  Please install Node.js 20.9+ from https://nodejs.org"
     exit 1
 fi
-NODE_VERSION=$(node -v | cut -d'v' -f2 | cut -d'.' -f1)
-if [ "$NODE_VERSION" -lt 18 ]; then
-    echo -e "${RED}ERROR: Node.js 18+ required. Found: $(node -v)${NC}"
+NODE_MAJOR=$(node -v | sed 's/^v//' | cut -d'.' -f1)
+NODE_MINOR=$(node -v | sed 's/^v//' | cut -d'.' -f2)
+if [ "$NODE_MAJOR" -lt 20 ] || { [ "$NODE_MAJOR" -eq 20 ] && [ "$NODE_MINOR" -lt 9 ]; }; then
+    echo -e "${RED}ERROR: Node.js 20.9+ required. Found: $(node -v)${NC}"
     exit 1
 fi
 echo -e "${GREEN}OK: Node.js $(node -v)${NC}"
