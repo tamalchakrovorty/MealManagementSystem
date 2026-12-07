@@ -50,6 +50,15 @@
 | **Dark Mode** | Full light/dark/system theme support |
 | **Mobile Ready** | Optimized for mobile with bottom navigation |
 
+## Screenshots
+
+| Dashboard | Admin panel |
+| :---: | :---: |
+| ![Dashboard](docs/assets/screenshots/homepage.webp) | ![Admin dashboard](docs/assets/screenshots/admin-dashboard.webp) |
+| ![User dashboard](docs/assets/screenshots/user-dashboard.webp) | ![Meal report](docs/assets/screenshots/report.webp) |
+| ![Members](docs/assets/screenshots/admin-members.webp) | ![Menu](docs/assets/screenshots/admin-menu.webp) |
+| ![Login](docs/assets/screenshots/login.webp) | ![Mobile](docs/assets/screenshots/mobile-home.webp) |
+
 ## Tech Stack / প্রযুক্তি
 
 | Layer | Technology |
