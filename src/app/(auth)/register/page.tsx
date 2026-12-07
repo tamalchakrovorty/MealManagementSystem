@@ -13,6 +13,9 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [error, setError] = useState("");
+  const [warning, setWarning] = useState("");
+  const [verifying, setVerifying] = useState(false);
+  const [resending, setResending] = useState(false);
   const [loading, setLoading] = useState(false);
   const [step, setStep] = useState<"form" | "verify-email">("form");
   const router = useRouter();
@@ -22,6 +25,17 @@ export default function RegisterPage() {
   const [otpTimer, setOtpTimer] = useState(45);
   const otpRefs = useRef<(HTMLInputElement | null)[]>([]);
 
+  // Deep link from login: /register?step=verify&email=you@example.com
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get("email");
+    if (params.get("step") === "verify" && target) {
+      setEmail(target);
+      setStep("verify-email");
+      setOtpTimer(45);
+    }
+  }, []);
+
   useEffect(() => {
     if (step !== "verify-email") return;
     if (otpTimer <= 0) return;
@@ -30,6 +44,11 @@ export default function RegisterPage() {
     }, 1000);
     return () => clearInterval(timer);
   }, [step, otpTimer]);
+
+  const formatTimer = (seconds: number) =>
+    `${Math.floor(seconds / 60)
+      .toString()
+      .padStart(2, "0")}:${(seconds % 60).toString().padStart(2, "0")}`;
 
   const handleOtpChange = (index: number, value: string) => {
     if (!/^\d*$/.test(value)) return;
@@ -57,16 +76,37 @@ export default function RegisterPage() {
     otpRefs.current[nextEmpty === -1 ? 5 : nextEmpty]?.focus();
   };
 
-  const handleResend = () => {
-    setOtpTimer(45);
-    setOtp(["", "", "", "", "", ""]);
-    otpRefs.current[0]?.focus();
+  const handleResend = async () => {
+    if (resending) return;
+    setResending(true);
+    setError("");
+    try {
+      const res = await fetch("/api/auth/otp/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, purpose: "register" }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Could not send a new code");
+        if (data.retryAfter) setOtpTimer(Math.min(Number(data.retryAfter), 3600));
+        return;
+      }
+      setOtpTimer(45);
+      setOtp(["", "", "", "", "", ""]);
+      otpRefs.current[0]?.focus();
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setResending(false);
+    }
   };
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError("");
+    setWarning("");
 
     if (password !== confirmPassword) {
       setError("Passwords do not match");
@@ -87,6 +127,7 @@ export default function RegisterPage() {
         setLoading(false);
         return;
       }
+      if (data.warning) setWarning(data.warning);
       setOtpTimer(45);
       setOtp(["", "", "", "", "", ""]);
       setStep("verify-email");
@@ -97,8 +138,31 @@ export default function RegisterPage() {
     }
   };
 
-  const handleVerify = () => {
-    router.push("/homepage");
+  const handleVerify = async () => {
+    const code = otp.join("");
+    if (code.length !== 6) {
+      setError("Enter the 6-digit code");
+      return;
+    }
+    setVerifying(true);
+    setError("");
+    try {
+      const res = await fetch("/api/auth/otp/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, code, purpose: "register" }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Invalid code. Please try again.");
+        return;
+      }
+      router.push("/homepage");
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setVerifying(false);
+    }
   };
 
   return (
@@ -260,7 +324,15 @@ export default function RegisterPage() {
         <>
           {/* Back button */}
           <div className="pt-0">
-            <button type="button" onClick={() => setStep("form")} className="w-10 h-10 flex items-center justify-center">
+            <button
+              type="button"
+              onClick={() => {
+                setStep("form");
+                setError("");
+                setWarning("");
+              }}
+              className="w-10 h-10 flex items-center justify-center"
+            >
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path d="M12.5 15.5L6.5 10L12.5 4.5" stroke="#1B1B23" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -292,6 +364,16 @@ export default function RegisterPage() {
 
           {/* OTP Inputs */}
           <div className="px-6">
+            {error && (
+              <p className="text-[13px] text-center text-[#e5484d] bg-[#e5484d]/10 px-3 py-2 rounded-lg mb-4">
+                {error}
+              </p>
+            )}
+            {warning && (
+              <p className="text-[13px] text-center text-[#a16207] bg-[#fef3c7] px-3 py-2 rounded-lg mb-4">
+                {warning}
+              </p>
+            )}
             <div className="flex gap-2.5 justify-between">
               {otp.map((digit, i) => (
                 <input
@@ -314,11 +396,19 @@ export default function RegisterPage() {
               <button
                 type="button"
                 onClick={handleResend}
-                disabled={otpTimer > 0}
+                disabled={otpTimer > 0 || resending}
                 className="text-[14px] font-bold text-[#6C5DD3] disabled:text-[#8A8A9E] disabled:font-semibold"
               >
-                {otpTimer > 0 ? `Resend OTP (00:${otpTimer.toString().padStart(2, "0")})` : "Resend OTP"}
+                {resending
+                  ? "Sending..."
+                  : otpTimer > 0
+                    ? `Resend OTP (${formatTimer(otpTimer)})`
+                    : "Resend OTP"}
               </button>
+              <p className="text-[12px] text-center text-[#8A8A9E] mt-3 leading-relaxed">
+                Tip: it can take a few seconds. If it&apos;s not in your inbox, check your{" "}
+                <span className="font-semibold text-[#6C5DD3]">Spam/Junk</span> folder.
+              </p>
             </div>
           </div>
 
@@ -327,10 +417,11 @@ export default function RegisterPage() {
             <button
               type="button"
               onClick={handleVerify}
-              className="w-full bg-[#6C5DD3] text-white rounded-[16px] py-[17px] text-[16px] font-bold transition-all hover:-translate-y-0.5"
+              disabled={verifying}
+              className="w-full bg-[#6C5DD3] text-white rounded-[16px] py-[17px] text-[16px] font-bold transition-all hover:-translate-y-0.5 disabled:opacity-60"
               style={{ boxShadow: "0 10px 20px rgba(108,93,211,0.35)" }}
             >
-              Verify
+              {verifying ? "Verifying..." : "Verify"}
             </button>
           </div>
         </>

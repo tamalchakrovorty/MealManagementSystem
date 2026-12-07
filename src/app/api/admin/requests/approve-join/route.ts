@@ -1,17 +1,54 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
-import { getSessionUser } from "@/lib/auth";
+import { requireMessMembership } from "@/lib/auth";
 import { invalidateTags } from "@/lib/server-cache";
 
+/**
+ * Approve a pending join request.
+ *
+ * SECURITY: this endpoint previously trusted `mess_id`/`userId` from the body
+ * and only required the caller to be logged in, letting any user add themselves
+ * (or anyone else) to any mess. It now requires the caller to be a manager or
+ * moderator of the target mess and verifies the request actually belongs to
+ * that mess and user.
+ */
 export async function POST(request: Request) {
-  const user = await getSessionUser();
-  if (!user) return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
+  let body: { requestId?: string; mess_id?: string; userId?: string };
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+  }
 
-  const { requestId, mess_id, userId } = await request.json();
+  const { requestId, mess_id, userId } = body;
+  if (!requestId || !mess_id || !userId) {
+    return NextResponse.json({ error: "requestId, mess_id and userId are required" }, { status: 400 });
+  }
+
+  // Only managers/moderators of THIS mess may approve joins.
+  const auth = await requireMessMembership(mess_id, ["manager", "moderator"]);
+  if (auth.error) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  }
 
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
+
+    const requestRow = await client.query(
+      "SELECT id, mess_id, user_id, type, status FROM requests WHERE id = $1",
+      [requestId]
+    );
+    const pending = requestRow.rows[0];
+    if (
+      !pending ||
+      pending.mess_id !== mess_id ||
+      pending.user_id !== userId ||
+      pending.type !== "join"
+    ) {
+      await client.query("ROLLBACK");
+      return NextResponse.json({ error: "Join request not found" }, { status: 404 });
+    }
 
     const existingActive = await client.query(
       "SELECT id FROM memberships WHERE user_id = $1 AND status = 'active' AND mess_id != $2 LIMIT 1",
@@ -19,7 +56,10 @@ export async function POST(request: Request) {
     );
     if (existingActive.rows.length > 0) {
       await client.query("ROLLBACK");
-      return NextResponse.json({ error: "You must leave your current mess before joining another." }, { status: 400 });
+      return NextResponse.json(
+        { error: "You must leave your current mess before joining another." },
+        { status: 400 }
+      );
     }
 
     await client.query(
@@ -33,13 +73,13 @@ export async function POST(request: Request) {
     );
     const isEmpty = memberCount.rows[0]?.count === 0;
 
-    let role = 'member';
+    let role = "member";
     if (isEmpty) {
       const formerCheck = await client.query(
         "SELECT id FROM memberships WHERE mess_id = $1 AND user_id = $2 AND status = 'left'",
         [mess_id, userId]
       );
-      role = formerCheck.rows.length > 0 ? 'manager' : 'member';
+      role = formerCheck.rows.length > 0 ? "manager" : "member";
     }
 
     await client.query(
@@ -49,7 +89,6 @@ export async function POST(request: Request) {
     );
 
     await client.query("COMMIT");
-
     invalidateTags(["members", "memberships", "notifications"]);
 
     const profile = await client.query("SELECT name FROM profiles WHERE id = $1", [userId]);
@@ -67,9 +106,10 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ success: true });
-  } catch (err: any) {
-    await client.query("ROLLBACK");
-    return NextResponse.json({ error: err.message }, { status: 500 });
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => undefined);
+    console.error("[approve-join] failed:", error);
+    return NextResponse.json({ error: "Could not approve the request" }, { status: 500 });
   } finally {
     client.release();
   }

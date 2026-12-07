@@ -47,8 +47,9 @@ export async function PUT(request: Request) {
       await client.query("COMMIT");
       return NextResponse.json({ success: true });
     } catch (err: any) {
-      await client.query("ROLLBACK");
-      return NextResponse.json({ error: err.message }, { status: 500 });
+      await client.query("ROLLBACK").catch(() => undefined);
+      console.error("[admin/requests] transaction failed:", err);
+      return NextResponse.json({ error: "Could not update the request" }, { status: 500 });
     } finally {
       client.release();
     }

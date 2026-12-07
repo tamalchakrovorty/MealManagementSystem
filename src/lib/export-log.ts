@@ -48,6 +48,12 @@ const BORDER: Partial<ExcelJS.Borders> = {
 const MONEY_FMT = "#,##0.00";
 const MEAL_FMT = "0.##";
 
+// Prevent spreadsheet formula injection when user-controlled text is exported.
+const FORMULA_PREFIX = /^[=+\-@\t\r]/;
+function safeText(value: string): string {
+  return FORMULA_PREFIX.test(value) ? `'${value}` : value;
+}
+
 function addTitle(ws: ExcelJS.Worksheet, text: string, cols: number) {
   const row = ws.addRow([text]);
   ws.mergeCells(row.number, 1, row.number, Math.max(cols, 1));
@@ -144,7 +150,7 @@ interface MatrixSheetOpts {
 }
 
 function addMatrixSheet(wb: ExcelJS.Workbook, opts: MatrixSheetOpts) {
-  const headers = ["Date", ...opts.members.map((m) => m.name), ...(opts.withNote ? ["Notes"] : [])];
+  const headers = ["Date", ...opts.members.map((m) => safeText(m.name)), ...(opts.withNote ? ["Notes"] : [])];
   const numCols = headers.length;
 
   const ws = wb.addWorksheet(opts.sheetName);
@@ -163,7 +169,7 @@ function addMatrixSheet(wb: ExcelJS.Workbook, opts: MatrixSheetOpts) {
     const values: (string | number)[] = [
       d.date,
       ...opts.members.map((m) => opts.pick(d)[m.userId] ?? 0),
-      ...(opts.withNote ? [d.note] : []),
+      ...(opts.withNote ? [safeText(d.note)] : []),
     ];
     const row = ws.addRow(values);
     styleBodyRow(row, { numCols, numFmt: opts.numFmt, dateCol: true });
@@ -212,7 +218,7 @@ function addSummarySheet(wb: ExcelJS.Workbook, params: BuildParams) {
     const deposit = params.days.reduce((s, d) => s + (d.deposits[m.userId] || 0), 0);
     const expense = (meals + guestMeals) * params.mealRate;
     const balance = deposit - expense;
-    rowValues.push([m.name, m.role, meals, guestMeals, deposit, expense, balance]);
+    rowValues.push([safeText(m.name), m.role, meals, guestMeals, deposit, expense, balance]);
   }
 
   for (const values of rowValues) {
@@ -285,7 +291,12 @@ function addMenuSheet(wb: ExcelJS.Workbook, params: BuildParams) {
   }
 
   for (const m of params.menus) {
-    const row = ws.addRow([m.date, m.breakfast || "-", m.lunch || "-", m.dinner || "-"]);
+    const row = ws.addRow([
+      m.date,
+      safeText(m.breakfast) || "-",
+      safeText(m.lunch) || "-",
+      safeText(m.dinner) || "-",
+    ]);
     row.eachCell({ includeEmpty: true }, (cell, col) => {
       cell.border = BORDER;
       cell.font = { size: 11, color: { argb: "FF1E2130" } };

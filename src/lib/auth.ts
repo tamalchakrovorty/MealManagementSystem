@@ -2,10 +2,7 @@ import { SignJWT, jwtVerify } from "jose";
 import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 import { queryOne } from "./db";
-
-const JWT_SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || "mms-local-dev-secret-key-change-in-production"
-);
+import { getJwtSecret, secureCookie } from "./config";
 
 const SESSION_COOKIE = "mms_session";
 
@@ -28,13 +25,13 @@ export async function createSession(user: SessionUser): Promise<string> {
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
-    .sign(JWT_SECRET);
+    .sign(getJwtSecret());
   return token;
 }
 
 export async function verifySession(token: string): Promise<SessionUser | null> {
   try {
-    const { payload } = await jwtVerify(token, JWT_SECRET);
+    const { payload } = await jwtVerify(token, getJwtSecret());
     return payload as unknown as SessionUser;
   } catch {
     return null;
@@ -45,7 +42,7 @@ export async function setSessionCookie(token: string) {
   const cookieStore = await cookies();
   cookieStore.set(SESSION_COOKIE, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: secureCookie(),
     sameSite: "lax",
     maxAge: 60 * 60 * 24 * 7,
     path: "/",

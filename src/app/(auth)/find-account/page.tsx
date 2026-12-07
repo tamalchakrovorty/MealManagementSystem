@@ -12,13 +12,13 @@ export default function FindAccountPage() {
   const [step, setStep] = useState<"search" | "found" | "verified" | "done">("search");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
-  // User data from API
-  const [userName, setUserName] = useState("");
-  const [userEmail, setUserEmail] = useState("");
-  const [userPhone, setUserPhone] = useState("");
-  const [userAvatar, setUserAvatar] = useState("");
-  const [userMess, setUserMess] = useState("");
+  const [sendingOtp, setSendingOtp] = useState(false);
+  const [verifying, setVerifying] = useState(false);
+  const [resending, setResending] = useState(false);
+  const [resetToken, setResetToken] = useState("");
+  // Opaque token from /api/user/find-account. Lets the reset flow reference the
+  // account without the server ever returning PII (email/name/phone).
+  const [lookupToken, setLookupToken] = useState("");
 
   // OTP
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
@@ -81,10 +81,46 @@ export default function FindAccountPage() {
     otpRefs.current[nextEmpty === -1 ? 5 : nextEmpty]?.focus();
   };
 
-  const handleResend = () => {
-    setOtpTimer(45);
-    setOtp(["", "", "", "", "", ""]);
-    otpRefs.current[0]?.focus();
+  const formatTimer = (seconds: number) =>
+    `${Math.floor(seconds / 60)
+      .toString()
+      .padStart(2, "0")}:${(seconds % 60).toString().padStart(2, "0")}`;
+
+  const sendOtp = async (): Promise<boolean> => {
+    setSendingOtp(true);
+    try {
+      const res = await fetch("/api/auth/otp/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lookupToken, purpose: "password-reset" }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Could not send the code");
+        if (data.retryAfter) setOtpTimer(Math.min(Number(data.retryAfter), 3600));
+        return false;
+      }
+      setError("");
+      setOtpTimer(45);
+      setOtp(["", "", "", "", "", ""]);
+      otpRefs.current[0]?.focus();
+      return true;
+    } catch {
+      setError("Network error. Please try again.");
+      return false;
+    } finally {
+      setSendingOtp(false);
+    }
+  };
+
+  const handleResend = async () => {
+    if (resending || sendingOtp) return;
+    setResending(true);
+    try {
+      await sendOtp();
+    } finally {
+      setResending(false);
+    }
   };
 
   const handleSearch = async (e: React.FormEvent) => {
@@ -104,24 +140,51 @@ export default function FindAccountPage() {
 
     const data = await res.json();
     if (!res.ok) {
-      setError(data.error);
+      setError(data.error || "Something went wrong. Please try again.");
       setLoading(false);
       return;
     }
 
-    setUserName(data.name);
-    setUserEmail(data.email || "");
-    setUserPhone(data.phone || "");
-    setUserAvatar(data.avatarUrl || "");
-    setUserMess(data.messName || "");
+    // The response is intentionally generic (no PII). If an account exists, an
+    // OTP has already been emailed by this request.
+    setLookupToken(data.lookupToken || "");
+    setResetToken("");
     setOtpTimer(45);
     setOtp(["", "", "", "", "", ""]);
     setStep("found");
     setLoading(false);
   };
 
-  const handleVerifyOtp = () => {
-    setStep("verified");
+  const handleVerifyOtp = async () => {
+    if (resetToken) {
+      setStep("verified");
+      return;
+    }
+    const code = otp.join("");
+    if (code.length !== 6) {
+      setError("Enter the 6-digit code");
+      return;
+    }
+    setVerifying(true);
+    setError("");
+    try {
+      const res = await fetch("/api/auth/otp/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lookupToken, code, purpose: "password-reset" }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Invalid code. Please try again.");
+        return;
+      }
+      setResetToken(data.resetToken || "");
+      setStep("verified");
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setVerifying(false);
+    }
   };
 
   const handleReset = async (e: React.FormEvent) => {
@@ -132,27 +195,41 @@ export default function FindAccountPage() {
       setError("Passwords do not match");
       return;
     }
-    if (newPassword.length < 6) {
-      setError("Password must be at least 6 characters");
+    if (newPassword.length < 8) {
+      setError("Password must be at least 8 characters");
+      return;
+    }
+    if (!/[A-Za-z]/.test(newPassword) || !/\d/.test(newPassword)) {
+      setError("Password must contain at least one letter and one number");
+      return;
+    }
+    if (!resetToken) {
+      setError("Please verify your email first.");
+      setStep("found");
       return;
     }
 
     setLoading(true);
-    const res = await fetch("/api/user/find-account", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, phone, newPassword }),
-    });
+    try {
+      const res = await fetch("/api/auth/update-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ resetToken, newPassword }),
+      });
 
-    const data = await res.json();
-    if (!res.ok) {
-      setError(data.error);
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error);
+        setLoading(false);
+        return;
+      }
+
+      setStep("done");
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
       setLoading(false);
-      return;
     }
-
-    setStep("done");
-    setLoading(false);
   };
 
   return (
@@ -286,67 +363,40 @@ export default function FindAccountPage() {
         </>
       )}
 
-      {/* Step: Found — Profile card + OTP */}
+      {/* Step: Found — OTP verification (no PII shown) */}
       {step === "found" && (
         <>
           <div className="text-center">
-            <h2 className="text-[19px] font-bold text-[#1B1B23] mb-1">We found your account!</h2>
-            <p className="text-[13.5px] text-[#8A8A9E]">Please verify your identity to reset your password.</p>
+            <h2 className="text-[19px] font-bold text-[#1B1B23] mb-1">Check your email</h2>
+            <p className="text-[13.5px] text-[#8A8A9E]">
+              If an account matches your details, we&apos;ve emailed a 6-digit reset code. Enter it below.
+            </p>
           </div>
 
-          {/* Profile Card */}
-          <div className="bg-[#F7F7FB] rounded-[18px] p-[18px] flex gap-3.5">
-            <div className="w-16 h-16 rounded-full shrink-0 flex items-center justify-center overflow-hidden"
-              style={{ background: "linear-gradient(160deg, #C9BFF0, #6C5DD3)" }}>
-              {userAvatar ? (
-                <img src={userAvatar} alt={userName} className="w-full h-full object-cover" />
-              ) : (
-                <svg viewBox="0 0 40 40" fill="none" width="38" height="38">
-                  <circle cx="20" cy="15" r="7" fill="#fff" fillOpacity="0.9" />
-                  <path d="M6 36C6 26 12 21 20 21C28 21 34 26 34 36" fill="#fff" fillOpacity="0.9" />
-                </svg>
-              )}
+          {/* Privacy: account details are intentionally never displayed here. */}
+          <div className="bg-[#F7F7FB] rounded-[18px] p-[18px] flex gap-3.5 items-center">
+            <div className="w-12 h-12 rounded-full shrink-0 flex items-center justify-center bg-[#EDEBFA] text-[#6C5DD3]">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.6" />
+                <path d="M3.5 6.5L12 13L20.5 6.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1 flex-wrap">
-                <h3 className="text-[16.5px] font-bold text-[#1B1B23]">{userName}</h3>
-                <span className="bg-[#EDEBFA] text-[#6C5DD3] text-[11px] font-bold px-2.5 py-[3px] rounded-full">
-                  Member
-                </span>
-              </div>
-              {userMess && (
-                <div className="flex items-center gap-1.5 text-[#6C5DD3] text-[13px] font-semibold mb-2.5">
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
-                    <circle cx="7" cy="7" r="3" stroke="currentColor" strokeWidth="1.5" />
-                    <circle cx="14" cy="8" r="2.4" stroke="currentColor" strokeWidth="1.5" />
-                    <path d="M2.5 16.5C2.5 12.5 4.5 11 7 11C9.5 11 11.5 12.5 11.5 16.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                    <path d="M12.5 12.2C14.7 12.5 16 13.7 16 16.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                  </svg>
-                  {userMess}
-                </div>
-              )}
-              <div className="h-px bg-[#ECECF4] mb-2.5" />
-              <div className="flex items-center gap-2 text-[13.5px] text-[#1B1B23] mb-2">
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" className="text-[#6C5DD3] shrink-0">
-                  <rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" strokeWidth="1.5" />
-                  <path d="M3 5.5L10 11L17 5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                {userEmail}
-              </div>
-              {userPhone && (
-                <div className="flex items-center gap-2 text-[13.5px] text-[#1B1B23]">
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" className="text-[#6C5DD3] shrink-0">
-                    <path d="M6.5 3H4.8C4.1 3 3.5 3.6 3.5 4.3C3.5 11.6 9.4 17.5 16.7 17.5C17.4 17.5 18 16.9 18 16.2V14.5L14.5 12.5L13 14C11 13 9 11 8 9L9.5 7.5L7.5 4L6.5 3Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-                  </svg>
-                  {userPhone}
-                </div>
-              )}
-            </div>
+            <p className="text-[13px] text-[#8A8A9E] leading-relaxed">
+              For your privacy we never show account details here. Check the inbox (and Spam folder) of the email tied to your account.
+            </p>
           </div>
 
           {/* OTP Section */}
           <div className="bg-[#F7F7FB] rounded-[18px] p-5">
-            <p className="text-[16px] font-bold text-[#1B1B23] mb-4">Enter OTP</p>
+            <p className="text-[16px] font-bold text-[#1B1B23] mb-1">Enter OTP</p>
+            <p className="text-[13px] text-[#8A8A9E] mb-4">
+              {sendingOtp ? "Sending the code to your email..." : "Enter the 6-digit code from your email"}
+            </p>
+            {error && (
+              <p className="text-[13px] text-[#e5484d] bg-[#e5484d]/10 px-3 py-2 rounded-lg mb-4">
+                {error}
+              </p>
+            )}
             <div className="flex gap-2.5 justify-between">
               {otp.map((digit, i) => (
                 <input
@@ -368,11 +418,19 @@ export default function FindAccountPage() {
               <button
                 type="button"
                 onClick={handleResend}
-                disabled={otpTimer > 0}
+                disabled={otpTimer > 0 || resending || sendingOtp}
                 className="text-[14px] font-bold text-[#6C5DD3] disabled:text-[#8A8A9E] disabled:font-semibold"
               >
-                {otpTimer > 0 ? `Resend OTP (00:${otpTimer.toString().padStart(2, "0")})` : "Resend OTP"}
+                {resending || sendingOtp
+                  ? "Sending..."
+                  : otpTimer > 0
+                    ? `Resend OTP (${formatTimer(otpTimer)})`
+                    : "Resend OTP"}
               </button>
+              <p className="text-[12px] text-center text-[#8A8A9E] mt-3 leading-relaxed">
+                Tip: it can take a few seconds. If it&apos;s not in your inbox, check your{" "}
+                <span className="font-semibold text-[#6C5DD3]">Spam/Junk</span> folder.
+              </p>
             </div>
           </div>
 
@@ -380,7 +438,8 @@ export default function FindAccountPage() {
           <button
             type="button"
             onClick={handleVerifyOtp}
-            className="w-full text-white rounded-[16px] py-[17px] text-[16px] font-semibold flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5"
+            disabled={verifying}
+            className="w-full text-white rounded-[16px] py-[17px] text-[16px] font-semibold flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 disabled:opacity-60"
             style={{
               background: "linear-gradient(135deg, #7C6DE8, #6C5DD3)",
               boxShadow: "0 10px 20px rgba(108,93,211,0.35)",
@@ -390,7 +449,7 @@ export default function FindAccountPage() {
               <path d="M10 2L16.5 4.5V9.5C16.5 13.5 13.7 17 10 18C6.3 17 3.5 13.5 3.5 9.5V4.5L10 2Z" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
               <path d="M7 10L9 12L13 8" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            Verify OTP
+            {verifying ? "Verifying..." : "Verify OTP"}
           </button>
 
           {/* Divider */}
@@ -403,7 +462,13 @@ export default function FindAccountPage() {
           {/* No, not my account */}
           <button
             type="button"
-            onClick={() => { setStep("search"); setError(""); setOtp(["", "", "", "", "", ""]); }}
+            onClick={() => {
+              setStep("search");
+              setError("");
+              setResetToken("");
+              setLookupToken("");
+              setOtp(["", "", "", "", "", ""]);
+            }}
             className="w-full bg-[#EDEBFA] border-none rounded-[14px] py-[15px] text-[14.5px] font-bold text-[#6C5DD3] flex items-center justify-center gap-2"
           >
             <svg width="16" height="16" viewBox="0 0 20 20" fill="none">

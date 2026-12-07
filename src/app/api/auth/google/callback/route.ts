@@ -1,19 +1,39 @@
 import { NextResponse } from "next/server";
+import { randomBytes } from "crypto";
 import { queryOne } from "@/lib/db";
 import { createSession, hashPassword } from "@/lib/auth";
-import { randomBytes } from "crypto";
+import { getAppUrl, secureCookie, OAUTH_STATE_COOKIE } from "@/lib/config";
+
+function readCookie(request: Request, name: string): string | undefined {
+  return request.headers
+    .get("cookie")
+    ?.split(";")
+    .map((c) => c.trim())
+    .find((c) => c.startsWith(`${name}=`))
+    ?.slice(name.length + 1);
+}
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const code = searchParams.get("code");
+  const state = searchParams.get("state");
 
-  const host = request.headers.get("host") || "localhost:3000";
-  const protocol = request.headers.get("x-forwarded-proto") || "https";
-  const origin = `${protocol}://${host}`;
+  const origin = getAppUrl(new URL(request.url).origin);
   const redirectUri = `${origin}/api/auth/google/callback`;
 
+  const clearState = (res: NextResponse) => {
+    res.cookies.set(OAUTH_STATE_COOKIE, "", { path: "/", maxAge: 0 });
+    return res;
+  };
+
+  // CSRF: the state we set in /api/auth/google/start must match the cookie.
+  const cookieState = readCookie(request, OAUTH_STATE_COOKIE);
+  if (!state || !cookieState || state !== cookieState) {
+    return clearState(NextResponse.redirect(`${origin}/login?error=invalid_state`));
+  }
+
   if (!code) {
-    return NextResponse.redirect(`${origin}/login?error=missing_code`);
+    return clearState(NextResponse.redirect(`${origin}/login?error=missing_code`));
   }
 
   // Exchange code for tokens
@@ -31,7 +51,7 @@ export async function GET(request: Request) {
 
   const tokenData = await tokenRes.json();
   if (!tokenRes.ok || !tokenData.access_token) {
-    return NextResponse.redirect(`${origin}/login?error=token_exchange_failed`);
+    return clearState(NextResponse.redirect(`${origin}/login?error=token_exchange_failed`));
   }
 
   // Fetch Google user profile
@@ -41,26 +61,33 @@ export async function GET(request: Request) {
 
   const googleUser = await userRes.json();
   if (!userRes.ok || !googleUser.email) {
-    return NextResponse.redirect(`${origin}/login?error=failed_to_get_user`);
+    return clearState(NextResponse.redirect(`${origin}/login?error=failed_to_get_user`));
   }
+
+  // Only trust an email Google has actually verified.
+  if (googleUser.email_verified === false) {
+    return clearState(NextResponse.redirect(`${origin}/login?error=email_not_verified`));
+  }
+
+  const email = String(googleUser.email).trim().toLowerCase();
 
   // Find existing user by email
   let user = await queryOne<{ id: string; email: string; name: string }>(
     "SELECT id, email, name FROM users WHERE email = $1",
-    [googleUser.email]
+    [email]
   );
 
   // Create new user if not found
   if (!user) {
     const randomPassword = randomBytes(32).toString("hex");
     const passwordHash = await hashPassword(randomPassword);
-    const displayName = googleUser.name || googleUser.email.split("@")[0];
+    const displayName = googleUser.name || email.split("@")[0];
 
     user = await queryOne<{ id: string; email: string; name: string }>(
-      `INSERT INTO users (email, password_hash, name, avatar_url)
-       VALUES ($1, $2, $3, $4)
+      `INSERT INTO users (email, password_hash, name, avatar_url, email_verified)
+       VALUES ($1, $2, $3, $4, true)
        RETURNING id, email, name`,
-      [googleUser.email, passwordHash, displayName, googleUser.picture || null]
+      [email, passwordHash, displayName, googleUser.picture || null]
     );
 
     if (user) {
@@ -69,19 +96,23 @@ export async function GET(request: Request) {
         [user.id, displayName, googleUser.picture || null]
       );
     }
+  } else {
+    // Google verified the mailbox, so mark the account verified.
+    await queryOne("UPDATE users SET email_verified = true WHERE id = $1", [user.id]);
   }
 
   if (!user) {
-    return NextResponse.redirect(`${origin}/login?error=failed_to_create_user`);
+    return clearState(NextResponse.redirect(`${origin}/login?error=failed_to_create_user`));
   }
 
   // Create session and set cookie
   const token = await createSession({ id: user.id, email: user.email, name: user.name });
 
   const response = NextResponse.redirect(`${origin}/homepage`);
+  response.cookies.set(OAUTH_STATE_COOKIE, "", { path: "/", maxAge: 0 });
   response.cookies.set("mms_session", token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: secureCookie(),
     sameSite: "lax",
     maxAge: 60 * 60 * 24 * 7,
     path: "/",

@@ -1,0 +1,51 @@
+# One-command self-host: app + PostgreSQL.
+#
+#   cp .env.example .env.local   # optional, for SMTP/Google settings
+#   docker compose up --build
+#   open http://localhost:3000
+#
+# The schema in supabase/schema.sql is applied automatically on first start.
+# To load demo data, mount supabase/seed.sql as an extra init script.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mmsuser
+      POSTGRES_PASSWORD: mmspass
+      POSTGRES_DB: mms
+    volumes:
+      - mms_db:/var/lib/postgresql/data
+      - ./supabase/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mmsuser -d mms"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://mmsuser:mmspass@db:5432/mms
+      # CHANGE THIS before exposing the app publicly (>= 32 random chars):
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-please-change-0123456789abcdef0123456789}
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      NODE_ENV: production
+      # Optional integrations — set in your shell or .env file:
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${NEXT_PUBLIC_GOOGLE_CLIENT_ID:-}
+    ports:
+      - "3000:3000"
+
+volumes:
+  mms_db:

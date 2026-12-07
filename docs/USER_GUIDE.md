@@ -62,7 +62,7 @@ Whether you are a **member** who just wants to track your meals and balance, or 
 ### English
 
 **Step 1: Open the App**
-- Visit the app URL (e.g., `https://meal-management-system-alpha.vercel.app/`)
+- Visit the app URL (e.g., `https://mms.kotitakarwebsite.com/`)
 - You will see the Login page
 
 **Step 2: Create an Account**
@@ -74,8 +74,10 @@ Whether you are a **member** who just wants to track your meals and balance, or 
    - **Password** — Choose a strong password
    - **Confirm Password** — Type the same password again
 3. Click **"Register"**
-4. You will see an OTP verification screen — this is a UI step, your account is already created
-5. Click **"Verify"** to go to the homepage
+4. A 6-digit verification code is emailed to you; enter it on the verification screen (or click **"Resend code"**)
+5. Click **"Verify"** — your email is now verified and you go to the homepage
+
+> **Note:** The account can't be used to log in until the code is entered. The code is valid for 10 minutes.
 
 **Step 3: Login**
 1. Enter your **email or phone number** and **password**
@@ -83,6 +85,10 @@ Whether you are a **member** who just wants to track your meals and balance, or 
 3. You will be taken to the homepage
 
 > **Tip:** You can use either your email or phone number to log in.
+>
+> **"Please verify your email first"?** Click **"Enter verification code →"** and enter the 6-digit code from your inbox.
+>
+> **Forgot password?** Click **"Forgot Password?"**, look up your account, and we'll email you a 6-digit code to set a new password.
 
 ### বাংলা
 
@@ -99,8 +105,10 @@ Whether you are a **member** who just wants to track your meals and balance, or 
    - **পাসওয়ার্ড** — একটি শক্তিশালী পাসওয়ার্ড বাছাই করুন
    - **পাসওয়ার্ড নিশ্চিত করুন** — একই পাসওয়ার্ড আবার লিখুন
 3. **"Register"** ক্লিক করুন
-4. OTP যাচাইকরণ পর্দা দেখবেন — এটি একটি UI ধাপ, আপনার অ্যাকাউন্ট ইতিমধ্যে তৈরি হয়ে গেছে
-5. **"Verify"** ক্লিক করে হোমপেজে যান
+4. আপনার ইমেইলে ৬-সংখ্যার যাচাইকরণ কোড পাঠানো হবে; যাচাইকরণ পর্দায় সেটি লিখুন (অথবা **"Resend code"** ক্লিক করুন)
+5. **"Verify"** ক্লিক করুন — আপনার ইমেইল যাচাই হয়ে গেছে এবং আপনি হোমপেজে যাবেন
+
+> **নোট:** কোড না লিখলে অ্যাকাউন্ট দিয়ে লগইন করা যাবে না। কোডটি ১০ মিনিট পর্যন্ত বৈধ।
 
 **ধাপ ৩: লগইন**
 1. আপনার **ইমেইল বা ফোন নম্বর** এবং **পাসওয়ার্ড** লিখুন
@@ -108,6 +116,10 @@ Whether you are a **member** who just wants to track your meals and balance, or 
 3. আপনি হোমপেজে নিয়ে যাওয়া হবে
 
 > **টিপস:** লগইন করতে আপনার ইমেইল বা ফোন নম্বর যেকোনো একটি ব্যবহার করতে পারেন।
+>
+> **"Please verify your email first" দেখালে?** **"Enter verification code →"** ক্লিক করে ইনবক্সে পাওয়া ৬-সংখ্যার কোড লিখুন।
+>
+> **পাসওয়ার্ড ভুলে গেছেন?** **"Forgot Password?"** ক্লিক করে অ্যাকাউন্ট খুঁজুন; ইমেইলে ৬-সংখ্যার কোড পেয়ে নতুন পাসওয়ার্ড দিন।
 
 ---
 

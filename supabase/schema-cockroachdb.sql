@@ -186,3 +186,19 @@ CREATE INDEX IF NOT EXISTS idx_bazar_expenses_mess_date ON public.bazar_expenses
 CREATE INDEX IF NOT EXISTS idx_bazar_duties_mess_status ON public.bazar_duties(mess_id, status);
 CREATE INDEX IF NOT EXISTS idx_deposits_mess_user ON public.deposits(mess_id, user_id);
 CREATE INDEX IF NOT EXISTS idx_messes_mess_code ON public.messes(mess_code);
+
+-- Email verification + OTP storage (also applied by src/db/migrations/001_email_verification.sql)
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS email_verified boolean NOT NULL DEFAULT true;
+
+CREATE TABLE IF NOT EXISTS public.email_otps (
+  id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
+  email text NOT NULL,
+  purpose text NOT NULL,
+  code_hash text NOT NULL,
+  attempts integer NOT NULL DEFAULT 0,
+  expires_at timestamptz NOT NULL,
+  consumed_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS email_otps_lookup_idx ON public.email_otps (email, purpose, created_at DESC);

@@ -10,6 +10,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(false);
   const [error, setError] = useState("");
+  const [verifyEmail, setVerifyEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
@@ -17,6 +18,7 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     setError("");
+    setVerifyEmail("");
 
     const res = await fetch("/api/auth/login", {
       method: "POST",
@@ -25,7 +27,12 @@ export default function LoginPage() {
     });
 
     const data = await res.json();
-    if (!res.ok) { setError(data.error); setLoading(false); return; }
+    if (!res.ok) {
+      setError(data.error);
+      if (data.needsVerification && data.email) setVerifyEmail(data.email);
+      setLoading(false);
+      return;
+    }
     router.push("/homepage");
   };
 
@@ -110,7 +117,7 @@ export default function LoginPage() {
             {showPassword ? (
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                 <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             ) : (
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -124,6 +131,16 @@ export default function LoginPage() {
         {/* Error */}
         {error && (
           <p className="text-sm text-[#e5484d] bg-[#e5484d]/10 px-3 py-2 rounded-lg">{error}</p>
+        )}
+
+        {/* Unverified email — jump straight to the OTP screen */}
+        {verifyEmail && (
+          <Link
+            href={`/register?step=verify&email=${encodeURIComponent(verifyEmail)}`}
+            className="block text-center text-[14px] font-bold text-[#6a4fd8] bg-[#6a4fd8]/10 px-3 py-2.5 rounded-lg"
+          >
+            Enter verification code →
+          </Link>
         )}
 
         {/* Remember + Forgot */}
@@ -168,14 +185,8 @@ export default function LoginPage() {
       {/* Google Login */}
       <button
         onClick={() => {
-          const redirectUri = `${window.location.origin}/api/auth/google/callback`;
-          const params = new URLSearchParams({
-            client_id: process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "",
-            redirect_uri: redirectUri,
-            response_type: "code",
-            scope: "openid email profile",
-          });
-          window.location.href = `https://accounts.google.com/o/oauth2/auth?${params.toString()}`;
+          // Go through our server route so a CSRF `state` cookie is set.
+          window.location.href = "/api/auth/google/start";
         }}
         className="w-full flex items-center justify-center gap-3 bg-white border-[1.5px] border-[#e0e0e0] rounded-[14px] py-3.5 text-[14.5px] font-semibold text-[#333] hover:bg-[#f8f8f8] transition-colors cursor-pointer"
       >

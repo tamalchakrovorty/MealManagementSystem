@@ -10,6 +10,11 @@ module.exports = {
   setupFiles: ["<rootDir>/jest.setup.ts"],
   transform: {
     "^.+\\.tsx?$": ["ts-jest", { tsconfig: { esModuleInterop: true } }],
+    // jose ships ESM-only .js, so it has to be compiled to CJS for Jest
+    "^.+\\.m?js$": [
+      "ts-jest",
+      { tsconfig: { esModuleInterop: true, allowJs: true, module: "commonjs" } },
+    ],
   },
   transformIgnorePatterns: [
     "node_modules/(?!(jose|bcryptjs)/)",

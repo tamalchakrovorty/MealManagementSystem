@@ -84,9 +84,24 @@ export async function PUT(request: Request) {
   const { id } = await request.json();
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 });
 
+  const messId = (membership as any).mess_id;
+  const role = (membership as any).role;
+
+  const duty = await queryOne<{ id: string; user_id: string }>(
+    `SELECT id, user_id FROM bazar_duties WHERE id = $1 AND mess_id = $2`,
+    [id, messId]
+  );
+  if (!duty) return NextResponse.json({ error: "Bazar duty not found" }, { status: 404 });
+
+  // Managers/moderators can complete any duty; a member only their own.
+  const isSupervisor = role === "manager" || role === "moderator";
+  if (!isSupervisor && duty.user_id !== user.id) {
+    return NextResponse.json({ error: "Not authorized" }, { status: 403 });
+  }
+
   await queryOne(
     `UPDATE bazar_duties SET status = 'completed', completed_at = NOW() WHERE id = $1 AND mess_id = $2`,
-    [id, (membership as any).mess_id]
+    [id, messId]
   );
 
   return NextResponse.json({ success: true });

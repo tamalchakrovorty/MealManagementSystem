@@ -27,7 +27,7 @@ export async function POST(request: Request) {
   const { mess_id, date, breakfast_menu, lunch_menu, dinner_menu } = await request.json();
   if (!mess_id || !date) return NextResponse.json({ error: "mess_id and date required" }, { status: 400 });
 
-  const auth = await requireMessMembership(mess_id);
+  const auth = await requireMessMembership(mess_id, ["manager", "moderator"]);
   if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status });
 
   await query(

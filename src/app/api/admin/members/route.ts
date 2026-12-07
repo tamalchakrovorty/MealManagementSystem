@@ -3,12 +3,26 @@ import { query, queryOne, pool } from "@/lib/db";
 import { requireMessMembership } from "@/lib/auth";
 import { invalidateTags } from "@/lib/server-cache";
 
+const VALID_ROLES = ["manager", "moderator", "member"] as const;
+
 export async function PUT(request: Request) {
   const { mess_id, userId, role, moderatorFrom, moderatorUntil, action } = await request.json();
 
   const auth = await requireMessMembership(mess_id, ["manager"]);
   if (auth.error) return NextResponse.json({ error: auth.error }, { status: auth.status });
   if (!auth.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  if (action !== "transfer_manager") {
+    if (!userId || !VALID_ROLES.includes(role)) {
+      return NextResponse.json({ error: "A valid userId and role are required" }, { status: 400 });
+    }
+    if (
+      (moderatorFrom && !/^\d{4}-\d{2}-\d{2}$/.test(moderatorFrom)) ||
+      (moderatorUntil && !/^\d{4}-\d{2}-\d{2}$/.test(moderatorUntil))
+    ) {
+      return NextResponse.json({ error: "Invalid moderator date" }, { status: 400 });
+    }
+  }
 
   if (action === "transfer_manager") {
     if (!userId) {
@@ -41,8 +55,9 @@ export async function PUT(request: Request) {
       await client.query("COMMIT");
       invalidateTags(["members", "memberships"]);
     } catch (err: any) {
-      await client.query("ROLLBACK");
-      return NextResponse.json({ error: err.message }, { status: 500 });
+      await client.query("ROLLBACK").catch(() => undefined);
+      console.error("[admin/members] transfer failed:", err);
+      return NextResponse.json({ error: "Could not transfer managership" }, { status: 500 });
     } finally {
       client.release();
     }

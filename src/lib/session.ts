@@ -1,8 +1,5 @@
 import { jwtVerify } from "jose";
-
-const JWT_SECRET = new TextEncoder().encode(
-  process.env.JWT_SECRET || "mms-local-dev-secret-key-change-in-production"
-);
+import { getJwtSecret } from "./config";
 
 export interface SessionUser {
   id: string;
@@ -12,7 +9,7 @@ export interface SessionUser {
 
 export async function verifySession(token: string): Promise<SessionUser | null> {
   try {
-    const { payload } = await jwtVerify(token, JWT_SECRET);
+    const { payload } = await jwtVerify(token, getJwtSecret());
     return payload as unknown as SessionUser;
   } catch {
     return null;

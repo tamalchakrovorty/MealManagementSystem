@@ -212,12 +212,19 @@ export async function GET(request: Request) {
   };
 
   const buffer = Buffer.from(await buildWorkbook(params));
-  const filename = `${messName} - ${firstMonth}${monthDates.length > 1 ? ` to ${lastMonth}` : ""}.xlsx`;
+  const rawFilename = `${messName} - ${firstMonth}${
+    monthDates.length > 1 ? ` to ${lastMonth}` : ""
+  }.xlsx`;
+  // Sanitise the header value (strip quotes / newlines / control chars).
+  const asciiFilename =
+    rawFilename.replace(/[^\w.\- ]+/g, "_").slice(0, 120) || "meal-log.xlsx";
 
   return new Response(new Uint8Array(buffer), {
     headers: {
       "Content-Type": XLSX_TYPE,
-      "Content-Disposition": `attachment; filename="${filename}"`,
+      "Content-Disposition": `attachment; filename="${asciiFilename}"; filename*=UTF-8''${encodeURIComponent(
+        rawFilename
+      )}`,
     },
   });
 }

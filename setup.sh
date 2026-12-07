@@ -58,27 +58,51 @@ sudo -u postgres psql -c "CREATE DATABASE mms OWNER mmsuser;" 2>/dev/null || ech
 sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE mms TO mmsuser;" 2>/dev/null || true
 echo -e "${GREEN}OK: User and database ready${NC}"
 
-# 5. Import database
-echo -e "${YELLOW}[5/6]${NC} Importing database..."
-if [ -f "supabase/database-v5-dump.sql" ]; then
-    PGPASSWORD=mmspass psql -U mmsuser -h localhost -d mms -f supabase/database-v5-dump.sql --quiet
-    echo -e "${GREEN}OK: Database imported${NC}"
-elif [ -f "supabase/schema-cockroachdb.sql" ]; then
-    PGPASSWORD=mmspass psql -U mmsuser -h localhost -d mms -f supabase/schema-cockroachdb.sql --quiet
+# 5. Import database schema
+echo -e "${YELLOW}[5/6]${NC} Creating database schema..."
+if [ -f "supabase/schema.sql" ]; then
+    PGPASSWORD=mmspass psql -U mmsuser -h localhost -d mms -v ON_ERROR_STOP=1 -q -f supabase/schema.sql
     echo -e "${GREEN}OK: Schema applied${NC}"
+elif [ -f "supabase/schema-cockroachdb.sql" ]; then
+    PGPASSWORD=mmspass psql -U mmsuser -h localhost -d mms -v ON_ERROR_STOP=1 -q -f supabase/schema-cockroachdb.sql
+    echo -e "${GREEN}OK: CockroachDB schema applied${NC}"
 else
-    echo -e "${RED}  No database files found in supabase/${NC}"
+    echo -e "${RED}  No schema found in supabase/${NC}"
     exit 1
+fi
+
+# 5b. Apply migrations (idempotent)
+shopt -s nullglob
+migration_files=(src/db/migrations/*.sql)
+if [ ${#migration_files[@]} -gt 0 ]; then
+    for migration in "${migration_files[@]}"; do
+        PGPASSWORD=mmspass psql -U mmsuser -h localhost -d mms -v ON_ERROR_STOP=1 -q -f "$migration" \
+            && echo -e "${GREEN}OK: applied $(basename "$migration")${NC}" \
+            || echo -e "${YELLOW}  Warning: could not apply $(basename "$migration")${NC}"
+    done
+fi
+
+# 5c. Optional demo data (fictional accounts only)
+if [ "${SEED_DEMO:-0}" = "1" ] && [ -f "supabase/seed.sql" ]; then
+    PGPASSWORD=mmspass psql -U mmsuser -h localhost -d mms -v ON_ERROR_STOP=1 -q -f supabase/seed.sql \
+        && echo -e "${GREEN}OK: demo data loaded (demo@example.com / Demo1234)${NC}"
 fi
 
 # 6. Create .env.local
 echo -e "${YELLOW}[6/7]${NC} Creating .env.local..."
 if [ ! -f .env.local ]; then
-    cat > .env.local << 'EOF'
+    # Generate a strong, unique JWT secret instead of shipping a known default.
+    if command -v openssl &> /dev/null; then
+        GENERATED_JWT_SECRET="$(openssl rand -hex 32)"
+    else
+        GENERATED_JWT_SECRET="$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))")"
+    fi
+    cat > .env.local << EOF
 DATABASE_URL=postgresql://mmsuser:mmspass@localhost:5432/mms
-JWT_SECRET=mms-local-dev-secret-key-change-in-production
+JWT_SECRET=${GENERATED_JWT_SECRET}
+APP_URL=http://localhost:3000
 EOF
-    echo -e "${GREEN}OK: .env.local created${NC}"
+    echo -e "${GREEN}OK: .env.local created with a generated JWT_SECRET${NC}"
 else
     echo -e "${GREEN}OK: .env.local already exists${NC}"
 fi

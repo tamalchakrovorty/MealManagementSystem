@@ -1,14 +1,18 @@
 import { NextResponse } from "next/server";
 import { queryOne } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
+import { generateMessCode } from "@/lib/mess-code";
 
-function generateCode(): string {
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-  let code = "";
-  for (let i = 0; i < 6; i++) {
-    code += chars[Math.floor(Math.random() * chars.length)];
+async function uniqueMessCode(): Promise<string> {
+  let messCode = generateMessCode(8);
+  let attempts = 0;
+  while (attempts < 10) {
+    const existing = await queryOne("SELECT id FROM messes WHERE mess_code = $1", [messCode]);
+    if (!existing) break;
+    messCode = generateMessCode(8);
+    attempts++;
   }
-  return code;
+  return messCode;
 }
 
 export async function POST(request: Request) {
@@ -31,14 +35,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "You must leave your current mess before joining another." }, { status: 400 });
   }
 
-  let mess_code = generateCode();
-  let attempts = 0;
-  while (attempts < 10) {
-    const existing = await queryOne("SELECT id FROM messes WHERE mess_code = $1", [mess_code]);
-    if (!existing) break;
-    mess_code = generateCode();
-    attempts++;
-  }
+  const mess_code = await uniqueMessCode();
 
   const mess = await queryOne(
     `INSERT INTO messes (name, mess_code, created_by) VALUES ($1, $2, $3) RETURNING *`,
@@ -71,14 +68,7 @@ export async function PUT() {
     return NextResponse.json({ error: "Not authorized" }, { status: 403 });
   }
 
-  let mess_code = generateCode();
-  let attempts = 0;
-  while (attempts < 10) {
-    const existing = await queryOne("SELECT id FROM messes WHERE mess_code = $1", [mess_code]);
-    if (!existing) break;
-    mess_code = generateCode();
-    attempts++;
-  }
+  const mess_code = await uniqueMessCode();
 
   const updated = await queryOne(
     "UPDATE messes SET mess_code = $1 WHERE id = $2 RETURNING mess_code",

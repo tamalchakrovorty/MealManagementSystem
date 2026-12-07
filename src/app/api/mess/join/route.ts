@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { queryOne } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
+import { rateLimit, clientIp, rateLimitPayload } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
   const user = await getSessionUser();
@@ -8,14 +9,23 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   }
 
+  const limit = await rateLimit(`join:ip:${clientIp(request)}`, 20, 60 * 60);
+  if (!limit.allowed) {
+    return NextResponse.json(rateLimitPayload(limit.retryAfter), { status: 429 });
+  }
+  const userLimit = await rateLimit(`join:user:${user.id}`, 15, 60 * 60);
+  if (!userLimit.allowed) {
+    return NextResponse.json(rateLimitPayload(userLimit.retryAfter), { status: 429 });
+  }
+
   const { code } = await request.json();
-  if (!code) {
+  if (!code || typeof code !== "string") {
     return NextResponse.json({ error: "Mess code is required" }, { status: 400 });
   }
 
   const mess = await queryOne(
     "SELECT id, name FROM messes WHERE mess_code = $1",
-    [code.toUpperCase()]
+    [code.trim().toUpperCase().slice(0, 16)]
   );
 
   if (!mess) {
