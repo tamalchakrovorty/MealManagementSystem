@@ -34,12 +34,12 @@ psql "$DATABASE_URL" -f db/seed.sql         # optional fictional demo data
 ## Option A — Docker (simplest)
 
 ```bash
-JWT_SECRET="$(openssl rand -hex 32)" docker compose up --build -d
+JWT_SECRET="$(openssl rand -hex 32)" docker compose -f docker/docker-compose.yml up --build -d
 ```
 
 Brings up PostgreSQL + the app on port `3000`. The schema is applied on first
 boot. For email/Google, export the corresponding variables first (or use an
-`.env` file next to `docker-compose.yml`).
+`.env` file next to `docker/docker-compose.yml`).
 
 ## Option B — VPS with systemd
 
@@ -99,9 +99,9 @@ git pull
 npm ci
 npm run db:migrate
 npm run build
-sudo systemctl restart mms   # or: docker compose up --build -d
+sudo systemctl restart mms   # or: docker compose -f docker/docker-compose.yml up --build -d
 ```
 
 ## Production checklist
 
-See the checklist in [SECURITY.md](../SECURITY.md).
+See the checklist in [SECURITY.md](../.github/SECURITY.md).

@@ -105,5 +105,5 @@ sanitised.
 
 ## Security
 
-See [SECURITY.md](../SECURITY.md) for the threat model, controls and the
+See [SECURITY.md](../.github/SECURITY.md) for the threat model, controls and the
 production checklist.

@@ -8,7 +8,7 @@ Thanks for your interest in contributing! Here's how to get started.
 2. Clone your fork: `git clone https://github.com/your-username/MealManagementSystem.git`
 3. Create a branch: `git checkout -b feature/your-feature`
 4. Install dependencies: `npm install` (Node.js **20.9+**)
-5. Set up the database and `.env.local` (see [README.md](./README.md))
+5. Set up the database and `.env.local` (see [README.md](../README.md))
 6. Apply migrations: `npm run db:migrate`
 7. Start the dev server: `npm run dev`
 
@@ -51,7 +51,7 @@ docs: add API documentation
 ## License
 
 By contributing, you agree that your contributions will be licensed under the
-[MIT License](./LICENSE).
+[MIT License](../LICENSE).
 
 ## Reporting Issues
 

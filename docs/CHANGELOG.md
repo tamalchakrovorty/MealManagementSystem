@@ -44,4 +44,4 @@ First public, self-hostable release.
 
 ### License
 
-Released under the [MIT License](./LICENSE).
+Released under the [MIT License](../LICENSE).

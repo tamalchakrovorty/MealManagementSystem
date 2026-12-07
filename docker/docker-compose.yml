@@ -1,7 +1,7 @@
 # One-command self-host: app + PostgreSQL.
 #
-#   cp .env.example .env.local   # optional, for SMTP/Google settings
-#   docker compose up --build
+#   cp .env.example .env.local        # optional, for SMTP/Google settings
+#   docker compose -f docker/docker-compose.yml up --build
 #   open http://localhost:3000
 #
 # The schema in db/schema.sql is applied automatically on first start.
@@ -17,7 +17,7 @@ services:
       POSTGRES_DB: mms
     volumes:
       - mms_db:/var/lib/postgresql/data
-      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ../db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U mmsuser -d mms"]
       interval: 5s
@@ -25,7 +25,9 @@ services:
       retries: 10
 
   app:
-    build: .
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
     restart: unless-stopped
     depends_on:
       db:

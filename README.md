@@ -122,7 +122,7 @@ Open [http://localhost:3000](http://localhost:3000)
 If you have Docker, you can bring up the app + PostgreSQL in one command:
 
 ```bash
-JWT_SECRET="$(openssl rand -hex 32)" docker compose up --build
+JWT_SECRET="$(openssl rand -hex 32)" docker compose -f docker/docker-compose.yml up --build
 ```
 Then open [http://localhost:3000](http://localhost:3000). The database schema is
 applied automatically on first start. Set `JWT_SECRET` to a strong value before
@@ -190,13 +190,17 @@ This project ships with the following protections:
 ├── scripts/                     # setup.sh and migrate.sh
 ├── docs/                        # API, user guide, architecture, deployment
 ├── public/                      # static assets
-├── Dockerfile / docker-compose.yml
+├── docker/                      # Dockerfile + docker-compose.yml
+├── .github/                     # CI, Dependabot, community docs, templates
 └── ...config files (Next.js, TS, ESLint, Jest)
 ```
 
 ## Contributing
-See [CONTRIBUTING.md](./CONTRIBUTING.md). Contributions are released under the
+See [.github/CONTRIBUTING.md](./.github/CONTRIBUTING.md). Contributions are released under the
 same MIT License.
+
+## Changelog
+See [docs/CHANGELOG.md](./docs/CHANGELOG.md).
 
 ## License
 This project is **free and open-source software** licensed under the
